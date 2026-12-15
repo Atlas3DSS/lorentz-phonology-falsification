@@ -1,0 +1,1768 @@
+{
+  "auditor_id": "Codex — sibling-blind Audit A",
+  "date_utc": "2026-12-15",
+  "sources_queried": [
+    {
+      "source": "Local experiment evidence (owner-unblinded)",
+      "records": [
+        {
+          "path": "sealed_r1_dossier/TOP_PAGE_SUMMARY.md",
+          "sha256": "ed714e0df12a549c65774957fc95f15dcdfd5a9568c3a4d24fb607d06c2c58de"
+        },
+        {
+          "path": "sealed_r1_dossier/L2_FOUR_ARM_CODEBOOK_AND_KILL_GATE_RESULTS.md",
+          "sha256": "74e8b08ecc8ff802ccb4fade22317509aa8f837eda4e6ca7f85800c0aece8c34"
+        },
+        {
+          "path": "sealed_r1_dossier/L3_DEPTH_RESONANCE_AND_SWIGLU_QMD_PULLBACK.md",
+          "sha256": "da903d3f876779709940c3ce93f25594ad565bfc0047d06f5232a161f9b2abbb"
+        },
+        {
+          "path": "sealed_r1_dossier/L4_LORENTZ24D_VS_2D_DISTORTION_AND_GALTON_OOD.md",
+          "sha256": "b80f68c6436457b68ea4599e47550499c293bc019bbc130b40983c18ad3908a1"
+        },
+        {
+          "path": "sealed_r1_dossier/L5_FULL_EMPIRICAL_DOSSIER_AND_BIBLIOGRAPHY.md",
+          "sha256": "5899e364006a654e99c006ecac41a34f7ee9333e52d536848b9a0e019dee4797"
+        }
+      ],
+      "scope": "The five summaries were read directly, without following links to raw results, other sealed files or companion audits. Local numbers below are report-level checks. Published prior art was checked independently in public sources. L2 supplies the arm and gate table, L3 the depth and sensor denominators, L4 the projection and family tables, and L5 the prespecified eight-cell testing matrix and internal prior-work credits."
+    },
+    {
+      "source": "ACL Anthology, including SIGMORPHON, COLING, LREC-COLING, ACL, EMNLP, NAACL, VarDial and Computational Linguistics",
+      "method": "Searched indexed proceedings and retrieved article abstracts, citation metadata and selected PDFs. Queries included “phonetic word embeddings articulatory features”, “probing subphonemes”, “phonetic representations text-only”, “phonologically informed tokenization BPE” and “hyperbolic vector quantized prosody”.",
+      "records": [
+        "https://aclanthology.org/C16-1328/",
+        "https://aclanthology.org/2024.lrec-main.1168/",
+        "https://aclanthology.org/2022.sigmorphon-1.9/",
+        "https://aclanthology.org/2026.acl-long.634/",
+        "https://aclanthology.org/2026.acl-long.1940/",
+        "https://aclanthology.org/2024.cl-2.8/"
+      ]
+    },
+    {
+      "source": "OpenAlex Works API",
+      "method": "Searched “hyperbolic phoneme embeddings” and a title filter for “hyperbolic prosody”. Anonymous search requests returned HTTP 429. Direct work-ID and DOI resolutions succeeded for multiple papers, including the hyperbolic BCI, NOVA-ARC, subphoneme probing and dimensionality-reduction studies. Successful ID lookups count as bibliographic corroboration only.",
+      "records": [
+        "https://api.openalex.org/works/W4402401739",
+        "https://api.openalex.org/works/W2898538893",
+        "https://api.openalex.org/works/https://doi.org/10.18653/v1/2026.acl-long.1940"
+      ]
+    },
+    {
+      "source": "Semantic Scholar Graph API",
+      "method": "Bulk search for “hyperbolic prosody” returned HTTP 200 and reported 20 matches on the first request. Subsequent Boolean searches for phonemes, phonology, prosody, cross-layer transcoders and PanPhon, and a repeat of the initial query, were rate-limited (HTTP 429). Those calls contribute no negative evidence.",
+      "records": [
+        "https://api.semanticscholar.org/graph/v1/paper/search/bulk?query=hyperbolic+prosody&fields=title%2Cyear%2Curl%2Cabstract"
+      ]
+    },
+    {
+      "source": "Crossref REST API and journal records",
+      "method": "Queried titles and journal ISSNs for Language, Phonology, Journal of Phonetics and Computational Linguistics, and bibliographic queries for IEEE audio work. Journal queries for Phonology and Journal of Phonetics initially returned HTTP 429. The Cambridge article record, DOI lookups and publisher or author records provided access to the relevant entries.",
+      "queries": [
+        "https://api.crossref.org/journals/0097-8507/works?query.bibliographic=sound+symbolism+meaning+ideophones+five+languages&rows=5",
+        "https://api.crossref.org/journals/0891-2017/works?query.bibliographic=typological+feature+prediction&rows=5",
+        "https://api.crossref.org/works?query.bibliographic=ICASSP+articulatory+inversion+and+synthesis+towards+articulatory-based+modification+of+speech&rows=5",
+        "https://api.crossref.org/works?query.bibliographic=ICASSP+Benchmarking+Prosody+Encoding+in+Discrete+Speech+Tokens&rows=5"
+      ],
+      "records": [
+        "https://doi.org/10.1353/lan.2016.0034",
+        "https://doi.org/10.1017/S0952675700000440",
+        "https://doi.org/10.1016/j.wocn.2018.09.008",
+        "https://doi.org/10.1016/j.wocn.2022.101195",
+        "https://doi.org/10.1162/coli_a_00498",
+        "https://doi.org/10.1109/icassp55912.2026.11464405"
+      ]
+    },
+    {
+      "source": "arXiv API and author manuscripts",
+      "method": "Searched cs.CL OR eess.AS, then checked title and concept searches across categories, including cs.LG. The first query below retrieved NOVA-ARC. The conjunction with PanPhon returned no entries. The last retrieved the Mimi prosody probe, the discrete-token benchmark and ProsoCodec. A zero for an abstract-indexed conjunction cannot exclude papers using other terms.",
+      "queries": [
+        "https://export.arxiv.org/api/query?search_query=%28cat%3Acs.CL+OR+cat%3Aeess.AS%29+AND+%28all%3Ahyperbolic+AND+all%3Aprosody%29&max_results=6&sortBy=relevance",
+        "https://export.arxiv.org/api/query?search_query=%28cat%3Acs.CL+OR+cat%3Aeess.AS%29+AND+%28all%3APanPhon+AND+%28all%3ALorentz+OR+all%3ASwiGLU%29%29&max_results=6&sortBy=relevance",
+        "https://export.arxiv.org/api/query?search_query=%28cat%3Acs.CL+OR+cat%3Aeess.AS%29+AND+%28all%3Adiscrete+AND+all%3Aprosody+AND+all%3Atokenizer%29&max_results=6&sortBy=relevance"
+      ],
+      "records": [
+        "https://arxiv.org/abs/2609.26342v2",
+        "https://arxiv.org/abs/2508.02527",
+        "https://arxiv.org/abs/2610.18469",
+        "https://arxiv.org/abs/2601.19781"
+      ]
+    },
+    {
+      "source": "ISCA Archive (Interspeech and Speech Prosody), IEEE (ICASSP, ASRU and journals), PMLR and OpenReview",
+      "method": "Checked primary records for quantized versus continuous units, pitch and duration manipulations, tonal pitch and voicing, multi-stream resynthesis, articulatory inversion, embedding distortion and cross-layer prediction. The ASRU prosody benchmark and ICASSP phonological tokenizer are separate papers. Searches covered EnCodec, SoundStream, SpeechTokenizer, HuBERT, WavLM k-means, Mimi, CosyVoice, Qwen-TTS-Tokenizer-12Hz, FACodec, ProsoCodec, Cont-SPT and hyperbolic audio quantizers.",
+      "records": [
+        "https://www.isca-archive.org/speechprosody_2026/ballier26_speechprosody.html",
+        "https://www.isca-archive.org/interspeech_2026/yang26g_interspeech.html",
+        "https://doi.org/10.1109/asru65441.2025.11434685",
+        "https://doi.org/10.1109/ICASSP.2013.6639213",
+        "https://proceedings.mlr.press/v2/venna07a.html",
+        "https://openreview.net/forum?id=ivCd8z8zR2"
+      ]
+    },
+    {
+      "source": "Cross-domain search for a joint precedent",
+      "method": "Searched the complete conjunction and less restrictive pairs, then followed related-work links. Pairs included hyperbolic + phoneme decoding, phonological codebook + prosody, phonetic features + lexical meaning + unseen family, cross-layer prediction + SwiGLU, and multidimensional scaling + articulator movement. The broader queries surfaced papers missed by searches for project-specific names.",
+      "queries": [
+        "\"PanPhon\" \"hyperbolic\" phonetic embeddings multilingual word codebook",
+        "\"Lorentz\" \"prosody\" phonological codebook \"SwiGLU\"",
+        "phonology speech prosody hyperbolic tokenization language model phonetic neurons prosodic trajectories manifold speech representations cross layer quantization codebook",
+        "\"Plato’s Key\" LLM neuron pullback SwiGLU Rosetta neuron",
+        "predicting meaning from sound across languages lexical phonetic features held out language family"
+      ],
+      "result": "No screened public record jointly reports components (a)–(d). Exact strings or novel numerical scores have little priority value. Coverage is bounded by the accessible indexes and manuscripts as of the audit date. Citation verification establishes what each source reports and does not independently replicate its experiment. The reported citation count counts each mandatory work once, across all five claims."
+    },
+    {
+      "source": "Origin of methods and data",
+      "records": [
+        {
+          "authors": [
+            "Vivien Cheng",
+            "Jerry Liu",
+            "Morris Yau",
+            "Chris Ré"
+          ],
+          "year": 2026,
+          "title": "Plato’s Key",
+          "venue": "Stanford Hazy Research, public research note, 25 November",
+          "url": "https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key",
+          "scope": "Closed-form rotation and scaling of hidden states across frozen LLMs for factual recall. The study does not test an eight-neuron phonological pullback. L3 credits this method and a previous internal SwiGLU implementation."
+        },
+        {
+          "title": "CLDF dataset derived from Haspelmath and Tadmor's \"World Loanword Database\" from 2009",
+          "version": "v4.2",
+          "archive_year": 2026,
+          "url": "https://doi.org/10.5281/zenodo.21415389",
+          "verification_url": "https://api.datacite.org/dois/10.5281/zenodo.21415389"
+        },
+        {
+          "title": "glottolog/glottolog: Glottolog database 5.4 as CLDF",
+          "version": "v5.4",
+          "archive_year": 2026,
+          "url": "https://doi.org/10.5281/zenodo.24101243",
+          "verification_url": "https://api.datacite.org/dois/10.5281/zenodo.24101243"
+        },
+        {
+          "title": "CLLD Concepticon 3.5.0",
+          "version": "v3.5.0",
+          "archive_year": 2026,
+          "url": "https://doi.org/10.5281/zenodo.24554925",
+          "verification_url": "https://api.datacite.org/dois/10.5281/zenodo.24554925"
+        }
+      ],
+      "scope": "The archive years apply to the pinned releases. WOLD’s original work dates to 2009. Datasets and the methodological blog are credited separately from the deduplicated paper and technical-report count."
+    },
+    {
+      "source": "Public, unrefereed working material",
+      "records": [
+        {
+          "title": "Depth Is Not Abstraction: A Layer-Resolved Audit of Phonological Information in Neural Speech Codecs and Self-Supervised Models",
+          "authors": [
+            "Anonymous (as credited on the manuscript)"
+          ],
+          "venue": "Public working manuscript, Université Paris Cité project meeting of 8 October 2026, marked “Anonymous ACL submission”",
+          "url": "https://pages.llf-paris.fr/~gwisniewski/assets/toronto/hierarchy_codecs.pdf",
+          "listing": "https://pages.llf-paris.fr/~gwisniewski/assets/toronto/"
+        }
+      ],
+      "scope": "The October 2026 project page links an anonymous manuscript that compares continuous encoder features and successive RVQ stages across languages, including voicing loss. It supplies related public disclosure. Its authorship and formal publication were not verified, so it is excluded from the mandatory citation count."
+    }
+  ],
+  "certifies_zero_unknowns": false,
+  "overall_novelty_verdict": "NARROW_NOVEL_INTERSECTION_ONLY",
+  "per_claim_verdicts": {
+    "CLAIM_1": {
+      "verdict": "PARTIALLY_PRIOR_ART_REFRAME",
+      "what_prior_art_already_established": "PanPhon encodes IPA segments as articulatory features, PWESuite uses such features for phonetic word retrieval, and Johny and colleagues tested their cross-language consistency on held-out languages. Lorentz embeddings have already recovered language-family relationships, hyperbolic neural networks have decoded phonemes, and phonology-aware tokenization has been compared directly with BPE under distribution shift.",
+      "what_remains_genuinely_new_or_unmeasured": "On 800 written WOLD lexemes from ten held-out Glottolog families, L2 reports Task 2 accuracy of 0.7588 for ARM_2_CT08_LORENTZ and 0.4475 for ARM_1_FLAT_BPE (+31.13 percentage points at K=64). L4 omits the BPE Task 2 column, so the asserted 10/10 positive family differences cannot be independently counted from the permitted tables. L2 also reports 1,600 successful UTF-8 round trips on all arms. These results establish a benchmark contrast at equal nominal codebook capacity, while feature choice, geometry and effective rate remain confounded.",
+      "closest_prior_art": [
+        {
+          "authors": [
+            "Vilém Zouhar",
+            "Kalvin Chang",
+            "Chenxuan Cui",
+            "Nate B. Carlson",
+            "Nathaniel Romney Robinson",
+            "Mrinmaya Sachan",
+            "David R. Mortensen"
+          ],
+          "year": 2024,
+          "title": "PWESuite: Phonetic Word Embeddings and Tasks They Facilitate",
+          "venue": "Proceedings of the 2024 Joint International Conference on Computational Linguistics, Language Resources and Evaluation (LREC-COLING 2024)",
+          "url_or_doi": "https://aclanthology.org/2024.lrec-main.1168/",
+          "verified_live": true,
+          "exact_overlap": "Builds articulatory-feature word representations and evaluates retrieval of phonetically similar words across languages.",
+          "exact_gap": "The reported retrieval and similarity tasks differ from the WOLD family holdout, Lorentz product code and K=64 Task 2 contrast."
+        },
+        {
+          "authors": [
+            "Cibu Johny",
+            "Alexander Gutkin",
+            "Martin Jansche"
+          ],
+          "year": 2019,
+          "title": "Cross-Lingual Consistency of Phonological Features: An Empirical Study",
+          "venue": "Proc. Interspeech 2019",
+          "url_or_doi": "https://www.isca-archive.org/interspeech_2019/johny19_interspeech.html",
+          "verified_live": true,
+          "exact_overlap": "Tests cross-language transfer of phonological features with classifiers trained on other languages, including contrasts from PanPhon and PHOIBLE.",
+          "exact_gap": "The inputs are recordings of segments from ten languages in three family groupings. There is no six-bit lexeme partition or BPE arm."
+        },
+        {
+          "authors": [
+            "David R. Mortensen",
+            "Patrick Littell",
+            "Akash Bharadwaj",
+            "Kartik Goyal",
+            "Chris Dyer",
+            "Lori Levin"
+          ],
+          "year": 2016,
+          "title": "PanPhon: A Resource for Mapping IPA Segments to Articulatory Feature Vectors",
+          "venue": "Proceedings of COLING 2016, the 26th International Conference on Computational Linguistics: Technical Papers",
+          "url_or_doi": "https://aclanthology.org/C16-1328/",
+          "verified_live": true,
+          "exact_overlap": "Compares linguistically informed features with character representations and demonstrates cross-language transfer uses.",
+          "exact_gap": "Supplies a representation and task precedents rather than this quantizer, family split or Task 2 score."
+        },
+        {
+          "authors": [
+            "Maximilian Nickel",
+            "Douwe Kiela"
+          ],
+          "year": 2018,
+          "title": "Learning Continuous Hierarchies in the Lorentz Model of Hyperbolic Geometry",
+          "venue": "International Conference on Machine Learning",
+          "url_or_doi": "https://proceedings.mlr.press/v80/nickel18a.html",
+          "verified_live": true,
+          "exact_overlap": "Embeds hierarchies with the Lorentz model and applies the method to historical relationships between language families.",
+          "exact_gap": "Language-family relationships are the object of embedding there. Here family membership defines the test split and lexemes are the embedded objects."
+        },
+        {
+          "authors": [
+            "Xianhan Tan",
+            "Qi Lian",
+            "Junming Zhu",
+            "Jianmin Zhang",
+            "Yueming Wang",
+            "Yu Qi"
+          ],
+          "year": 2024,
+          "title": "Effective Phoneme Decoding With Hyperbolic Neural Networks for High-Performance Speech BCIs",
+          "venue": "IEEE Transactions on Neural Systems and Rehabilitation Engineering",
+          "url_or_doi": "https://doi.org/10.1109/tnsre.2024.3457313",
+          "verified_live": true,
+          "exact_overlap": "Uses hyperbolic geometry for phoneme decoding from intracortical signals.",
+          "exact_gap": "The outcome is neural-to-phoneme decoding, with no PanPhon word-form codebook or UTF-8 test."
+        },
+        {
+          "authors": [
+            "Christopher Witzl",
+            "Tobias Bocklet",
+            "Korbinian Riedhammer"
+          ],
+          "year": 2026,
+          "title": "Phonologically Informed Tokenization for German Speech Recognition: A Cross-Domain Study",
+          "venue": "Findings of the Association for Computational Linguistics: EMNLP 2026",
+          "url_or_doi": "https://aclanthology.org/2026.findings-emnlp.2033/",
+          "verified_live": true,
+          "exact_overlap": "Compares phonologically informed units with orthographic BPE across domains and vocabulary budgets in German speech recognition.",
+          "exact_gap": "The shift is within German and the endpoints are ASR errors. It does not identify a curvature effect on family-held-out word partitions."
+        },
+        {
+          "authors": [
+            "Girish",
+            "Mohd Mujtaba Akhtar",
+            "Muskaan Singh"
+          ],
+          "year": 2026,
+          "title": "Prosody as Supervision: Bridging the Non-Verbal–Verbal for Multilingual Speech Emotion Recognition",
+          "venue": "Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+          "url_or_doi": "https://aclanthology.org/2026.acl-long.1940/",
+          "verified_live": true,
+          "exact_overlap": "Trains a high-dimensional hyperbolic prosody codebook and evaluates multilingual transfer against Euclidean variants.",
+          "exact_gap": "The data are vocalizations and speech, the metric is Poincaré distance, and the outcome is emotion recognition."
+        }
+      ]
+    },
+    "CLAIM_2": {
+      "verdict": "PARTIALLY_PRIOR_ART_REFRAME",
+      "what_prior_art_already_established": "Evaluating a projection by how many original neighbors it retrieves is an established dimensionality-reduction test. Researchers have used multidimensional scaling on measured articulator movements and have built two-dimensional displays of actual pitch contours. Hyperbolic embedding theory also gives examples of high-fidelity two-dimensional representations for suitable hierarchies.",
+      "what_remains_genuinely_new_or_unmeasured": "L4’s KILL-4 diagnostic compares four maps on 800 held-out lexemes. Classical MDS, Isomap, spectral embedding and PCA had Recall@10 values of 0.3103, 0.2775, 0.1141 and 0.0890. Classical MDS had the smallest tabulated loss (68.98%, approximately 69%) and still achieved pairwise-distance Spearman 0.8952. The 7.11e-15 FP64 constraint residual checks arithmetic in 31 ambient coordinates for H^27 × H^2 and gives no bound on the intrinsic dimension of the observations, the optimal two-dimensional embedding, or the fidelity of a speech trajectory.",
+      "closest_prior_art": [
+        {
+          "authors": [
+            "Jarkko Venna",
+            "Samuel Kaski"
+          ],
+          "year": 2007,
+          "title": "Nonlinear Dimensionality Reduction as Information Retrieval",
+          "venue": "Artificial Intelligence and Statistics",
+          "url_or_doi": "https://proceedings.mlr.press/v2/venna07a.html",
+          "verified_live": true,
+          "exact_overlap": "Defines successful visualization in terms of retrieving high-dimensional neighbors and evaluates precision and recall after projection.",
+          "exact_gap": "Gives a general criterion and objective, with no lower bound of 68.98% loss for phonological data."
+        },
+        {
+          "authors": [
+            "John A. Lee",
+            "Michel Verleysen"
+          ],
+          "year": 2009,
+          "title": "Quality assessment of dimensionality reduction: Rank-based criteria",
+          "venue": "Neurocomputing",
+          "url_or_doi": "https://doi.org/10.1016/j.neucom.2008.12.017",
+          "verified_live": true,
+          "exact_overlap": "Evaluates which neighborhood ranks change under projection using rank-based quality criteria.",
+          "exact_gap": "Does not measure the four projections or the lexeme distribution in this audit."
+        },
+        {
+          "authors": [
+            "Jun Wang",
+            "Jordan R. Green",
+            "Ashok Samal",
+            "Yana Yunusova"
+          ],
+          "year": 2013,
+          "title": "Articulatory Distinctiveness of Vowels and Consonants: A Data-Driven Approach",
+          "venue": "Journal of Speech, Language, and Hearing Research",
+          "url_or_doi": "https://doi.org/10.1044/1092-4388(2013/12-0030)",
+          "verified_live": true,
+          "exact_overlap": "Uses multidimensional scaling of tongue and lip movement distances to derive articulatory vowel and consonant spaces.",
+          "exact_gap": "Uses measured English articulator motion and tests sound distinctiveness, a different reference and outcome from neighbor recall among multilingual lexemes."
+        },
+        {
+          "authors": [
+            "Frederic Sala",
+            "Christopher De Sa",
+            "Albert Gu",
+            "Christopher Ré"
+          ],
+          "year": 2018,
+          "title": "Representation Tradeoffs for Hyperbolic Embeddings",
+          "venue": "International Conference on Machine Learning",
+          "url_or_doi": "https://proceedings.mlr.press/v80/sala18a.html",
+          "verified_live": true,
+          "exact_overlap": "Studies precision, dimension and distortion in hyperbolic embeddings and reports high retrieval quality for a two-dimensional hyperbolic WordNet embedding.",
+          "exact_gap": "A 2D hyperbolic target and a tree-like dataset differ from the four 2D Euclidean diagnostics in L4. Its mean average precision cannot be compared numerically to Recall@10 here."
+        },
+        {
+          "authors": [
+            "Branislav Gerazov",
+            "Michael Wagner"
+          ],
+          "year": 2021,
+          "title": "ProsoBeast Prosody Annotation Tool",
+          "venue": "Proc. Interspeech 2021",
+          "url_or_doi": "https://www.isca-archive.org/interspeech_2021/gerazov21_interspeech.html",
+          "verified_live": true,
+          "exact_overlap": "Uses 2D similarity maps of pitch contours with several projection methods for prosody annotation.",
+          "exact_gap": "Inspecting and labeling contours does not require reconstructing a waveform from a point on the map."
+        },
+        {
+          "authors": [
+            "Andrew R. Plummer",
+            "Patrick F. Reidy"
+          ],
+          "year": 2018,
+          "title": "Computing low-dimensional representations of speech from socio-auditory structures for phonetic analyses",
+          "venue": "Journal of Phonetics",
+          "url_or_doi": "https://doi.org/10.1016/j.wocn.2018.09.008",
+          "verified_live": true,
+          "exact_overlap": "Builds low-dimensional speech representations from alternative manifold structures and evaluates them in phonetic analysis.",
+          "exact_gap": "It studies recorded tokens and sociophonetic structure, without the PanPhon/Lorentz neighbor-recall benchmark."
+        }
+      ]
+    },
+    "CLAIM_3": {
+      "verdict": "PARTIALLY_PRIOR_ART_REFRAME",
+      "what_prior_art_already_established": "Probes and interventions have already found phonetic structure and localized computations in text-only language models, including a rhyme-related Llama head and a direction used for allomorph selection. Subphonemic features have been localized across model depth, and feature-based predictors and cross-layer transcoders already approximate MLP activity. L3 credits the closed-form alignment in Cheng and colleagues’ public Plato’s Key note and describes the SwiGLU pullback as a replication of project experiment #1111.",
+      "what_remains_genuinely_new_or_unmeasured": "Among five sampled depths in frozen Qwen3.5-4B, L19 gave the highest eight-neuron macro-AUROC on four text-derived PanPhon labels (0.7912, compared with 0.5561 on a different, semantic task). Separately, an L07 readout predicts eight L15 semantic-domain-selected activations with median Spearman +0.7049 using 81,984 bytes (80.0625 KiB, including FP32 biases). L3 gives +0.6710 nonlinear and +0.1167 linear gate on the 64-target set, with half the weight budget for the linear gate and no eight-target linear median reported. Orthography remains a live explanation with 625/800 Latin-script items, and the reports never apply that sensor to the L19 articulatory targets.",
+      "closest_prior_art": [
+        {
+          "authors": [
+            "Oliver McLaughlin",
+            "Arjun Khurana",
+            "Jack Merullo"
+          ],
+          "year": 2025,
+          "title": "I Have No Mouth, and I Must Rhyme: Uncovering Internal Phonetic Representations in LLaMA 3.2",
+          "venue": "arXiv preprint",
+          "url_or_doi": "https://arxiv.org/abs/2508.02527",
+          "verified_live": true,
+          "exact_overlap": "Finds token-level phoneme geometry and a rhyme-related attention head in a text-only Llama, with an interpretable organization of vowels.",
+          "exact_gap": "Examines a different model and attention mechanism, without the four-label Qwen probe or an L07-to-L15 dual-weight sensor."
+        },
+        {
+          "authors": [
+            "Disen Liao",
+            "Freda Shi"
+          ],
+          "year": 2026,
+          "title": "How Tokenization Limits Phonological Knowledge Representation in Language Models and How to Improve Them",
+          "venue": "Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+          "url_or_doi": "https://aclanthology.org/2026.acl-long.634/",
+          "verified_live": true,
+          "exact_overlap": "Probes local and global phonological information in text LMs and demonstrates a relationship between segmentation and poor phonological encoding.",
+          "exact_gap": "Examines rhyme and syllabification and a fine-tuning intervention. The cited results do not isolate these Qwen SwiGLU targets."
+        },
+        {
+          "authors": [
+            "Sangwoo Kim",
+            "Sangah Lee"
+          ],
+          "year": 2026,
+          "title": "How Do Language Models Represent and Use Phonological Information for Allomorph Selection?",
+          "venue": "Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing",
+          "url_or_doi": "https://aclanthology.org/2026.emnlp-main.2316/",
+          "verified_live": true,
+          "exact_overlap": "Identifies a low-dimensional phonological condition in token embeddings and intervenes on its use for English article selection.",
+          "exact_gap": "The causal result is specific to grammatical choice and supplies no equivalent causal evidence for the Qwen AUROCs."
+        },
+        {
+          "authors": [
+            "Gal Astrach",
+            "Yuval Pinter"
+          ],
+          "year": 2025,
+          "title": "Probing Subphonemes in Morphology Models",
+          "venue": "Findings of the Association for Computational Linguistics: ACL 2025",
+          "url_or_doi": "https://aclanthology.org/2025.findings-acl.672/",
+          "verified_live": true,
+          "exact_overlap": "Probes local and longer-distance phonological features in different components of seven-language morphology models.",
+          "exact_gap": "Uses phoneme-input inflection models with supervised morphology, a different signal and architecture from isolated orthographic inputs to a frozen text LLM."
+        },
+        {
+          "authors": [
+            "Emmanuel Ameisen",
+            "Jack Lindsey",
+            "Adam Pearce",
+            "Wes Gurnee",
+            "Nicholas L. Turner",
+            "Brian Chen",
+            "Craig Citro",
+            "David Abrahams",
+            "Shan Carter",
+            "Basil Hosmer",
+            "Jonathan Marcus",
+            "Michael Sklar",
+            "Adly Templeton",
+            "Trenton Bricken",
+            "Callum McDougall",
+            "Hoagy Cunningham",
+            "Thomas Henighan",
+            "Adam Jermyn",
+            "Andy Jones",
+            "Andrew Persic",
+            "Zhenyi Qi",
+            "T. Ben Thompson",
+            "Sam Zimmerman",
+            "Kelley Rivoire",
+            "Thomas Conerly",
+            "Chris Olah",
+            "Joshua Batson"
+          ],
+          "year": 2025,
+          "title": "Circuit Tracing: Revealing Computational Graphs in Language Models",
+          "venue": "Transformer Circuits Thread, Anthropic (technical report)",
+          "url_or_doi": "https://transformer-circuits.pub/2025/attribution-graphs/methods.html",
+          "verified_live": true,
+          "exact_overlap": "Fits cross-layer transcoders that use earlier features to approximate downstream MLP outputs.",
+          "exact_gap": "Targets a replacement model for circuit tracing, rather than the specified FP16 two-projection L15 neuron readout or a PanPhon evaluation."
+        },
+        {
+          "authors": [
+            "Zichang Liu",
+            "Jue Wang",
+            "Tri Dao",
+            "Tianyi Zhou",
+            "Binhang Yuan",
+            "Zhao Song",
+            "Anshumali Shrivastava",
+            "Ce Zhang",
+            "Yuandong Tian",
+            "Christopher Re",
+            "Beidi Chen"
+          ],
+          "year": 2023,
+          "title": "Deja Vu: Contextual Sparsity for Efficient LLMs at Inference Time",
+          "venue": "International Conference on Machine Learning",
+          "url_or_doi": "https://proceedings.mlr.press/v202/liu23am.html",
+          "verified_live": true,
+          "exact_overlap": "Predicts input-dependent sets of important MLP parameters with a lightweight predictor during inference.",
+          "exact_gap": "Predicting which units matter for computation differs from predicting individual held-out activation ranks or their phonetic selectivity."
+        },
+        {
+          "authors": [
+            "Amil Dravid",
+            "Yasaman Bahri",
+            "Alexei A. Efros",
+            "Yossi Gandelsman"
+          ],
+          "year": 2026,
+          "title": "Neuron Populations Exhibit Divergent Selectivity with Scale",
+          "venue": "NeurIPS 2026",
+          "url_or_doi": "https://arxiv.org/abs/2606.03990",
+          "verified_live": true,
+          "exact_overlap": "Matches individual MLP neurons by activation pattern across independently trained networks and examines their selectivity.",
+          "exact_gap": "L3 selects semantic-domain neurons within one model. Transfer between language families is a different criterion from cross-model neuron matching."
+        }
+      ]
+    },
+    "CLAIM_4": {
+      "verdict": "PARTIALLY_PRIOR_ART_REFRAME",
+      "what_prior_art_already_established": "Predicting meaning from phonetic word forms in a language from a held-out family predates this experiment, and large cross-linguistic studies have found limited, concept-specific sound–meaning associations. Finite-rate quantization trades fidelity across objectives, and existing speech codecs already measure or mitigate trade-offs between phonetic content and reconstruction. Speech codec probes have also explicitly distinguished lexical meaning from the phonetic information often called “semantic” in codec work.",
+      "what_remains_genuinely_new_or_unmeasured": "The publishable negative result is the behavior of one prespecified 50/50, equal-variance L15 fusion at K=64. Four-way semantic accuracy was 0.2663 against nominal chance 0.25, KILL-1 and KILL-2 fired, and Task 2 fell from 0.7588 to 0.5775 (−18.13 points). The fused arm gained 0.00625 on the random/length control in Task 1 (Holm p=1.0), which leaves equivalence to chance untested. The separate C6 comparison measures joint Task 4 (−0.04125, family Wilcoxon p=0.0176, lexeme Holm p=0.115314) and cannot attribute the Task 2 loss specifically to capacity, curvature or absent prosody.",
+      "closest_prior_art": [
+        {
+          "authors": [
+            "Andrea Gregor de Varda",
+            "Carlo Strapparava"
+          ],
+          "year": 2021,
+          "title": "A Layered Bridge from Sound to Meaning: Investigating Cross-linguistic Phonosemantic Correspondences",
+          "venue": "Proceedings of the 43rd Annual Meeting of the Cognitive Science Society",
+          "url_or_doi": "https://escholarship.org/uc/item/30n278w5",
+          "verified_live": true,
+          "exact_overlap": "Predicts semantic vectors from phonetic feature sequences, including a held-out language from a different family, against a randomized baseline.",
+          "exact_gap": "Uses a trained LSTM and continuous semantic targets. It does not compare a fixed 50/50 L15 block against a six-bit phonological codebook."
+        },
+        {
+          "authors": [
+            "Damián E. Blasi",
+            "Søren Wichmann",
+            "Harald Hammarström",
+            "Peter F. Stadler",
+            "Morten H. Christiansen"
+          ],
+          "year": 2016,
+          "title": "Sound–meaning association biases evidenced across thousands of languages",
+          "venue": "Proceedings of the National Academy of Sciences",
+          "url_or_doi": "https://doi.org/10.1073/pnas.1605782113",
+          "verified_live": true,
+          "exact_overlap": "Finds recurring associations between specific sounds and basic-vocabulary meanings across thousands of languages.",
+          "exact_gap": "An aggregate sound–meaning bias for selected concepts need not yield accurate predictions in a four-domain individual-word task."
+        },
+        {
+          "authors": [
+            "Mark Dingemanse",
+            "Will Schuerman",
+            "Eva Reinisch",
+            "Sylvia Tufvesson",
+            "Holger Mitterer"
+          ],
+          "year": 2016,
+          "title": "What sound symbolism can and cannot do: Testing the iconicity of ideophones from five languages",
+          "venue": "Language",
+          "url_or_doi": "https://doi.org/10.1353/lan.2016.0034",
+          "verified_live": true,
+          "exact_overlap": "Tests what unfamiliar ideophones from five languages convey and separates contributions of segments and prosody.",
+          "exact_gap": "Human judgments of selected spoken ideophones involve evidence unavailable in the written bare-word probe."
+        },
+        {
+          "authors": [
+            "R.M. Gray",
+            "D.L. Neuhoff"
+          ],
+          "year": 1998,
+          "title": "Quantization",
+          "venue": "IEEE Transactions on Information Theory",
+          "url_or_doi": "https://doi.org/10.1109/18.720541",
+          "verified_live": true,
+          "exact_overlap": "Formalizes distortion for finite-rate quantizers. The chosen source, distortion criterion and allocation of codewords matter.",
+          "exact_gap": "The theory supplies neither the sign of this particular task-accuracy change nor a fixed 18.13-point penalty."
+        },
+        {
+          "authors": [
+            "Xuan Shi",
+            "Chang Zeng",
+            "Tiantian Feng",
+            "Shih-Heng Wang",
+            "Jianbo Ma",
+            "Shrikanth Narayanan"
+          ],
+          "year": 2026,
+          "title": "Speech Codec Probing from Semantic and Phonetic Perspectives",
+          "venue": "Proc. Interspeech 2026",
+          "url_or_doi": "https://www.isca-archive.org/interspeech_2026/shi26g_interspeech.html",
+          "verified_live": true,
+          "exact_overlap": "Directly compares lexical-semantic with phonetic structure in speech tokenizers and finds predominantly phonetic structure on the tested tasks.",
+          "exact_gap": "Probes audio-derived tokens, without intervention on a single 50/50 articulatory and bare-word semantic codebook."
+        },
+        {
+          "authors": [
+            "Alexandre Défossez",
+            "Laurent Mazaré",
+            "Manu Orsini",
+            "Amélie Royer",
+            "Patrick Pérez",
+            "Hervé Jégou",
+            "Edouard Grave",
+            "Neil Zeghidour"
+          ],
+          "year": 2024,
+          "title": "Moshi: a speech-text foundation model for real-time dialogue",
+          "venue": "arXiv preprint",
+          "url_or_doi": "https://arxiv.org/abs/2410.00037",
+          "verified_live": true,
+          "exact_overlap": "Evaluates trade-offs between phonetic discriminability and reconstruction quality under changes to Mimi’s RVQ design.",
+          "exact_gap": "Phonetic ABX and listener-rated quality are distinct from lexical meaning and Task 2 PanPhon partition accuracy."
+        },
+        {
+          "authors": [
+            "Xin Zhang",
+            "Dong Zhang",
+            "Shimin Li",
+            "Yaqian Zhou",
+            "Xipeng Qiu"
+          ],
+          "year": 2024,
+          "title": "SpeechTokenizer: Unified Speech Tokenizer for Speech Large Language Models",
+          "venue": "International Conference on Learning Representations",
+          "url_or_doi": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/86d1ab582afb247ccaa84bec4a7e24f7-Abstract-Conference.html",
+          "verified_live": true,
+          "exact_overlap": "Structures RVQ stages to carry different kinds of content and acoustic information in a unified speech tokenizer.",
+          "exact_gap": "Its trainable multistage system does not imply the same outcome as an equal-variance concatenation in a single fixed-size lexeme codebook."
+        }
+      ]
+    },
+    "CLAIM_5": {
+      "verdict": "SCOOPED_DO_NOT_CLAIM_NOVEL",
+      "what_prior_art_already_established": "Discrete units can lose prosodic detail. Controlled pitch and duration perturbations, codebook probes, F0 reconstruction and resynthesis already measure when this happens. Continuous tokenizers and hierarchical latents can model variable contours, and Onda and colleagues already trained discrete phonological tokens to retain prosody. NOVA-ARC uses a multilingual hyperbolic VQ prosody codebook, while articulatory inversion and synthesis already model time-varying vocal-tract and source features.",
+      "what_remains_genuinely_new_or_unmeasured": "The search found no public paper combining the exact family-held-out reversible lexeme experiment, four 2D recall measurements, the fixed-rate fusion ablation and the small cross-layer Qwen sensor. The internal evidence covers written lexemes only. None of the five authorized reports measures pitch trajectories, duration, voiced/unvoiced transitions, coarticulation, waveform reconstruction or perception. A link from lexical neighborhood preservation to acoustic continuity remains a hypothesis, and testing it would require a matched-rate speech comparison against discrete and continuous baselines with aligned trajectories or listening outcomes.",
+      "closest_prior_art": [
+        {
+          "authors": [
+            "Girish",
+            "Mohd Mujtaba Akhtar",
+            "Muskaan Singh"
+          ],
+          "year": 2026,
+          "title": "Prosody as Supervision: Bridging the Non-Verbal–Verbal for Multilingual Speech Emotion Recognition",
+          "venue": "Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+          "url_or_doi": "https://aclanthology.org/2026.acl-long.1940/",
+          "verified_live": true,
+          "exact_overlap": "NOVA-ARC uses Poincaré geometry (latent d=256), a 256-entry hyperbolic VQ prosody codebook and multilingual speech emotion transfer, including Euclidean controls.",
+          "exact_gap": "The outcome is emotion recognition. It does not test WOLD lexemes, the four projection losses, the semantic-fusion ablation or a Qwen pullback, or demonstrate smoother resynthesized F0."
+        },
+        {
+          "authors": [
+            "Kentaro Onda",
+            "Hayato Futami",
+            "Yosuke Kashiwagi",
+            "Emiru Tsunoo",
+            "Shinji Watanabe"
+          ],
+          "year": 2026,
+          "title": "Phonological Tokenizer: Prosody-Aware Phonetic Token via Multi-Objective Fine-Tuning with Differentiable K-Means",
+          "venue": "IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)",
+          "url_or_doi": "https://doi.org/10.1109/icassp55912.2026.11464405",
+          "verified_live": true,
+          "exact_overlap": "Explicitly trains discrete phonological tokens to retain linguistic content and prosody using joint ASR and speech resynthesis with differentiable k-means.",
+          "exact_gap": "This is recorded speech and a learned quantizer. It does not test WOLD family partitions, geometric projections, semantic fusion penalties or cross-layer Qwen neurons."
+        },
+        {
+          "authors": [
+            "Alessio Colombo",
+            "Melika Ayoughi"
+          ],
+          "year": 2026,
+          "title": "Geometry-Aware Hyperbolic Residual-Quantized Variational Autoencoders",
+          "venue": "arXiv preprint",
+          "url_or_doi": "https://arxiv.org/abs/2609.26342v2",
+          "verified_live": true,
+          "exact_overlap": "Implements geometry-aware hyperbolic residual quantization, evaluates neural audio coding, and reports a trade-off between structural organization and compression.",
+          "exact_gap": "Uses Poincaré residual codes and several application domains. It supplies no cross-family lexeme test or articulatory-to-prosody clipping law."
+        },
+        {
+          "authors": [
+            "Kentaro Onda",
+            "Satoru Fukayama",
+            "Daisuke Saito",
+            "Nobuaki Minematsu"
+          ],
+          "year": 2025,
+          "title": "Benchmarking Prosody Encoding in Discrete Speech Tokens",
+          "venue": "2025 IEEE Automatic Speech Recognition and Understanding Workshop (ASRU)",
+          "url_or_doi": "https://doi.org/10.1109/asru65441.2025.11434685",
+          "verified_live": true,
+          "exact_overlap": "Assesses how k-means speech tokens respond to controlled prosodic modifications and how tokenization choices change sensitivity.",
+          "exact_gap": "Sensitivity of a code sequence to an acoustic change alone does not establish faithful recovery of the original contour."
+        },
+        {
+          "authors": [
+            "Nicolas Ballier",
+            "Artem Saloev",
+            "Erin Pacquetet",
+            "Taylor Arnold"
+          ],
+          "year": 2026,
+          "title": "Is Prosody Encoded in the Neural Audio Codec Mimi?",
+          "venue": "Proc. SpeechProsody 2026",
+          "url_or_doi": "https://www.isca-archive.org/speechprosody_2026/ballier26_speechprosody.html",
+          "verified_live": true,
+          "exact_overlap": "Varies final-syllable pitch, duration and glissando in English and measures their associations with eight Mimi codebooks.",
+          "exact_gap": "The observed codebook-specific associations do not quantify a 2D projection effect or smoothness of regenerated speech."
+        },
+        {
+          "authors": [
+            "Nicholas Sanders",
+            "Yuanchao Li",
+            "Korin Richmond",
+            "Simon King"
+          ],
+          "year": 2025,
+          "title": "Segmentation-Variant Codebooks for Preservation of Paralinguistic and Prosodic Information",
+          "venue": "Proc. Interspeech 2025",
+          "url_or_doi": "https://www.isca-archive.org/interspeech_2025/sanders25_interspeech.html",
+          "verified_live": true,
+          "exact_overlap": "Shows prosodic and paralinguistic losses in ordinary discrete units and improved preservation with discrete streams tied to different linguistic spans.",
+          "exact_gap": "This varies segmentation and pooling. It provides a discrete counterexample to a claim that continuity requires Lorentz geometry."
+        },
+        {
+          "authors": [
+            "Yixing Li",
+            "Ruobing Xie",
+            "Xingwu Sun",
+            "Yu Cheng",
+            "Zhanhui Kang"
+          ],
+          "year": 2025,
+          "title": "Continuous Speech Tokenizer in Text To Speech",
+          "venue": "Findings of the Association for Computational Linguistics: NAACL 2025",
+          "url_or_doi": "https://aclanthology.org/2025.findings-naacl.184/",
+          "verified_live": true,
+          "exact_overlap": "Reports better continuity, estimated MOS and frequency-domain information preservation with Cont-SPT in its TTS comparison.",
+          "exact_gap": "The comparison does not isolate curvature or relate waveform continuity to local neighbor recall on words."
+        },
+        {
+          "authors": [
+            "Tom Kenter",
+            "Vincent Wan",
+            "Chun-An Chan",
+            "Rob Clark",
+            "Jakub Vit"
+          ],
+          "year": 2019,
+          "title": "CHiVE: Varying Prosody in Speech Synthesis with a Linguistically Driven Dynamic Hierarchical Conditional Variational Network",
+          "venue": "International Conference on Machine Learning",
+          "url_or_doi": "https://proceedings.mlr.press/v97/kenter19a.html",
+          "verified_live": true,
+          "exact_overlap": "Generates variable pitch, energy and duration trajectories from sampled hierarchical continuous prosody embeddings.",
+          "exact_gap": "No fixed-rate Lorentz quantizer, UTF-8 payload or lexical projection diagnostic is involved."
+        },
+        {
+          "authors": [
+            "Jie-Shiang Yang",
+            "Ya-Tse Wu",
+            "Chi-Chun Lee"
+          ],
+          "year": 2026,
+          "title": "Pitch-Injected Residual Adapter for Tonal Language in Neural Audio Codec",
+          "venue": "Proc. Interspeech 2026",
+          "url_or_doi": "https://www.isca-archive.org/interspeech_2026/yang26g_interspeech.html",
+          "verified_live": true,
+          "exact_overlap": "Restores tonal information by providing F0 and voiced/unvoiced side information to frozen neural codecs.",
+          "exact_gap": "Addresses an acoustic error with direct acoustic evidence. A numerical hyperboloid residual or a static articulatory label is a different measurement."
+        },
+        {
+          "authors": [
+            "Cheol Jun Cho",
+            "Peter Wu",
+            "Tejas S. Prabhune",
+            "Dhruv Agarwal",
+            "Gopala K. Anumanchipalli"
+          ],
+          "year": 2024,
+          "title": "Coding Speech Through Vocal Tract Kinematics",
+          "venue": "IEEE Journal of Selected Topics in Signal Processing",
+          "url_or_doi": "https://doi.org/10.1109/jstsp.2024.3497655",
+          "verified_live": true,
+          "exact_overlap": "Infers articulator trajectories and source features from audio and resynthesizes speech from them.",
+          "exact_gap": "Its physical motion variables have temporal units and are evaluated through synthesis. The sealed lexeme codes have no recovered movement trajectories."
+        },
+        {
+          "authors": [
+            "Catherine P. Browman",
+            "Louis M. Goldstein"
+          ],
+          "year": 1986,
+          "title": "Towards an articulatory phonology",
+          "venue": "Phonology Yearbook",
+          "url_or_doi": "https://www.cambridge.org/core/journals/phonology/article/abs/towards-an-articulatory-phonology/0DD9DFF7A4E34DB2F9DD651F1FD6FDBC",
+          "verified_live": true,
+          "exact_overlap": "Models speech as overlapping articulatory gestures and accounts for continuous spatial and temporal properties of production.",
+          "exact_gap": "The theory does not derive an acoustic stepping threshold from codebook geometry or a static nearest-neighbor statistic."
+        },
+        {
+          "authors": [
+            "Jeongsoo Choi",
+            "Ji-Hoon Kim",
+            "Shujie Hu",
+            "Joon Son Chung"
+          ],
+          "year": 2026,
+          "title": "ProsoCodec: Prosody-Oriented Speech Codec for Voice Conversion",
+          "venue": "Proc. Interspeech 2026",
+          "url_or_doi": "https://www.isca-archive.org/interspeech_2026/choi26d_interspeech.html",
+          "verified_live": true,
+          "exact_overlap": "Improves prosody preservation for voice conversion by directing a discrete bottleneck toward residual variation after conditioning on text and speaker.",
+          "exact_gap": "Shows how conditioning changes a discrete codec’s outcome, without evaluating the four proposed lexeme and neuron components."
+        }
+      ]
+    }
+  },
+  "recommended_linguistics_venue_fit": [
+    {
+      "venue": "SIGMORPHON workshop",
+      "fit": "Best current fit. Frame the contribution as a controlled computational-phonology case study of isolated lexemes. Lead with the negative fusion result, the feature-informed baseline and the limits of the family comparison. The four projections and model probes support that argument."
+    },
+    {
+      "venue": "TACL or Computational Linguistics",
+      "fit": "A broader methods paper would need independent phonological targets, matched feature and geometry ablations, script controls, and replication across samples or models. The current single-seed experiment supports a narrower claim."
+    },
+    {
+      "venue": "Interspeech or Journal of Phonetics",
+      "fit": "A speech extension would fit once it tests recorded or resynthesized speech at matched rates. Pitch error in voiced regions, duration error, voicing boundary errors, articulator-trajectory error and contour judgments would directly address the proposed mechanism."
+    },
+    {
+      "venue": "Phonology or Language",
+      "fit": "A theoretical submission would need a specific phonological contrast or typological prediction, with independent linguistic evidence across languages. Recovering a PanPhon-defined partition alone does not adjudicate a theory of feature organization."
+    }
+  ],
+  "mandatory_citations_for_paper": [
+    {
+      "authors": [
+        "David R. Mortensen",
+        "Patrick Littell",
+        "Akash Bharadwaj",
+        "Kartik Goyal",
+        "Chris Dyer",
+        "Lori Levin"
+      ],
+      "year": 2016,
+      "title": "PanPhon: A Resource for Mapping IPA Segments to Articulatory Feature Vectors",
+      "venue": "Proceedings of COLING 2016, the 26th International Conference on Computational Linguistics: Technical Papers",
+      "url_or_doi": "https://aclanthology.org/C16-1328/",
+      "verified_live": true,
+      "corroborating_url": "https://dblp.org/rec/conf/coling/MortensenLBGDL16.html",
+      "use_in_paper": "Use for the IPA-to-feature representation and earlier transfer gains over character representations."
+    },
+    {
+      "authors": [
+        "Vilém Zouhar",
+        "Kalvin Chang",
+        "Chenxuan Cui",
+        "Nate B. Carlson",
+        "Nathaniel Romney Robinson",
+        "Mrinmaya Sachan",
+        "David R. Mortensen"
+      ],
+      "year": 2024,
+      "title": "PWESuite: Phonetic Word Embeddings and Tasks They Facilitate",
+      "venue": "Proceedings of the 2024 Joint International Conference on Computational Linguistics, Language Resources and Evaluation (LREC-COLING 2024)",
+      "url_or_doi": "https://aclanthology.org/2024.lrec-main.1168/",
+      "verified_live": true,
+      "corroborating_url": "https://arxiv.org/abs/2304.02541",
+      "use_in_paper": "Use for multilingual articulatory word vectors, phonetic retrieval and intrinsic/extrinsic evaluation."
+    },
+    {
+      "authors": [
+        "G. N. Clements"
+      ],
+      "year": 1985,
+      "title": "The geometry of phonological features",
+      "venue": "Phonology Yearbook",
+      "url_or_doi": "https://www.cambridge.org/core/journals/phonology/article/abs/geometry-of-phonological-features/B9DC449706DDB5ACCA43AA885929B22C",
+      "verified_live": true,
+      "corroborating_url": "https://openalex.org/W2152134037",
+      "use_in_paper": "Credit the hierarchical organization of features in phonological theory. A feature tree alone supplies no metric or measured curvature."
+    },
+    {
+      "authors": [
+        "Cibu Johny",
+        "Alexander Gutkin",
+        "Martin Jansche"
+      ],
+      "year": 2019,
+      "title": "Cross-Lingual Consistency of Phonological Features: An Empirical Study",
+      "venue": "Proc. Interspeech 2019",
+      "url_or_doi": "https://www.isca-archive.org/interspeech_2019/johny19_interspeech.html",
+      "verified_live": true,
+      "corroborating_url": "https://openalex.org/W2972708855",
+      "use_in_paper": "Use for transfer of PanPhon/PHOIBLE contrasts to held-out languages with recordings."
+    },
+    {
+      "authors": [
+        "Christopher Witzl",
+        "Tobias Bocklet",
+        "Korbinian Riedhammer"
+      ],
+      "year": 2026,
+      "title": "Phonologically Informed Tokenization for German Speech Recognition: A Cross-Domain Study",
+      "venue": "Findings of the Association for Computational Linguistics: EMNLP 2026",
+      "url_or_doi": "https://aclanthology.org/2026.findings-emnlp.2033/",
+      "verified_live": true,
+      "corroborating_url": "https://openalex.org/W7221101726",
+      "use_in_paper": "Use for a direct comparison of phonologically informed tokenization and orthographic BPE under domain shift in German ASR."
+    },
+    {
+      "authors": [
+        "Maximilian Nickel",
+        "Douwe Kiela"
+      ],
+      "year": 2018,
+      "title": "Learning Continuous Hierarchies in the Lorentz Model of Hyperbolic Geometry",
+      "venue": "International Conference on Machine Learning",
+      "url_or_doi": "https://proceedings.mlr.press/v80/nickel18a.html",
+      "verified_live": true,
+      "corroborating_url": "https://arxiv.org/abs/1806.03417",
+      "use_in_paper": "Credit Lorentz embeddings, including the historical language-family application."
+    },
+    {
+      "authors": [
+        "Xianhan Tan",
+        "Qi Lian",
+        "Junming Zhu",
+        "Jianmin Zhang",
+        "Yueming Wang",
+        "Yu Qi"
+      ],
+      "year": 2024,
+      "title": "Effective Phoneme Decoding With Hyperbolic Neural Networks for High-Performance Speech BCIs",
+      "venue": "IEEE Transactions on Neural Systems and Rehabilitation Engineering",
+      "url_or_doi": "https://doi.org/10.1109/tnsre.2024.3457313",
+      "verified_live": true,
+      "corroborating_url": "https://pubmed.ncbi.nlm.nih.gov/39255187/",
+      "use_in_paper": "Use for prior hyperbolic phoneme decoding from neural recordings."
+    },
+    {
+      "authors": [
+        "Rico Sennrich",
+        "Barry Haddow",
+        "Alexandra Birch"
+      ],
+      "year": 2016,
+      "title": "Neural Machine Translation of Rare Words with Subword Units",
+      "venue": "Proceedings of the 54th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+      "url_or_doi": "https://aclanthology.org/P16-1162/",
+      "verified_live": true,
+      "corroborating_url": "https://openalex.org/W1816313093",
+      "use_in_paper": "Credit the subword BPE baseline. An experimental 64-cell arm represents only one use of BPE."
+    },
+    {
+      "authors": [
+        "Girish",
+        "Mohd Mujtaba Akhtar",
+        "Muskaan Singh"
+      ],
+      "year": 2026,
+      "title": "Prosody as Supervision: Bridging the Non-Verbal–Verbal for Multilingual Speech Emotion Recognition",
+      "venue": "Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+      "url_or_doi": "https://aclanthology.org/2026.acl-long.1940/",
+      "verified_live": true,
+      "corroborating_url": "https://openalex.org/W7166811605",
+      "use_in_paper": "Cite the multilingual Poincaré prosody codebook and its comparison with Euclidean variants for speech emotion recognition."
+    },
+    {
+      "authors": [
+        "Alessio Colombo",
+        "Melika Ayoughi"
+      ],
+      "year": 2026,
+      "title": "Geometry-Aware Hyperbolic Residual-Quantized Variational Autoencoders",
+      "venue": "arXiv preprint",
+      "url_or_doi": "https://arxiv.org/abs/2609.26342v2",
+      "verified_live": true,
+      "corroborating_url": "https://openalex.org/W7214127201",
+      "use_in_paper": "Credit prior hyperbolic residual quantization tested on neural audio coding, including its compression trade-off."
+    },
+    {
+      "authors": [
+        "Jarkko Venna",
+        "Samuel Kaski"
+      ],
+      "year": 2007,
+      "title": "Nonlinear Dimensionality Reduction as Information Retrieval",
+      "venue": "Artificial Intelligence and Statistics",
+      "url_or_doi": "https://proceedings.mlr.press/v2/venna07a.html",
+      "verified_live": true,
+      "corroborating_url": "https://research.aalto.fi/en/publications/nonlinear-dimensionality-reduction-as-information-retrieval/",
+      "use_in_paper": "Credit the use of neighbor-retrieval precision and recall to evaluate a map."
+    },
+    {
+      "authors": [
+        "John A. Lee",
+        "Michel Verleysen"
+      ],
+      "year": 2009,
+      "title": "Quality assessment of dimensionality reduction: Rank-based criteria",
+      "venue": "Neurocomputing",
+      "url_or_doi": "https://doi.org/10.1016/j.neucom.2008.12.017",
+      "verified_live": true,
+      "corroborating_url": "https://openalex.org/W1997780235",
+      "use_in_paper": "Credit rank-based assessment of neighborhood changes under dimensionality reduction."
+    },
+    {
+      "authors": [
+        "Frederic Sala",
+        "Christopher De Sa",
+        "Albert Gu",
+        "Christopher Ré"
+      ],
+      "year": 2018,
+      "title": "Representation Tradeoffs for Hyperbolic Embeddings",
+      "venue": "International Conference on Machine Learning",
+      "url_or_doi": "https://proceedings.mlr.press/v80/sala18a.html",
+      "verified_live": true,
+      "corroborating_url": "https://openalex.org/W2797520557",
+      "use_in_paper": "Use for the dimension–precision trade-off and high retrieval fidelity possible in two hyperbolic dimensions on suitable hierarchies."
+    },
+    {
+      "authors": [
+        "Jun Wang",
+        "Jordan R. Green",
+        "Ashok Samal",
+        "Yana Yunusova"
+      ],
+      "year": 2013,
+      "title": "Articulatory Distinctiveness of Vowels and Consonants: A Data-Driven Approach",
+      "venue": "Journal of Speech, Language, and Hearing Research",
+      "url_or_doi": "https://doi.org/10.1044/1092-4388(2013/12-0030)",
+      "verified_live": true,
+      "corroborating_url": "https://openalex.org/W2041796116",
+      "use_in_paper": "Use for MDS maps derived from measured tongue and lip movements."
+    },
+    {
+      "authors": [
+        "Andrew R. Plummer",
+        "Patrick F. Reidy"
+      ],
+      "year": 2018,
+      "title": "Computing low-dimensional representations of speech from socio-auditory structures for phonetic analyses",
+      "venue": "Journal of Phonetics",
+      "url_or_doi": "https://doi.org/10.1016/j.wocn.2018.09.008",
+      "verified_live": true,
+      "corroborating_url": "https://openalex.org/W2898538893",
+      "use_in_paper": "Use for low-dimensional representations of actual speech and the dependence of phonetic analyses on the chosen manifold."
+    },
+    {
+      "authors": [
+        "Branislav Gerazov",
+        "Michael Wagner"
+      ],
+      "year": 2021,
+      "title": "ProsoBeast Prosody Annotation Tool",
+      "venue": "Proc. Interspeech 2021",
+      "url_or_doi": "https://www.isca-archive.org/interspeech_2021/gerazov21_interspeech.html",
+      "verified_live": true,
+      "corroborating_url": "https://openalex.org/W3151389238",
+      "use_in_paper": "Use for two-dimensional pitch-contour maps as annotation interfaces."
+    },
+    {
+      "authors": [
+        "Oliver McLaughlin",
+        "Arjun Khurana",
+        "Jack Merullo"
+      ],
+      "year": 2025,
+      "title": "I Have No Mouth, and I Must Rhyme: Uncovering Internal Phonetic Representations in LLaMA 3.2",
+      "venue": "arXiv preprint",
+      "url_or_doi": "https://arxiv.org/abs/2508.02527",
+      "verified_live": true,
+      "corroborating_url": "https://openalex.org/W4417105836",
+      "use_in_paper": "Use for a phoneme representation and a localized attention head in a frozen text-only Llama."
+    },
+    {
+      "authors": [
+        "Disen Liao",
+        "Freda Shi"
+      ],
+      "year": 2026,
+      "title": "How Tokenization Limits Phonological Knowledge Representation in Language Models and How to Improve Them",
+      "venue": "Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+      "url_or_doi": "https://aclanthology.org/2026.acl-long.634/",
+      "verified_live": true,
+      "corroborating_url": "https://openalex.org/W7166876209",
+      "use_in_paper": "Use for evidence that subword segmentation affects phonological decodability in text LMs."
+    },
+    {
+      "authors": [
+        "Sangwoo Kim",
+        "Sangah Lee"
+      ],
+      "year": 2026,
+      "title": "How Do Language Models Represent and Use Phonological Information for Allomorph Selection?",
+      "venue": "Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing",
+      "url_or_doi": "https://aclanthology.org/2026.emnlp-main.2316/",
+      "verified_live": true,
+      "corroborating_url": "https://openalex.org/W7211866983",
+      "use_in_paper": "Use for a causal test of a low-dimensional phonological feature in text-model allomorph selection."
+    },
+    {
+      "authors": [
+        "Gal Astrach",
+        "Yuval Pinter"
+      ],
+      "year": 2025,
+      "title": "Probing Subphonemes in Morphology Models",
+      "venue": "Findings of the Association for Computational Linguistics: ACL 2025",
+      "url_or_doi": "https://aclanthology.org/2025.findings-acl.672/",
+      "verified_live": true,
+      "corroborating_url": "https://openalex.org/W4412888218",
+      "use_in_paper": "Use for localization of subphonemic features across embeddings and encoder states in morphological inflection models."
+    },
+    {
+      "authors": [
+        "Patrick Cormac English",
+        "John Kelleher",
+        "Julie Carson-Berndsen"
+      ],
+      "year": 2022,
+      "title": "Domain-Informed Probing of wav2vec 2.0 Embeddings for Phonetic Features",
+      "venue": "Proceedings of the 19th SIGMORPHON Workshop on Computational Research in Phonetics, Phonology, and Morphology",
+      "url_or_doi": "https://aclanthology.org/2022.sigmorphon-1.9/",
+      "verified_live": true,
+      "corroborating_url": "https://openalex.org/W4287854494",
+      "use_in_paper": "Use for phonetic feature probing across speech-transformer representations."
+    },
+    {
+      "authors": [
+        "Zichang Liu",
+        "Jue Wang",
+        "Tri Dao",
+        "Tianyi Zhou",
+        "Binhang Yuan",
+        "Zhao Song",
+        "Anshumali Shrivastava",
+        "Ce Zhang",
+        "Yuandong Tian",
+        "Christopher Re",
+        "Beidi Chen"
+      ],
+      "year": 2023,
+      "title": "Deja Vu: Contextual Sparsity for Efficient LLMs at Inference Time",
+      "venue": "International Conference on Machine Learning",
+      "url_or_doi": "https://proceedings.mlr.press/v202/liu23am.html",
+      "verified_live": true,
+      "corroborating_url": "https://arxiv.org/abs/2310.17157",
+      "use_in_paper": "Use for earlier prediction of input-dependent MLP activity for sparse inference."
+    },
+    {
+      "authors": [
+        "Emmanuel Ameisen",
+        "Jack Lindsey",
+        "Adam Pearce",
+        "Wes Gurnee",
+        "Nicholas L. Turner",
+        "Brian Chen",
+        "Craig Citro",
+        "David Abrahams",
+        "Shan Carter",
+        "Basil Hosmer",
+        "Jonathan Marcus",
+        "Michael Sklar",
+        "Adly Templeton",
+        "Trenton Bricken",
+        "Callum McDougall",
+        "Hoagy Cunningham",
+        "Thomas Henighan",
+        "Adam Jermyn",
+        "Andy Jones",
+        "Andrew Persic",
+        "Zhenyi Qi",
+        "T. Ben Thompson",
+        "Sam Zimmerman",
+        "Kelley Rivoire",
+        "Thomas Conerly",
+        "Chris Olah",
+        "Joshua Batson"
+      ],
+      "year": 2025,
+      "title": "Circuit Tracing: Revealing Computational Graphs in Language Models",
+      "venue": "Transformer Circuits Thread, Anthropic (technical report)",
+      "url_or_doi": "https://transformer-circuits.pub/2025/attribution-graphs/methods.html",
+      "verified_live": true,
+      "corroborating_url": "https://transformer-circuits.pub/2025/attribution-graphs/index.html",
+      "use_in_paper": "Use for mapping features across layers to predict downstream MLP outputs."
+    },
+    {
+      "authors": [
+        "Amil Dravid",
+        "Yasaman Bahri",
+        "Alexei A. Efros",
+        "Yossi Gandelsman"
+      ],
+      "year": 2026,
+      "title": "Neuron Populations Exhibit Divergent Selectivity with Scale",
+      "venue": "NeurIPS 2026",
+      "url_or_doi": "https://arxiv.org/abs/2606.03990",
+      "verified_live": true,
+      "corroborating_url": "https://avdravid.github.io/rosetta-neuron-scaling/",
+      "use_in_paper": "Credit the cross-model activation-matching criterion behind the term Rosetta neuron. A probe selected within one Qwen model has a different criterion."
+    },
+    {
+      "authors": [
+        "Andrea Gregor de Varda",
+        "Carlo Strapparava"
+      ],
+      "year": 2021,
+      "title": "A Layered Bridge from Sound to Meaning: Investigating Cross-linguistic Phonosemantic Correspondences",
+      "venue": "Proceedings of the 43rd Annual Meeting of the Cognitive Science Society",
+      "url_or_doi": "https://escholarship.org/uc/item/30n278w5",
+      "verified_live": true,
+      "corroborating_url": "https://cognitivesciencesociety.org/wp-content/uploads/2021/07/CogSci2021DetailedProgramJuly20.pdf#page=96",
+      "use_in_paper": "Cite the prior test of predicting word meaning from phonetic form in a language belonging to a held-out family."
+    },
+    {
+      "authors": [
+        "Damián E. Blasi",
+        "Søren Wichmann",
+        "Harald Hammarström",
+        "Peter F. Stadler",
+        "Morten H. Christiansen"
+      ],
+      "year": 2016,
+      "title": "Sound–meaning association biases evidenced across thousands of languages",
+      "venue": "Proceedings of the National Academy of Sciences",
+      "url_or_doi": "https://doi.org/10.1073/pnas.1605782113",
+      "verified_live": true,
+      "corroborating_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5047153/",
+      "use_in_paper": "Use for cross-linguistic sound–meaning biases in particular basic-vocabulary concepts."
+    },
+    {
+      "authors": [
+        "Mark Dingemanse",
+        "Will Schuerman",
+        "Eva Reinisch",
+        "Sylvia Tufvesson",
+        "Holger Mitterer"
+      ],
+      "year": 2016,
+      "title": "What sound symbolism can and cannot do: Testing the iconicity of ideophones from five languages",
+      "venue": "Language",
+      "url_or_doi": "https://doi.org/10.1353/lan.2016.0034",
+      "verified_live": true,
+      "corroborating_url": "https://www.um.edu.mt/library/oar/handle/123456789/26598",
+      "use_in_paper": "Use to bound claims about the inferability of meanings from unfamiliar sound-symbolic word forms."
+    },
+    {
+      "authors": [
+        "R.M. Gray",
+        "D.L. Neuhoff"
+      ],
+      "year": 1998,
+      "title": "Quantization",
+      "venue": "IEEE Transactions on Information Theory",
+      "url_or_doi": "https://doi.org/10.1109/18.720541",
+      "verified_live": true,
+      "corroborating_url": "https://ieeexplore.ieee.org/abstract/document/720541/",
+      "use_in_paper": "Credit finite-rate vector quantization and the dependence of distortion on the criterion."
+    },
+    {
+      "authors": [
+        "Xuan Shi",
+        "Chang Zeng",
+        "Tiantian Feng",
+        "Shih-Heng Wang",
+        "Jianbo Ma",
+        "Shrikanth Narayanan"
+      ],
+      "year": 2026,
+      "title": "Speech Codec Probing from Semantic and Phonetic Perspectives",
+      "venue": "Proc. Interspeech 2026",
+      "url_or_doi": "https://www.isca-archive.org/interspeech_2026/shi26g_interspeech.html",
+      "verified_live": true,
+      "corroborating_url": "https://arxiv.org/abs/2603.10371",
+      "use_in_paper": "Use for a direct comparison of lexical-semantic and phonetic information in existing speech tokenizers."
+    },
+    {
+      "authors": [
+        "Xin Zhang",
+        "Dong Zhang",
+        "Shimin Li",
+        "Yaqian Zhou",
+        "Xipeng Qiu"
+      ],
+      "year": 2024,
+      "title": "SpeechTokenizer: Unified Speech Tokenizer for Speech Large Language Models",
+      "venue": "International Conference on Learning Representations",
+      "url_or_doi": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/86d1ab582afb247ccaa84bec4a7e24f7-Abstract-Conference.html",
+      "verified_live": true,
+      "corroborating_url": "https://arxiv.org/abs/2308.16692",
+      "use_in_paper": "Use for semantic distillation and hierarchical acoustic information in successive RVQ stages."
+    },
+    {
+      "authors": [
+        "Alexandre Défossez",
+        "Laurent Mazaré",
+        "Manu Orsini",
+        "Amélie Royer",
+        "Patrick Pérez",
+        "Hervé Jégou",
+        "Edouard Grave",
+        "Neil Zeghidour"
+      ],
+      "year": 2024,
+      "title": "Moshi: a speech-text foundation model for real-time dialogue",
+      "venue": "arXiv preprint",
+      "url_or_doi": "https://arxiv.org/abs/2410.00037",
+      "verified_live": true,
+      "corroborating_url": "https://kyutai.org/assets/pdfs/Moshi.pdf",
+      "use_in_paper": "Use for Mimi in Moshi and the measured semantic/acoustic trade-off of its split RVQ."
+    },
+    {
+      "authors": [
+        "Zeqian Ju",
+        "Yuancheng Wang",
+        "Kai Shen",
+        "Xu Tan",
+        "Detai Xin",
+        "Dongchao Yang",
+        "Eric Liu",
+        "Yichong Leng",
+        "Kaitao Song",
+        "Siliang Tang",
+        "Zhizheng Wu",
+        "Tao Qin",
+        "Xiangyang Li",
+        "Wei Ye",
+        "Shikun Zhang",
+        "Jiang Bian",
+        "Lei He",
+        "Jinyu Li",
+        "Sheng Zhao"
+      ],
+      "year": 2024,
+      "title": "NaturalSpeech 3: Zero-Shot Speech Synthesis with Factorized Codec and Diffusion Models",
+      "venue": "International Conference on Machine Learning",
+      "url_or_doi": "https://proceedings.mlr.press/v235/ju24b.html",
+      "verified_live": true,
+      "corroborating_url": "https://openalex.org/W4392538788",
+      "use_in_paper": "Use for separate content, prosody, timbre and acoustic-detail factors in FACodec."
+    },
+    {
+      "authors": [
+        "Orchid Chetia Phukan",
+        " Girish",
+        "Mohd Mujtaba Akhtar",
+        "Swarup Ranjan Behera",
+        "Pailla Balakrishna Reddy",
+        "Arun Balaji Buduru",
+        "Rajesh Sharma"
+      ],
+      "year": 2025,
+      "title": "HYFuse: Aligning Heterogeneous Speech Pre-Trained Representations in Hyperbolic Space for Speech Emotion Recognition",
+      "venue": "Proc. Interspeech 2025",
+      "url_or_doi": "https://www.isca-archive.org/interspeech_2025/phukan25b_interspeech.html",
+      "verified_live": true,
+      "corroborating_url": "https://arxiv.org/abs/2506.03403",
+      "use_in_paper": "Use for a case in which hyperbolic fusion of speech representations helps emotion recognition."
+    },
+    {
+      "authors": [
+        "Catherine P. Browman",
+        "Louis M. Goldstein"
+      ],
+      "year": 1986,
+      "title": "Towards an articulatory phonology",
+      "venue": "Phonology Yearbook",
+      "url_or_doi": "https://www.cambridge.org/core/journals/phonology/article/abs/towards-an-articulatory-phonology/0DD9DFF7A4E34DB2F9DD651F1FD6FDBC",
+      "verified_live": true,
+      "corroborating_url": "https://www.jstor.org/stable/4615400",
+      "use_in_paper": "Credit temporally overlapping articulatory gestures as a model of coarticulation."
+    },
+    {
+      "authors": [
+        "Khalil Iskarous",
+        "Marianne Pouplier"
+      ],
+      "year": 2022,
+      "title": "Advancements of phonetics in the 21st century: A critical appraisal of time and space in Articulatory Phonology",
+      "venue": "Journal of Phonetics",
+      "url_or_doi": "https://doi.org/10.1016/j.wocn.2022.101195",
+      "verified_live": true,
+      "corroborating_url": "https://epub.ub.uni-muenchen.de/110530/",
+      "use_in_paper": "Use for the role of continuous dynamics, gestural coordination and prosody in articulatory phonology."
+    },
+    {
+      "authors": [
+        "Cheol Jun Cho",
+        "Peter Wu",
+        "Tejas S. Prabhune",
+        "Dhruv Agarwal",
+        "Gopala K. Anumanchipalli"
+      ],
+      "year": 2024,
+      "title": "Coding Speech Through Vocal Tract Kinematics",
+      "venue": "IEEE Journal of Selected Topics in Signal Processing",
+      "url_or_doi": "https://doi.org/10.1109/jstsp.2024.3497655",
+      "verified_live": true,
+      "corroborating_url": "https://arxiv.org/abs/2406.12998",
+      "use_in_paper": "Use for SPARC acoustic-to-articulatory inversion and synthesis from kinematics plus source features."
+    },
+    {
+      "authors": [
+        "Sandesh Aryal",
+        "Ricardo Gutierrez-Osuna"
+      ],
+      "year": 2013,
+      "title": "Articulatory inversion and synthesis: Towards articulatory-based modification of speech",
+      "venue": "2013 IEEE International Conference on Acoustics, Speech and Signal Processing",
+      "url_or_doi": "https://doi.org/10.1109/icassp.2013.6639213",
+      "verified_live": true,
+      "corroborating_url": "https://openalex.org/W1971596446",
+      "use_in_paper": "Use for prior articulatory inversion and synthesis for speech modification."
+    },
+    {
+      "authors": [
+        "Eugene Kharitonov",
+        "Ann Lee",
+        "Adam Polyak",
+        "Yossi Adi",
+        "Jade Copet",
+        "Kushal Lakhotia",
+        "Tu Anh Nguyen",
+        "Morgane Riviere",
+        "Abdelrahman Mohamed",
+        "Emmanuel Dupoux",
+        "Wei-Ning Hsu"
+      ],
+      "year": 2022,
+      "title": "Text-Free Prosody-Aware Generative Spoken Language Modeling",
+      "venue": "Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+      "url_or_doi": "https://aclanthology.org/2022.acl-long.593/",
+      "verified_live": true,
+      "corroborating_url": "https://arxiv.org/abs/2109.03264",
+      "use_in_paper": "Use for explicit duration and pitch alongside discrete content units."
+    },
+    {
+      "authors": [
+        "Adam Polyak",
+        "Yossi Adi",
+        "Jade Copet",
+        "Eugene Kharitonov",
+        "Kushal Lakhotia",
+        "Wei-Ning Hsu",
+        "Abdelrahman Mohamed",
+        "Emmanuel Dupoux"
+      ],
+      "year": 2021,
+      "title": "Speech Resynthesis from Discrete Disentangled Self-Supervised Representations",
+      "venue": "Proc. Interspeech 2021",
+      "url_or_doi": "https://www.isca-archive.org/interspeech_2021/polyak21_interspeech.html",
+      "verified_live": true,
+      "corroborating_url": "https://arxiv.org/abs/2104.00355",
+      "use_in_paper": "Use for discrete content and separately represented prosody in resynthesis, including measured F0 reconstruction."
+    },
+    {
+      "authors": [
+        "Kentaro Onda",
+        "Satoru Fukayama",
+        "Daisuke Saito",
+        "Nobuaki Minematsu"
+      ],
+      "year": 2025,
+      "title": "Benchmarking Prosody Encoding in Discrete Speech Tokens",
+      "venue": "2025 IEEE Automatic Speech Recognition and Understanding Workshop (ASRU)",
+      "url_or_doi": "https://doi.org/10.1109/asru65441.2025.11434685",
+      "verified_live": true,
+      "corroborating_url": "https://arxiv.org/abs/2508.11224",
+      "use_in_paper": "Use for a k-means sensitivity benchmark using controlled prosody changes. Sensitivity and recoverability are different measurements."
+    },
+    {
+      "authors": [
+        "Nicholas Sanders",
+        "Yuanchao Li",
+        "Korin Richmond",
+        "Simon King"
+      ],
+      "year": 2025,
+      "title": "Segmentation-Variant Codebooks for Preservation of Paralinguistic and Prosodic Information",
+      "venue": "Proc. Interspeech 2025",
+      "url_or_doi": "https://www.isca-archive.org/interspeech_2025/sanders25_interspeech.html",
+      "verified_live": true,
+      "corroborating_url": "https://openalex.org/W4415432898",
+      "use_in_paper": "Use for prosodic loss in HuBERT-style units and recovery via segmentation-aware discrete streams."
+    },
+    {
+      "authors": [
+        "Nicolas Ballier",
+        "Artem Saloev",
+        "Erin Pacquetet",
+        "Taylor Arnold"
+      ],
+      "year": 2026,
+      "title": "Is Prosody Encoded in the Neural Audio Codec Mimi?",
+      "venue": "Proc. SpeechProsody 2026",
+      "url_or_doi": "https://www.isca-archive.org/speechprosody_2026/ballier26_speechprosody.html",
+      "verified_live": true,
+      "corroborating_url": "https://arxiv.org/abs/2611.32795",
+      "use_in_paper": "Use for the Mimi experiment varying final-syllable pitch, duration and glissando and testing the eight codebooks."
+    },
+    {
+      "authors": [
+        "Jie-Shiang Yang",
+        "Ya-Tse Wu",
+        "Chi-Chun Lee"
+      ],
+      "year": 2026,
+      "title": "Pitch-Injected Residual Adapter for Tonal Language in Neural Audio Codec",
+      "venue": "Proc. Interspeech 2026",
+      "url_or_doi": "https://www.isca-archive.org/interspeech_2026/yang26g_interspeech.html",
+      "verified_live": true,
+      "corroborating_url": "https://api.crossref.org/works/10.21437/Interspeech.2026-1224",
+      "use_in_paper": "Use for controlled F0 and voiced/unvoiced side information in frozen neural codecs for tonal speech."
+    },
+    {
+      "authors": [
+        "Kentaro Onda",
+        "Satoru Fukayama",
+        "Daisuke Saito",
+        "Nobuaki Minematsu"
+      ],
+      "year": 2026,
+      "title": "Leveraging Soft Distributions of SSL-Derived Discrete Speech Tokens for Downstream Inference",
+      "venue": "Proc. Interspeech 2026",
+      "url_or_doi": "https://www.isca-archive.org/interspeech_2026/onda26_interspeech.html",
+      "verified_live": true,
+      "corroborating_url": "https://arxiv.org/abs/2606.06806",
+      "use_in_paper": "Use for HuBERT/WavLM-derived speech features, hard assignments and soft cluster distributions as downstream inputs."
+    },
+    {
+      "authors": [
+        "Jeongsoo Choi",
+        "Ji-Hoon Kim",
+        "Shujie Hu",
+        "Joon Son Chung"
+      ],
+      "year": 2026,
+      "title": "ProsoCodec: Prosody-Oriented Speech Codec for Voice Conversion",
+      "venue": "Proc. Interspeech 2026",
+      "url_or_doi": "https://www.isca-archive.org/interspeech_2026/choi26d_interspeech.html",
+      "verified_live": true,
+      "corroborating_url": "https://arxiv.org/abs/2606.21888",
+      "use_in_paper": "Use for discrete conditional coding that improves prosody preservation in voice conversion."
+    },
+    {
+      "authors": [
+        "Yixing Li",
+        "Ruobing Xie",
+        "Xingwu Sun",
+        "Yu Cheng",
+        "Zhanhui Kang"
+      ],
+      "year": 2025,
+      "title": "Continuous Speech Tokenizer in Text To Speech",
+      "venue": "Findings of the Association for Computational Linguistics: NAACL 2025",
+      "url_or_doi": "https://aclanthology.org/2025.findings-naacl.184/",
+      "verified_live": true,
+      "corroborating_url": "https://arxiv.org/abs/2410.17081",
+      "use_in_paper": "Cite Cont-SPT for empirical differences in continuity and estimated MOS between continuous and discrete TTS pipelines."
+    },
+    {
+      "authors": [
+        "Tom Kenter",
+        "Vincent Wan",
+        "Chun-An Chan",
+        "Rob Clark",
+        "Jakub Vit"
+      ],
+      "year": 2019,
+      "title": "CHiVE: Varying Prosody in Speech Synthesis with a Linguistically Driven Dynamic Hierarchical Conditional Variational Network",
+      "venue": "International Conference on Machine Learning",
+      "url_or_doi": "https://proceedings.mlr.press/v97/kenter19a.html",
+      "verified_live": true,
+      "corroborating_url": "https://arxiv.org/abs/1905.07195",
+      "use_in_paper": "Use for continuous hierarchical prosody embeddings that generate pitch, energy and duration."
+    },
+    {
+      "authors": [
+        "Neil Zeghidour",
+        "Alejandro Luebs",
+        "Ahmed Omran",
+        "Jan Skoglund",
+        "Marco Tagliasacchi"
+      ],
+      "year": 2022,
+      "title": "SoundStream: An End-to-End Neural Audio Codec",
+      "venue": "IEEE/ACM Transactions on Audio, Speech, and Language Processing",
+      "url_or_doi": "https://doi.org/10.1109/taslp.2021.3129994",
+      "verified_live": true,
+      "corroborating_url": "https://arxiv.org/abs/2107.03312",
+      "use_in_paper": "Use for rate-controlled neural waveform coding with residual VQ and a learned decoder."
+    },
+    {
+      "authors": [
+        "Alexandre Défossez",
+        "Jade Copet",
+        "Gabriel Synnaeve",
+        "Yossi Adi"
+      ],
+      "year": 2023,
+      "title": "High Fidelity Neural Audio Compression",
+      "venue": "Transactions on Machine Learning Research",
+      "url_or_doi": "https://openreview.net/forum?id=ivCd8z8zR2",
+      "verified_live": true,
+      "corroborating_url": "https://arxiv.org/abs/2210.13438",
+      "use_in_paper": "Use for waveform reconstruction, quantized audio latents and perceptual evaluation at specified bandwidths."
+    },
+    {
+      "authors": [
+        "Wei-Ning Hsu",
+        "Benjamin Bolte",
+        "Yao-Hung Hubert Tsai",
+        "Kushal Lakhotia",
+        "Ruslan Salakhutdinov",
+        "Abdelrahman Mohamed"
+      ],
+      "year": 2021,
+      "title": "HuBERT: Self-Supervised Speech Representation Learning by Masked Prediction of Hidden Units",
+      "venue": "IEEE/ACM Transactions on Audio, Speech, and Language Processing",
+      "url_or_doi": "https://doi.org/10.1109/taslp.2021.3122291",
+      "verified_live": true,
+      "corroborating_url": "https://arxiv.org/abs/2106.07447",
+      "use_in_paper": "Use for offline k-means targets in masked speech pretraining. Downstream researchers can cluster the continuous hidden states."
+    },
+    {
+      "authors": [
+        "Sanyuan Chen",
+        "Chengyi Wang",
+        "Zhengyang Chen",
+        "Yu Wu",
+        "Shujie Liu",
+        "Zhuo Chen",
+        "Jinyu Li",
+        "Naoyuki Kanda",
+        "Takuya Yoshioka",
+        "Xiong Xiao",
+        "Jian Wu",
+        "Long Zhou",
+        "Shuo Ren",
+        "Yanmin Qian",
+        "Yao Qian",
+        "Jian Wu",
+        "Michael Zeng",
+        "Xiangzhan Yu",
+        "Furu Wei"
+      ],
+      "year": 2022,
+      "title": "WavLM: Large-Scale Self-Supervised Pre-Training for Full Stack Speech Processing",
+      "venue": "IEEE Journal of Selected Topics in Signal Processing",
+      "url_or_doi": "https://doi.org/10.1109/jstsp.2022.3188113",
+      "verified_live": true,
+      "corroborating_url": "https://arxiv.org/abs/2110.13900",
+      "use_in_paper": "Use for continuous self-supervised speech representations trained with masked prediction and denoising. Downstream discretization is a separate choice."
+    },
+    {
+      "authors": [
+        "Zhihao Du",
+        "Qian Chen",
+        "Shiliang Zhang",
+        "Kai Hu",
+        "Heng Lu",
+        "Yexin Yang",
+        "Hangrui Hu",
+        "Siqi Zheng",
+        "Yue Gu",
+        "Ziyang Ma",
+        "Zhifu Gao",
+        "Zhijie Yan"
+      ],
+      "year": 2024,
+      "title": "CosyVoice: A Scalable Multilingual Zero-shot Text-to-speech Synthesizer based on Supervised Semantic Tokens",
+      "venue": "arXiv preprint",
+      "url_or_doi": "https://arxiv.org/abs/2407.05407",
+      "verified_live": true,
+      "corroborating_url": "https://openalex.org/W4400518537",
+      "use_in_paper": "Use for supervised semantic speech tokens and conditional flow matching for waveform synthesis in multilingual TTS."
+    },
+    {
+      "authors": [
+        "Hangrui Hu",
+        "Xinfa Zhu",
+        "Ting He",
+        "Dake Guo",
+        "Bin Zhang",
+        "Xiong Wang",
+        "Zhifang Guo",
+        "Ziyue Jiang",
+        "Hongkun Hao",
+        "Zishan Guo",
+        "Xinyu Zhang",
+        "Pei Zhang",
+        "Baosong Yang",
+        "Jin Xu",
+        "Jingren Zhou",
+        "Junyang Lin"
+      ],
+      "year": 2026,
+      "title": "Qwen3-TTS Technical Report",
+      "venue": "arXiv preprint",
+      "url_or_doi": "https://arxiv.org/abs/2601.15621",
+      "verified_live": true,
+      "corroborating_url": "https://github.com/QwenLM/Qwen3-TTS",
+      "use_in_paper": "Use for Qwen-TTS-Tokenizer-12Hz (12.5 frames/s, 16 codebook layers) and distinguish its 25-Hz single-codebook counterpart."
+    },
+    {
+      "authors": [
+        "Kentaro Onda",
+        "Hayato Futami",
+        "Yosuke Kashiwagi",
+        "Emiru Tsunoo",
+        "Shinji Watanabe"
+      ],
+      "year": 2026,
+      "title": "Phonological Tokenizer: Prosody-Aware Phonetic Token via Multi-Objective Fine-Tuning with Differentiable K-Means",
+      "venue": "IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)",
+      "url_or_doi": "https://doi.org/10.1109/icassp55912.2026.11464405",
+      "verified_live": true,
+      "corroborating_url": "https://arxiv.org/abs/2601.19781",
+      "use_in_paper": "Use for differentiable k-means speech units explicitly optimized to retain phonetic content and prosody with joint ASR and resynthesis objectives."
+    },
+    {
+      "authors": [
+        "Mingrui Liang",
+        "Kentaro Onda",
+        "Shinji Watanabe"
+      ],
+      "year": 2026,
+      "title": "PhonoVoxtLM: Exploring Single-Codebook Phonological Tokens for Speech Understanding and Generation",
+      "venue": "arXiv preprint",
+      "url_or_doi": "https://arxiv.org/abs/2610.18469",
+      "verified_live": true,
+      "corroborating_url": "https://api.datacite.org/dois/10.48550/arXiv.2610.18469",
+      "use_in_paper": "Use for a single phonological codebook in a speech LM, including measured recognition and synthesis trade-offs against WavLM k-means units."
+    },
+    {
+      "authors": [
+        "Johannes Bjerva"
+      ],
+      "year": 2024,
+      "title": "The Role of Typological Feature Prediction in NLP and Linguistics",
+      "venue": "Computational Linguistics",
+      "url_or_doi": "https://aclanthology.org/2024.cl-2.8/",
+      "verified_live": true,
+      "corroborating_url": "https://openalex.org/W4388834668",
+      "use_in_paper": "Use for limits on linguistic interpretations of typological prediction and the need to specify the linguistic question answered by a model score."
+    }
+  ],
+  "red_lines_do_not_overclaim": [
+    "Do not claim the first articulatory feature representation, phonetic word embedding, hyperbolic phoneme representation, Lorentz language embedding or multilingual hyperbolic prosody codebook. Cite PanPhon, PWESuite, Nickel and Kiela, Tan and colleagues, and NOVA-ARC for the respective precedents.",
+    "Report six bits as the maximum width of one of 64 code indices. L2 reports 57 occupied cells and 5.292 bits for ARM_2, versus 45 and 4.393 for ARM_1. End-to-end rate requires all indices, fallback bytes or other reversible payloads, lengths and side information. The reports do not establish six bits per word, per UTF-8 character, or an acoustic bitrate.",
+    "Limit lossless UTF-8 wording to the reported 1,600/1,600 tested round trips. Text reconstruction establishes neither recovery of pronunciations nor lossless reconstruction of audio. The reports do not establish reversibility from an isolated K=64 index.",
+    "Do not attribute the advantage over ARM_1 to negative curvature alone. ARM_2 receives PanPhon-derived inputs and Task 2 rewards a PanPhon-defined partition. A matched high-dimensional Euclidean quantizer using the same features, code budget and scoring rule is needed to isolate curvature. Recovering feature-derived labels is weaker evidence than predicting unseen phonological contrasts from independent observations.",
+    "Attribute the aggregate +31.13 points to ARM_2 versus ARM_1 on Task 2. Do not attach C7’s Holm p=1.89e-11 or its 9/10 family count to that contrast. C7 compares ARM_3 with ARM_1. The permitted family table does not establish the proposed 10/10 count for ARM_2 versus ARM_1 on Task 2.",
+    "Do not describe ten held-out family groups as ten independent replications or a control for every source of relatedness. Shared scripts, contact, borrowing and transcription conventions can cross a genealogical split. The family-clustered ratchets were exploratory and the strict eight-cell review passed only C4, C5 and C7. “Unseen” describes the experimental split. Exposure during Qwen pretraining is unknown.",
+    "Report the product H^27 × H^2 in 28+3 Lorentz ambient coordinates. Do not call it a single H^31 hyperboloid, assign intrinsic dimension 31 to the observations, or interpret a small constraint residual as proof of linguistic fidelity.",
+    "Report 68.98% as the smallest tabulated Recall@10 loss among four tested Euclidean maps on the 800 lexemes. Rounding it to about 69% is valid. A strict lower bound of ≥69%, a theorem about every 2D map, or a claim that 69% of phonological or acoustic information vanished is unsupported. The native Recall@10 of 1 compares the reference neighborhood with itself.",
+    "Keep projection, quantization and temporal sampling distinct. The 2D maps were diagnostic only, and BPE does not project words onto a Euclidean plane. A discrete code sequence can drive a decoder that produces continuously varying F0. A continuous latent or curved metric alone gives no guarantee of perceptual smoothness.",
+    "Use L19 as the best of the sampled depths for the four labels nasal, voiced, labial and high. With 625/800 test items in Latin script and no matched orthographic control, do not claim eight causal articulatory neurons, a precisely localized layer peak, independence from graphemes, or actual vocal-tract motion. The semantic and articulatory AUROCs concern different targets.",
+    "The 81,984-byte sensor comprises FP16 weights and FP32 biases for eight L15 semantic-domain targets read from L07. Do not describe it as an L19 articulatory sensor, an entirely FP16 model, a new cross-model transfer result, a measured inference speedup, or an equal-budget eight-vs-eight linear victory. Compare the reported medians with their neuron sets, prediction forms and byte counts.",
+    "Keep the prespecified semantic outcome FALSIFIED_OR_KILLED. Task 1 at 0.2663 missed the gates. The value p=1.0 for the adjusted ARM_3–ARM_0 comparison is not a test that accuracy equals exactly 0.25. The outcome places no universal ceiling on word meaning, context-conditioned models or sound symbolism.",
+    "Report the −18.13-point Task 2 change for one 50/50 block weighting, one codebook size, one model and one seed. Do not transfer C6’s Task 4 p-values to Task 2 or present capacity, curvature or semantic noise as an isolated causal mechanism. Matched random-block controls, other weights and rates would separate these explanations.",
+    "Do not advertise a demonstrated voice or prosody tokenizer from this run. No waveform, F0 contour, duration, voicing boundary, coarticulatory movement, intelligibility score or listener judgment was measured. A voice claim needs recorded or resynthesized speech, matched rate and decoder controls, and acoustic or listener outcomes.",
+    "The absence of a screened paper with all four components cannot establish world priority or validate a causal explanation. Describe the reproducible intersection and distinguish the project’s own earlier CT-08 and #1111 methods from measurements made in this run."
+  ]
+}

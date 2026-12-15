@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Show &amp; Tell Audio Showcase — Capacity Dilution in Fixed-Bit Articulatory Codebooks</title>
+<style>
+  :root {
+    --lime: #86c232;
+    --charcoal: #222629;
+    --bg: #f3f5f4;
+    --surface: #ffffff;
+    --ink: #25292b;
+    --muted: #626b70;
+    --link: #446e19;
+    --border: #d8dfe0;
+    --warn-bg: #fff6e6;
+    --warn-border: #d9822b;
+    --warn-ink: #7a4100;
+    --pass-bg: #eef7e0;
+    --fail-bg: #fdeeee;
+    --fail-ink: #9c2323;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.55;
+    font-size: 15px;
+  }
+  a { color: var(--link); text-decoration: none; font-weight: 600; }
+  a:hover { text-decoration: underline; }
+  header {
+    background: var(--charcoal);
+    color: #f3f5f4;
+    border-bottom: 4px solid var(--lime);
+    padding: 20px 24px;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  .brand-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .brand-row img {
+    height: 44px;
+    width: auto;
+    display: block;
+  }
+  .brand-title h1 {
+    margin: 0;
+    font-size: 1.35rem;
+    letter-spacing: -0.01em;
+    color: #ffffff;
+  }
+  .brand-title p {
+    margin: 4px 0 0;
+    color: #c2c9cc;
+    font-size: 0.92rem;
+  }
+  .scope-banner {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--lime);
+    padding: 14px 18px;
+    margin: 18px 0;
+    border-radius: 4px;
+  }
+  .scope-banner.caution {
+    background: var(--warn-bg);
+    border-color: #ecd1a8;
+    border-left-color: var(--warn-border);
+    color: var(--warn-ink);
+  }
+  .scope-banner strong { color: var(--charcoal); }
+  .scope-banner.caution strong { color: var(--warn-ink); }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+    margin: 16px 0 22px;
+  }
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--charcoal);
+    border-radius: 4px;
+    padding: 12px 14px;
+  }
+  .kpi.lime { border-top-color: var(--lime); }
+  .kpi.alert { border-top-color: #b83227; }
+  .kpi .label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .kpi .val { font-size: 1.28rem; font-weight: 700; color: var(--charcoal); margin-top: 2px; }
+  .kpi .sub { font-size: 0.80rem; color: var(--muted); margin-top: 2px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+  }
+  .card.illustration {
+    border-color: #e2b98a;
+    border-top: 4px solid var(--warn-border);
+  }
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .card h2 {
+    margin: 0;
+    font-size: 1.12rem;
+    color: var(--charcoal);
+  }
+  .badge {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 3px;
+    letter-spacing: 0.03em;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  .badge.sealed { background: var(--pass-bg); color: #2f520d; border: 1px solid #b8d888; }
+  .badge.brief { background: #e8eef2; color: var(--charcoal); border: 1px solid #c3cfd6; }
+  .badge.illus { background: var(--warn-bg); color: var(--warn-ink); border: 1px solid var(--warn-border); }
+  .badge.pass { background: var(--pass-bg); color: #2f520d; }
+  .badge.fail { background: var(--fail-bg); color: var(--fail-ink); }
+  .player-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: #f8fafa;
+    border: 1px solid var(--border);
+    padding: 10px 12px;
+    border-radius: 4px;
+    margin: 10px 0 12px;
+  }
+  audio {
+    flex: 1 1 320px;
+    min-width: 240px;
+    height: 38px;
+  }
+  .toggle-group {
+    display: inline-flex;
+    border: 1px solid var(--charcoal);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .toggle-btn {
+    border: 0;
+    background: #ffffff;
+    color: var(--charcoal);
+    padding: 6px 11px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .toggle-btn.active {
+    background: var(--charcoal);
+    color: var(--lime);
+  }
+  .meta-line {
+    font-size: 0.82rem;
+    color: var(--muted);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    margin-bottom: 10px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    margin: 10px 0;
+  }
+  th, td {
+    text-align: left;
+    padding: 7px 9px;
+    border-bottom: 1px solid var(--border);
+  }
+  th {
+    background: #f5f7f6;
+    color: var(--charcoal);
+    font-weight: 700;
+    font-size: 0.79rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.86em;
+    background: #eff2f1;
+    padding: 1px 4px;
+    border-radius: 3px;
+  }
+  details {
+    margin-top: 10px;
+    background: #f8fafa;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 8px 12px;
+  }
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--charcoal);
+    font-size: 0.88rem;
+  }
+  .cue-list {
+    margin: 8px 0 2px;
+    font-size: 0.88rem;
+    color: #363c3f;
+  }
+  .cue-line {
+    padding: 4px 6px;
+    border-radius: 3px;
+    margin-bottom: 3px;
+  }
+  .cue-line.active-cue {
+    background: var(--pass-bg);
+    border-left: 3px solid var(--lime);
+  }
+  .cue-ts {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.82em;
+    color: var(--muted);
+  }
+  .cue-role {
+    font-weight: 700;
+    color: var(--charcoal);
+  }
+  .fig-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin: 18px 0;
+  }
+  figure {
+    margin: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px;
+  }
+  figure img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border: 1px solid #e4e8e9;
+  }
+  figcaption {
+    margin-top: 9px;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  footer {
+    margin: 26px 0 32px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 0.84rem;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap brand-row">
+    <img src="audio_demos/atlas-logo.png" alt="Atlas logo">
+    <div class="brand-title">
+      <h1>Show &amp; Tell Audio Showcase — Fixed-Bit Articulatory Codebooks &amp; Capacity Dilution</h1>
+      <p>100% Offline Companion to <code>PAPER_UNIFIED_LINGUISTICS_MVP.md</code> &middot; Sealed Source: <code>PVFT-QMD-ROSETTA-TOKENIZER-01 (R1)</code> &middot; Unified Style Sheet for Linguistics</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="scope-banner">
+    <strong>Sealed Silicon Data, Rate Accounting, and Required Ablations (Standalone Scope Boundary):</strong>
+    All sealed measurements in <code>blind_qmd_rosetta_tokenizer_toy_20261215</code> cover <strong>1,600 written WOLD lexemes</strong> (<strong>800 FIT</strong> across 10 Glottolog families + <strong>800 held-out OOD test</strong> across 10 disjoint Glottolog families), <code>24D</code> PanPhon articulatory vectors, and frozen <code>Qwen3.5-4B</code> activations on Blackwell (<code>sm_120</code>). <strong>Zero recorded speech waveforms or speech-codec benchmarks were measured in the sealed run.</strong>
+    Codebook capacity is <code>K = 64</code> cells (<strong>6.0-bit maximum index width</strong>), while lossless UTF-8 recovery uses a <strong>11.6013 B</strong> mean reversible packet (<code>3</code>-byte header + exact raw UTF-8 fallback payload; not a 6-bit word compression rate or acoustic bitrate).
+    Pre-registered bare-word semantic verdict: <code>FALSIFIED_OR_KILLED</code>; strict <code>global-multiplicity</code> exited <code>2</code> (<strong>3/8 cells</strong> passed); 10-family clustered ratchets downgraded to <code>EXPLORATORY_CLUSTERED_UNITS</code>.
+    For <code>ARM_3</code> vs <code>ARM_2</code> under this <code>50/50</code> recipe, Task 1 showed a <code>+2.50 pp</code> shift (<code>193/800 = 0.2413 &rarr; 213/800 = 0.2663</code>; <code>150</code> gains vs <code>130</code> losses across all <code>10</code> families, <code>6/10</code> families improved) that failed the pre-registered statistical gate (exact McNemar <code>p = 0.256139</code>, Holm <code>p = 1.0</code>), while Task 4 joint cell <code>C6</code> (<code>-4.13 pp</code>, <code>1/10</code> families positive) gave family-level exact Wilcoxon <code>p = 9/512 = 0.017578125</code> (<code>W = 4.5</code>) alongside non-passing global Holm-adjusted McNemar <code>p = 0.1153144944</code>.
+    Four follow-ups remain required (§6): (1) equal-bit <code>31D</code> Euclidean PanPhon Voronoi ablation to separate curvature from PanPhon supervision, (2) non-Latin script and grapheme de-confounding for <code>L19</code>, (3) multi-LLM, sentence-context, bit-rate sweep, and matched random-block fusion replication, and (4) the proposed recorded-speech codec benchmark.
+    Provenance split: pure-CPU verification pins <code>per_lexeme_ood_predictions.csv</code> (strictly the <code>800</code> held-out OOD lexemes and zero FIT rows) by exact SHA-256, reconciles all arm/family aggregates plus individual Demo 1&ndash;2 rows from that CSV, verifies <code>192/192</code> FIT-only prototypes, reconstructs <code>64/64</code> <code>ARM_3</code> FIT centroid Rosetta-8 slices (<code>&lt; 1e-12</code>), and verifies exact float64 ID-keyed <code>800/800</code> OOD Rosetta-8 vector binding/alignment; full 39D <code>ARM_3</code> assignment parity (<code>800/800</code> FIT and <code>800/800</code> OOD) requires external unbundled 31D Lorentz WOLD vectors and is attributed to the Blackwell <code>sm_120</code> replay summary in <code>arm3_blackwell_feature_witness.json</code>.
+    Demos 1&ndash;2 are deterministic Klatt vocal-tract sonifications of sealed WOLD FIT-only cell prototypes, and Demo 3 sonifies the held-out anchor and actual held-out 5-nearest neighbors under exact registered R1 geometry (<code>SONIFICATION_OF_SEALED_WOLD_CSV</code>). Demo 4 is an explicitly labeled acoustic mechanism illustration (<code>ACOUSTIC_MECHANISM_ILLUSTRATION</code>).
+  </div>
+
+  <div class="scope-banner caution">
+    <strong>Two Independent Prior-Art Audits (Codex <code>56</code> refs &amp; Gemini <code>53</code> refs):</strong>
+    Both sibling-blind audits converged on <code>NARROW_NOVEL_INTERSECTION_ONLY</code> and ruled Claim 5 (continuous vs. discrete speech/prosody tokenization) <code>SCOOPED_DO_NOT_CLAIM_NOVEL</code> (Polyak et al. 2021; Kharitonov et al. 2022; Cho et al. 2024 SPARC; Meng et al. 2025 MELLE; Onda et al. 2026a, 2026b; Osakuade &amp; King 2026; Vigneaux &amp; Cole 2026). The two audits differed on Claim 2 (Codex: <code>PARTIALLY_PRIOR_ART_REFRAME</code>; Gemini: <code>SCOOPED_DO_NOT_CLAIM_NOVEL</code>).
+  </div>
+
+  <section class="kpi-grid" aria-label="Sealed Blackwell R1 Metrics">
+    <div class="kpi alert">
+      <div class="label">Pre-Reg &amp; Clustered</div>
+      <div class="val">FALSIFIED</div>
+      <div class="sub">KILL-1/2 fired; 3/8 cells (exit 2); EXPLORATORY_CLUSTERED_UNITS</div>
+    </div>
+    <div class="kpi lime">
+      <div class="label">ARM_2 31D Lorentz (T2)</div>
+      <div class="val">0.7588</div>
+      <div class="sub">+31.13 pp vs BPE (10/10); 6-bit max idx / 11.6013 B pkt</div>
+    </div>
+    <div class="kpi alert">
+      <div class="label">50/50 Dilution Delta</div>
+      <div class="val">-18.13 pp</div>
+      <div class="sub">T2 0.7588&rarr;0.5775 (10/10); T1 193/800&rarr;213/800 (Holm 1.0 ns); C6 p = 9/512 (W = 4.5), Holm 0.1153 ns</div>
+    </div>
+    <div class="kpi">
+      <div class="label">2D Min Recall@10 Loss</div>
+      <div class="val">68.98%</div>
+      <div class="sub">MDS 68.98% to PCA 91.10% (800 WOLD OOD)</div>
+    </div>
+    <div class="kpi">
+      <div class="label">L19 PanPhon AUROC</div>
+      <div class="val">0.7912</div>
+      <div class="sub">4 separate k&le;8 axis probes (Latin un-deconfounded)</div>
+    </div>
+    <div class="kpi lime">
+      <div class="label">Classical Pullback L07&rarr;L15</div>
+      <div class="val">r = +0.7049</div>
+      <div class="sub">81,984 B (80.0625 KiB) stored params, 0 L15 MLP wts at eval (offline build reads frozen gate/up rows once)</div>
+    </div>
+  </section>
+
+  <!-- DEMO 0 -->
+  <article class="card" id="demo0">
+    <div class="card-head">
+      <h2>Demo 0 — Executive Spoken Briefing (Piper Offline Neural Voice)</h2>
+      <span class="badge brief">SPOKEN_SUMMARY_OF_SEALED_RESULTS_AND_PRIOR_ART</span>
+    </div>
+    <div class="meta-line">22,050 Hz &middot; 16-bit PCM Mono &middot; Duration: 155.01 s &middot; Peak: -1.41 dBFS &middot; RMS: -20.04 dBFS</div>
+    <div class="player-bar">
+      <audio id="audio-demo0" controls preload="metadata" src="audio_demos/demo0_tell_executive_briefing.wav"></audio>
+      <a href="audio_demos/demo0_tell_executive_briefing.wav" download>Download WAV</a>
+    </div>
+    <details open>
+      <summary>Complete Verbatim Spoken Transcript (Timestamped Cue Highlighting)</summary>
+      <div class="cue-list">
+        <div class="cue-line" data-demo="demo0" data-start="0.000" data-end="155.007"><span class="cue-ts">[00:00.0&ndash;02:35.0]</span> <span class="cue-role">Narrator Briefing:</span> All sealed Blackwell silicon measurements cover sixteen hundred written World Loanword Database lexemes, split into eight hundred fit lexemes across ten Glottolog families and eight hundred held-out test lexemes across ten disjoint families, paired with 24-dimensional PanPhon articulatory vectors and frozen Qwen 3.5 four-billion text activations. Zero recorded speech waveforms or speech-codec benchmarks were evaluated in the sealed run. Two independent prior-art audits converged on a narrow novel intersection only, and ruled continuous versus discrete speech prosody established prior art, crediting Polyak, Kharitonov, SPARC, MELLE, Onda, Osakuade, and Vigneaux. On live silicon, the pre-registered bare-word semantic hypothesis was falsified at 0.2663 accuracy versus 0.25 chance, global multiplicity exited 2 with 3 of 8 cells passing, and ten-family clustered ratchets downgraded to exploratory clustered units. Codebook capacity is 64 cells, giving a six-bit maximum index width, while lossless UTF-8 recovery uses an 11.6013-byte mean reversible fallback packet, not a six-bit compression or audio bitrate. Under this 50-50 fusion recipe on one model, split, and seed, adding near-chance semantic neurons lowered unseen-family Task 2 accuracy by 18.13 percentage points, while the observed plus 2.50 percentage-point Task 1 shift from 193 of 800 to 213 of 800 failed the pre-registered statistical gate at exact McNemar p equals 0.256139 and Holm p equals 1.0. Across all ten families there were 150 gains and 130 losses. Six families improved. On Task 4 joint cell C6, Arm 3 trailed Arm 2 by 4.13 percentage points with family-level exact Wilcoxon p equals 9 over 512, or 0.017578125, alongside non-passing global Holm-adjusted McNemar p equals 0.1153144944. Four follow-ups remain required: an equal-bit 31-dimensional Euclidean PanPhon baseline, non-Latin script controls for layer 19, multi-model sentence-context and random-block fusion replication, and our proposed recorded-speech benchmark. Demos one and two sonify sealed WOLD fit-split cell prototypes, Demo three sonifies a held-out anchor and its actual held-out neighbors under registered R1 geometry, and Demo four is an explicitly labeled acoustic mechanism illustration.</div>
+      </div>
+    </details>
+  </article>
+
+  <!-- DEMO 1 -->
+  <article class="card" id="demo1">
+    <div class="card-head">
+      <h2>Demo 1 — Unseen-Family Preservation: Native 31D Lorentz (<code>ARM_2</code>) vs. Flat BPE (<code>ARM_1</code>)</h2>
+      <span class="badge sealed">SONIFICATION_OF_SEALED_WOLD_CSV</span>
+    </div>
+    <div class="meta-line">Full Show-and-Tell: 125.24 s (-19.52 dBFS) &middot; Standalone Show-Only A/B: 13.54 s (-18.86 dBFS) &middot; Prototypes: Strictly FIT-only (0 held-out overlap, T2 threshold 0.9174)</div>
+    <div class="player-bar">
+      <audio id="audio-demo1" controls preload="metadata" src="audio_demos/demo1_show_and_tell_unseen_family_lorentz_vs_bpe.wav"></audio>
+      <div class="toggle-group" role="group" aria-label="Demo 1 track toggle">
+        <button class="toggle-btn active" type="button" onclick="switchTrack('demo1', 'audio_demos/demo1_show_and_tell_unseen_family_lorentz_vs_bpe.wav', this)">Full Show &amp; Tell</button>
+        <button class="toggle-btn" type="button" onclick="switchTrack('demo1', 'audio_demos/demo1_show_only.wav', this)">Show-Only A/B</button>
+      </div>
+    </div>
+    <table>
+      <thead>
+        <tr><th>Lexeme ID</th><th>Family / Language (Glottocode)</th><th>Surface / IPA (Gloss)</th><th>ARM_2 Lorentz (FIT Proto)</th><th>ARM_1 Flat BPE (FIT Proto)</th><th>Formants F1/F2 (Target &rarr; A2 vs A1)</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>404358</code></td>
+          <td>Austronesian &middot; Hawaiian (<code>hawa1245</code>)</td>
+          <td><code>umauma</code> /u m a u m a/ (CHEST)</td>
+          <td>FIT Cell <code>15</code> (n=10) <span class="badge pass">PASS</span> (cos 0.9480)</td>
+          <td>FIT Cell <code>43</code> (n=55) <span class="badge fail">FAIL</span> (cos 0.8436)</td>
+          <td>622/720 &rarr; 491/1079 vs 557/1545 Hz</td>
+        </tr>
+        <tr>
+          <td><code>390917</code></td>
+          <td>Otomanguean &middot; Mezquital Otomi (<code>mezq1235</code>)</td>
+          <td><code>&#x27;bomu</code> /ˀb o m u/ (SAND)</td>
+          <td>FIT Cell <code>25</code> (n=8) <span class="badge pass">PASS</span> (cos 0.9278)</td>
+          <td>FIT Cell <code>50</code> (n=39) <span class="badge fail">FAIL</span> (cos 0.7816)</td>
+          <td>369/720 &rarr; 384/878 vs 512/1697 Hz</td>
+        </tr>
+        <tr>
+          <td><code>398504</code></td>
+          <td>Saharan &middot; Central Kanuri (<code>cent2050</code>)</td>
+          <td><code>kùwúì</code> /k ù/u w ú/u ì/i/ (CHICKEN)</td>
+          <td>FIT Cell <code>38</code> (n=13) <span class="badge pass">PASS</span> (cos 0.9790)</td>
+          <td>FIT Cell <code>57</code> (n=12) <span class="badge fail">FAIL</span> (cos 0.7220)</td>
+          <td>260/720 &rarr; 260/720 vs 793/1503 Hz</td>
+        </tr>
+        <tr>
+          <td><code>393919</code></td>
+          <td>Sino-Tibetan &middot; Manange (<code>mana1288</code>)</td>
+          <td><code>3mʷo_mi)</code> /mʷ o + m i/ (WOMAN)</td>
+          <td>FIT Cell <code>15</code> (n=10) <span class="badge pass">PASS</span> (cos 0.9689)</td>
+          <td>FIT Cell <code>13</code> (n=22) <span class="badge fail">FAIL</span> (cos 0.8350)</td>
+          <td>260/720 &rarr; 491/1079 vs 460/1161 Hz</td>
+        </tr>
+      </tbody>
+    </table>
+    <details>
+      <summary>Complete Verbatim Spoken Transcript (Intro, All 4 Examples, Outro — Timestamped)</summary>
+      <div class="cue-list">
+        <div class="cue-line" data-demo="demo1" data-start="0.000" data-end="43.636"><span class="cue-ts">[00:00.0&ndash;00:43.6]</span> <span class="cue-role">Intro:</span> Demo one: sonification of four held-out lexemes from four unseen Glottolog families using strictly fit-split cell prototypes with zero held-out overlap. Across eight hundred unseen lexemes at K equals 64 cells, six-bit maximum index width and 11.6013-byte mean lossless packet, the 31-dimensional FP64 Lorentz PanPhon codebook scored 75.88 percent on Task 2 versus 44.75 percent for flat BPE, positive on all ten unseen families under exploratory clustered evaluation. For each lexeme, hear three vocal-tract realizations: target articulatory profile, then Arm 2 fit-split cell prototype, then Arm 1 flat BPE fit-split cell prototype.</div>
+        <div class="cue-line" data-demo="demo1" data-start="44.036" data-end="56.283"><span class="cue-ts">[00:44.0&ndash;00:56.3]</span> <span class="cue-role">Example 1:</span> Example 1: Austronesian family, Hawaiian, Glottocode hawa1245, gloss chest. Target, then Arm 2 fit-split cell 15, then Arm 1 flat BPE fit-split cell 43.</div>
+        <div class="cue-line" data-demo="demo1" data-start="59.847" data-end="72.510"><span class="cue-ts">[00:59.8&ndash;01:12.5]</span> <span class="cue-role">Example 2:</span> Example 2: Otomanguean family, Mezquital Otomi, Glottocode mezq1235, gloss sand. Target, then Arm 2 fit-split cell 25, then Arm 1 flat BPE fit-split cell 50.</div>
+        <div class="cue-line" data-demo="demo1" data-start="76.075" data-end="88.115"><span class="cue-ts">[01:16.1&ndash;01:28.1]</span> <span class="cue-role">Example 3:</span> Example 3: Saharan family, Central Kanuri, Glottocode cent2050, gloss chicken. Target, then Arm 2 fit-split cell 38, then Arm 1 flat BPE fit-split cell 57.</div>
+        <div class="cue-line" data-demo="demo1" data-start="91.680" data-end="103.915"><span class="cue-ts">[01:31.7&ndash;01:43.9]</span> <span class="cue-role">Example 4:</span> Example 4: Sino-Tibetan family, Manange, Glottocode mana1288, gloss woman. Target, then Arm 2 fit-split cell 15, then Arm 1 flat BPE fit-split cell 13.</div>
+        <div class="cue-line" data-demo="demo1" data-start="107.480" data-end="125.245"><span class="cue-ts">[01:47.5&ndash;02:05.2]</span> <span class="cue-role">Outro:</span> Arm 2 fit-split prototypes track target formant height, backness, and nasality closely, whereas flat BPE assigns unseen-family words to mismatched cells. An equal-bit 31-dimensional Euclidean PanPhon Voronoi baseline remains required to separate hyperbolic curvature from PanPhon supervision.</div>
+      </div>
+    </details>
+  </article>
+
+  <!-- DEMO 2 -->
+  <article class="card" id="demo2">
+    <div class="card-head">
+      <h2>Demo 2 — Capacity-Dilution Delta (-18.13 pp): <code>ARM_2</code> Lorentz vs. 50/50 Fused <code>ARM_3</code></h2>
+      <span class="badge sealed">SONIFICATION_OF_SEALED_WOLD_CSV</span>
+    </div>
+    <div class="meta-line">Full Show-and-Tell: 167.84 s (-19.77 dBFS) &middot; Standalone Show-Only A/B: 13.54 s (-18.96 dBFS) &middot; Prototypes: Strictly FIT-only (0 held-out overlap, T2 threshold 0.9174)</div>
+    <div class="player-bar">
+      <audio id="audio-demo2" controls preload="metadata" src="audio_demos/demo2_show_and_tell_capacity_dilution_tax.wav"></audio>
+      <div class="toggle-group" role="group" aria-label="Demo 2 track toggle">
+        <button class="toggle-btn active" type="button" onclick="switchTrack('demo2', 'audio_demos/demo2_show_and_tell_capacity_dilution_tax.wav', this)">Full Show &amp; Tell</button>
+        <button class="toggle-btn" type="button" onclick="switchTrack('demo2', 'audio_demos/demo2_show_only.wav', this)">Show-Only A/B</button>
+      </div>
+    </div>
+    <table>
+      <thead>
+        <tr><th>Lexeme ID</th><th>Family / Language (Glottocode)</th><th>Surface / IPA (Gloss)</th><th>ARM_2 Lorentz (FIT Proto)</th><th>ARM_3 Diluted (FIT Proto)</th><th>Formants F1/F2 (Target &rarr; A2 vs A3)</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>454309</code></td>
+          <td>Austronesian &middot; Standard Indonesian (<code>indo1316</code>)</td>
+          <td><code>membeku</code> /m e m b e k u/ (FREEZE)</td>
+          <td>FIT Cell <code>25</code> (n=8) <span class="badge pass">PASS</span> (cos 0.9624)</td>
+          <td>FIT Cell <code>7</code> (n=26) <span class="badge fail">FAIL</span> (cos 0.8957)</td>
+          <td>420/1285 &rarr; 384/878 vs 530/1493 Hz</td>
+        </tr>
+        <tr>
+          <td><code>397846</code></td>
+          <td>Otomanguean &middot; Mezquital Otomi (<code>mezq1235</code>)</td>
+          <td><code>ndäni</code> /n d ɐ n i/ (RAM)</td>
+          <td>FIT Cell <code>1</code> (n=24) <span class="badge pass">PASS</span> (cos 0.9622)</td>
+          <td>FIT Cell <code>11</code> (n=18) <span class="badge fail">FAIL</span> (cos 0.8900)</td>
+          <td>497/2283 &rarr; 510/1493 vs 572/1400 Hz</td>
+        </tr>
+        <tr>
+          <td><code>392015</code></td>
+          <td>Sino-Tibetan &middot; Manange (<code>mana1288</code>)</td>
+          <td><code>1tsʰo</code> /tsʰ o/ (SWAMP)</td>
+          <td>FIT Cell <code>37</code> (n=1) <span class="badge pass">PASS</span> (cos 0.9790)</td>
+          <td>FIT Cell <code>21</code> (n=7) <span class="badge fail">FAIL</span> (cos 0.8959)</td>
+          <td>541/1634 &rarr; 568/1977 vs 517/1706 Hz</td>
+        </tr>
+        <tr>
+          <td><code>453399</code></td>
+          <td>Tai-Kadai &middot; Thai (<code>thai1261</code>)</td>
+          <td><code>มัน</code> /m a n/ (HE)</td>
+          <td>FIT Cell <code>46</code> (n=11) <span class="badge pass">PASS</span> (cos 0.9497)</td>
+          <td>FIT Cell <code>45</code> (n=19) <span class="badge fail">FAIL</span> (cos 0.8182)</td>
+          <td>860/1563 &rarr; 569/1718 vs 497/1396 Hz</td>
+        </tr>
+      </tbody>
+    </table>
+    <details>
+      <summary>Complete Verbatim Spoken Transcript (Intro, All 4 Examples, Outro — Timestamped)</summary>
+      <div class="cue-list">
+        <div class="cue-line" data-demo="demo2" data-start="0.000" data-end="43.261"><span class="cue-ts">[00:00.0&ndash;00:43.3]</span> <span class="cue-role">Intro:</span> Demo two: the negative capacity-dilution result using strictly fit-split cell prototypes. Under this 50-50 variance fusion recipe on one frozen model, one Glottolog split, and one main seed, combining near-chance layer 15 bare-word semantic neurons with the 64-cell Lorentz codebook left semantic accuracy at 26.63 percent while lowering unseen-family Task 2 accuracy by 18.13 percentage points, from 75.88 percent in Arm 2 to 57.75 percent in Arm 3 across all ten unseen families. Listen to four held-out lexemes where Arm 2 passes and fused Arm 3 fails: Target, then Arm 2 fit-split prototype, then Arm 3 fit-split prototype.</div>
+        <div class="cue-line" data-demo="demo2" data-start="43.661" data-end="56.768"><span class="cue-ts">[00:43.7&ndash;00:56.8]</span> <span class="cue-role">Example 1:</span> Example 1: Austronesian family, Standard Indonesian, Glottocode indo1316, gloss freeze. Target, then Arm 2 fit-split cell 25, then diluted Arm 3 fit-split cell 7.</div>
+        <div class="cue-line" data-demo="demo2" data-start="60.333" data-end="72.399"><span class="cue-ts">[01:00.3&ndash;01:12.4]</span> <span class="cue-role">Example 2:</span> Example 2: Otomanguean family, Mezquital Otomi, Glottocode mezq1235, gloss ram. Target, then Arm 2 fit-split cell 1, then diluted Arm 3 fit-split cell 11.</div>
+        <div class="cue-line" data-demo="demo2" data-start="75.964" data-end="87.938"><span class="cue-ts">[01:16.0&ndash;01:27.9]</span> <span class="cue-role">Example 3:</span> Example 3: Sino-Tibetan family, Manange, Glottocode mana1288, gloss swamp. Target, then Arm 2 fit-split cell 37, then diluted Arm 3 fit-split cell 21.</div>
+        <div class="cue-line" data-demo="demo2" data-start="91.503" data-end="103.387"><span class="cue-ts">[01:31.5&ndash;01:43.4]</span> <span class="cue-role">Example 4:</span> Example 4: Tai-Kadai family, Thai, Glottocode thai1261, gloss he. Target, then Arm 2 fit-split cell 46, then diluted Arm 3 fit-split cell 45.</div>
+        <div class="cue-line" data-demo="demo2" data-start="106.952" data-end="167.836"><span class="cue-ts">[01:47.0&ndash;02:47.8]</span> <span class="cue-role">Outro:</span> Under this equal-variance 64-cell recipe, mixing near-chance bare-word semantic neurons cut unseen-family Task 2 accuracy by 18.13 percentage points, while the observed plus 2.50 percentage-point Task 1 shift from 193 of 800 to 213 of 800 failed the pre-registered statistical gate with exact McNemar p equals 0.256139 and Holm p equals 1.0. Across all ten families there were 150 gains and 130 losses. Six families improved. On Task 4 joint cell C6, Arm 3 trailed Arm 2 by 4.13 percentage points with family-level exact Wilcoxon p equals 9 over 512, or 0.017578125, alongside non-passing global Holm-adjusted McNemar p equals 0.1153144944. Matched random-block fusion, bit-rate sweeps, sentence-contextualized prompts, and multi-model replication remain required.</div>
+      </div>
+    </details>
+  </article>
+
+  <!-- DEMO 3 -->
+  <article class="card" id="demo3">
+    <div class="card-head">
+      <h2>Demo 3 — 2D Flattening Distortion (<code>KILL-4</code>): Native 31D Lorentz vs. 2D PCA Aliased Neighbors</h2>
+      <span class="badge sealed">SONIFICATION_OF_SEALED_WOLD_CSV</span>
+    </div>
+    <div class="meta-line">Full Show-and-Tell: 85.12 s (-19.71 dBFS) &middot; Standalone Show-Only A/B: 7.02 s (-18.02 dBFS) &middot; Exact R1 <code>segment_count</code> Geometry (2D PCA Recall@10 = 0.0890)</div>
+    <p style="margin:6px 0 10px;color:#363c3f;font-size:0.88rem;">
+      <strong>Anchor Selection Disclosure:</strong> Anchor <code>396925</code> (Naduhup &middot; Hup, <code>ʔãh</code>) was contrast-selected deterministically as the Latin-script held-out lexeme maximizing the mean PanPhon cosine gap between its native 31D FP64 Lorentz 5-nearest neighbors and its 2D PCA 5-nearest neighbors subject to disjoint 5-NN sets under the exact registered R1 <code>segment_count</code> geometry.
+    </p>
+    <div class="player-bar">
+      <audio id="audio-demo3" controls preload="metadata" src="audio_demos/demo3_show_and_tell_2d_flat_distortion.wav"></audio>
+      <div class="toggle-group" role="group" aria-label="Demo 3 track toggle">
+        <button class="toggle-btn active" type="button" onclick="switchTrack('demo3', 'audio_demos/demo3_show_and_tell_2d_flat_distortion.wav', this)">Full Show &amp; Tell</button>
+        <button class="toggle-btn" type="button" onclick="switchTrack('demo3', 'audio_demos/demo3_show_only.wav', this)">Show-Only A/B</button>
+      </div>
+    </div>
+    <table>
+      <thead>
+        <tr><th>6-Step Sequence (Exact R1 <code>segment_count</code> Geometry)</th><th>Mean PanPhon Cosine to Anchor</th><th>Ordered Held-Out Lexemes (<code>lex_id</code>, Language, IPA, Cosine)</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Native 31D FP64 Lorentz</strong></td>
+          <td><code>0.9335</code></td>
+          <td><code>396925</code> Hup /ʔ ã h/ (1.00) &rarr; <code>397396</code> Hup /t ã ʔ á/a j/ (0.94) &rarr; <code>391753</code> Hup /ʔ a ʔ á/a b/ (0.94) &rarr; <code>399293</code> Hup /c a ʔ m á/a j/ (0.93) &rarr; <code>395835</code> Hup /ʔ i n h ã´/ã ç/ (0.94) &rarr; <code>452788</code> Hup /j a ʔ á/a m/ (0.92)</td>
+        </tr>
+        <tr>
+          <td><strong>2D PCA Flattened (91.10% Loss)</strong></td>
+          <td><code>0.6368</code></td>
+          <td><code>396925</code> Hup /ʔ ã h/ (1.00) &rarr; <code>401472</code> Mezquital Otomi /x i n g u/ (0.68) &rarr; <code>397567</code> Mezquital Otomi /n g uː ˀɲ o/ (0.65) &rarr; <code>403268</code> Mezquital Otomi /d o x ˀj u̲/u g ɔ/ (0.73) &rarr; <code>396900</code> Thai /t uː/ (<strong>0.51</strong>) &rarr; <code>400312</code> Hup /b o b ó/o b/ (<strong>0.61</strong>)</td>
+        </tr>
+      </tbody>
+    </table>
+    <details>
+      <summary>Complete Verbatim Spoken Transcript (Timestamped Cue Highlighting)</summary>
+      <div class="cue-list">
+        <div class="cue-line" data-demo="demo3" data-start="0.000" data-end="32.760"><span class="cue-ts">[00:00.0&ndash;00:32.8]</span> <span class="cue-role">Intro:</span> Demo three: dataset-specific two-dimensional flattening distortion from Kill Gate four, using the exact registered segment-count Lorentz geometry where 2D PCA loses 91.10 percent of ten-nearest neighbors and Classical MDS loses 68.98 percent on the eight hundred held-out WOLD vectors. Using a contrast-selected Latin-script anchor, lexeme 396925 in Hup, Naduhup family, first hear its six-step native 31-dimensional Lorentz neighborhood, with mean PanPhon cosine 0.93.</div>
+        <div class="cue-line" data-demo="demo3" data-start="36.695" data-end="47.253"><span class="cue-ts">[00:36.7&ndash;00:47.3]</span> <span class="cue-role">2D PCA Transition:</span> Now hear the same anchor followed by its five nearest neighbors after 2D PCA flattening, where mean PanPhon cosine drops to 0.64 and unrelated articulatory profiles collide.</div>
+        <div class="cue-line" data-demo="demo3" data-start="51.138" data-end="85.124"><span class="cue-ts">[00:51.1&ndash;01:25.1]</span> <span class="cue-role">Outro:</span> Two-dimensional maps remain diagnostic visualizations only; the CT-08 Lorentz phonological block and the native geometry used for the projection diagnostic stayed in 31-dimensional FP64 ambient Lorentz coordinates. Prior to Euclidean k-means codebook assignment, Arm 1 clusters 2,560-dimensional embedding vectors, Arm 2 clusters 31-dimensional Lorentz vectors, and Arm 3 clusters 39-dimensional fused vectors combining 31-dimensional Lorentz and 8-dimensional layer 15 features, with zero two-dimensional projection entering any code assignment.</div>
+      </div>
+    </details>
+  </article>
+
+  <!-- DEMO 4 -->
+  <article class="card illustration" id="demo4">
+    <div class="card-head">
+      <h2>Demo 4 — Acoustic Mechanism Illustration: Continuous Prosody Glide vs. Staircase Quantization</h2>
+      <span class="badge illus">ACOUSTIC_MECHANISM_ILLUSTRATION (NOT SEALED WOLD DATA)</span>
+    </div>
+    <div class="meta-line">Full Show-and-Tell: 76.69 s (-19.15 dBFS) &middot; Standalone Show-Only A/B: 16.41 s (-18.66 dBFS) &middot; TD-PSOLA 4-Level Grid (240 ms): [140.52, 191.76, 227.99, 264.59] Hz</div>
+    <p style="margin:6px 0 10px;color:#7a4100;font-size:0.90rem;">
+      <strong>Explicit Disclosure &amp; Independent F0 Verification:</strong> Synthetic Klatt vowel-prosody glide (Pair A) plus TD-PSOLA 4-level staircase quantization of a declarative Piper English utterance (Pair B: <em>&ldquo;The rising contour glides smoothly across the syllable, before falling gently to a steady cadence.&rdquo;</em>; zero artificial amplitude dips). Independent normalized-autocorrelation tracking (1,024-sample window, 256 hop, lags 55&ndash;301) verifies <strong>263/271 (97.0%)</strong> voiced frames within 50 cents of the four target levels (median error <strong>7.00 cents</strong> vs. 79/282 [28.0%], median 88.93 cents in natural speech); independent YIN tracking confirms <strong>258/265 (97.4%)</strong> voiced frames within 50 cents (median error <strong>6.61 cents</strong> vs. 78/271 [28.8%], median 93.49 cents in natural speech). Illustrates prosody quantization established in prior art (Polyak et al. 2021; Kharitonov et al. 2022; Cho et al. 2024 SPARC; Meng et al. 2025 MELLE; Onda et al. 2026a, 2026b; Osakuade &amp; King 2026; Vigneaux &amp; Cole 2026) and motivates the proposed recorded-speech benchmark (§6). Not measured in <code>blind_qmd_rosetta_tokenizer_toy_20261215</code>.
+    </p>
+    <div class="player-bar">
+      <audio id="audio-demo4" controls preload="metadata" src="audio_demos/demo4_show_and_tell_voice_prosody_gliding_vs_stepping.wav"></audio>
+      <div class="toggle-group" role="group" aria-label="Demo 4 track toggle">
+        <button class="toggle-btn active" type="button" onclick="switchTrack('demo4', 'audio_demos/demo4_show_and_tell_voice_prosody_gliding_vs_stepping.wav', this)">Full Show &amp; Tell</button>
+        <button class="toggle-btn" type="button" onclick="switchTrack('demo4', 'audio_demos/demo4_show_only.wav', this)">Show-Only A/B</button>
+      </div>
+    </div>
+    <details>
+      <summary>Complete Verbatim Spoken Transcript (Including Spoken Stimulus Phrase — Timestamped)</summary>
+      <div class="cue-list">
+        <div class="cue-line" data-demo="demo4" data-start="0.000" data-end="33.537"><span class="cue-ts">[00:00.0&ndash;00:33.5]</span> <span class="cue-role">Intro:</span> Demo four: explicit acoustic mechanism illustration of continuous prosody gliding versus coarse four-level staircase quantization. This demonstration is not an empirical measurement from our sealed text and IPA dataset. Discrete speech-token prosody loss and continuous articulatory or latent alternatives are established prior art, including Polyak, Kharitonov, SPARC, MELLE, Onda, Osakuade, and Vigneaux. First, hear a synthetic Klatt vocal-tract vowel glide with a smooth rising-falling pitch contour, followed by the same contour quantized onto four flat pitch shelves.</div>
+        <div class="cue-line" data-demo="demo4" data-start="39.237" data-end="52.086"><span class="cue-ts">[00:39.2&ndash;00:52.1]</span> <span class="cue-role">Pair B Intro:</span> Second, hear a declarative spoken English phrase with natural continuous intonation, followed immediately by the same voice resynthesized via pitch-synchronous overlap-add onto four flat pitch shelves on a 240-millisecond grid.</div>
+        <div class="cue-line" data-demo="demo4" data-start="52.500" data-end="57.653"><span class="cue-ts">[00:52.5&ndash;00:57.7]</span> <span class="cue-role">Pair B Natural Speech Stimulus:</span> The rising contour glides smoothly across the syllable, before falling gently to a steady cadence.</div>
+        <div class="cue-line" data-demo="demo4" data-start="58.138" data-end="63.291"><span class="cue-ts">[00:58.1&ndash;01:03.3]</span> <span class="cue-role">Pair B 4-Level Quantized Speech Stimulus:</span> The rising contour glides smoothly across the syllable, before falling gently to a steady cadence.</div>
+        <div class="cue-line" data-demo="demo4" data-start="63.640" data-end="76.693"><span class="cue-ts">[01:03.6&ndash;01:16.7]</span> <span class="cue-role">Outro:</span> This acoustic illustration motivates our proposed recorded-speech benchmark comparing F0 root-mean-square error, voicing boundaries, and phone duration against SPARC, MELLE, Mimi, EnCodec, and Phonological Tokenizer.</div>
+      </div>
+    </details>
+  </article>
+
+  <!-- SEALED EMPIRICAL FIGURES + SPECTROGRAM FIGURES -->
+  <section class="fig-grid" aria-label="Sealed Figures, Wideband Spectrograms, and F0 Contours">
+    <figure>
+      <img src="figures/fig1_rosetta_arms_depth_resonance.png" alt="Figure 1: Equal-budget K=64 arm performance and frozen Qwen3.5-4B depth resonance">
+      <figcaption><strong>Figure 1.</strong> Sealed Blackwell <code>R1</code> equal-capacity (<code>K = 64</code>) arm accuracy across Tasks 1&ndash;4 (<code>N = 800</code> held-out WOLD lexemes across 10 unseen Glottolog families) and frozen <code>Qwen3.5-4B</code> depth-resonance profiles across <code>W_E</code>, <code>L07</code>, <code>L15</code>, <code>L19</code>, and <code>L31</code>.</figcaption>
+    </figure>
+    <figure>
+      <img src="figures/fig2_lorentz24d_vs_2d_distortion_pullback.png" alt="Figure 2: Native 31D FP64 Lorentz vs 2D projection distortion and L07 to L15 SwiGLU pullback">
+      <figcaption><strong>Figure 2.</strong> Sealed Blackwell <code>R1</code> dataset-specific <code>2D</code> projection distortion audit (<code>68.98%&ndash;91.10%</code> <code>Recall@10</code> loss on 800 held-out WOLD vectors) and <code>L07 &rarr; L15</code> classical FP16/FP32 SwiGLU centered-Ridge pullback correlation distribution (<code>80.0625 KiB</code> stored parameters for 8 targets, median Spearman <code>r = +0.7049</code>).</figcaption>
+    </figure>
+    <figure>
+      <img src="figures/fig3_audio_demos_spectrograms_and_f0.png" alt="Figure 3: Wideband spectrograms of Demos 1, 2, and 3">
+      <figcaption><strong>Figure 3.</strong> Wideband spectrograms (300 DPI via <code>pHYs</code> chunk, zero textual metadata chunks) of deterministic WOLD/PanPhon acoustic sonifications for Demos 1&ndash;3, illustrating FIT-only cell prototype formant tracking in <code>ARM_2</code> Lorentz versus mismatch in <code>ARM_1</code> BPE, formant/frication drift in <code>ARM_3</code> 50/50 dilution, and neighborhood aliasing under exact R1 <code>segment_count</code> <code>2D</code> PCA flattening.</figcaption>
+    </figure>
+    <figure>
+      <img src="figures/fig4_prosody_continuous_vs_staircase_f0.png" alt="Figure 4: Acoustic mechanism illustration of continuous prosody glide vs staircase stepping">
+      <figcaption><strong>Figure 4.</strong> Acoustic mechanism illustration (Demo 4; 300 DPI via <code>pHYs</code> chunk, zero textual metadata chunks; not sealed WOLD data) showing wideband spectrograms and YIN F0 contours for smooth continuous gliding versus coarse 4-level staircase quantization (Klatt vowel trajectory top; TD-PSOLA quantized declarative Piper English voice bottom).</figcaption>
+    </figure>
+  </section>
+
+  <footer>
+    <div>
+      <a href="audio_demos/index.html">Offline Audio Folder Index</a> &middot;
+      <a href="README.md">README</a> &middot;
+      <a href="PAPER_UNIFIED_LINGUISTICS_MVP.md">Full MVP Linguistics Paper</a> &middot;
+      <a href="TOP_PAGE_SUMMARY.md">Top-Page Summary</a> &middot;
+      <a href="ACKNOWLEDGEMENTS.md">Acknowledgements</a> &middot;
+      <a href="RELATED_RESEARCHERS.md">Related Researchers</a> &middot;
+      <a href="audits/novelty_audit_codex.json">Codex Audit JSON</a> &middot;
+      <a href="audits/novelty_audit_gemini.json">Gemini Audit JSON</a> &middot;
+      <a href="audio_demos/audio_demos_manifest.json">Audio Manifest JSON</a> &middot;
+      <a href="audio_demos/fit_only_cell_prototypes.json">FIT-Only Prototypes JSON</a> &middot;
+      <a href="audio_demos/arm3_blackwell_feature_witness.json">ARM_3 Feature Witness JSON</a> &middot;
+      <a href="figures/fig1_rosetta_arms_depth_resonance.png">Fig 1 (Sealed)</a> &middot;
+      <a href="figures/fig2_lorentz24d_vs_2d_distortion_pullback.png">Fig 2 (Sealed)</a>
+    </div>
+    <div><code>certifies_zero_unknowns: false</code> &middot; 100% Self-Contained Offline</div>
+  </footer>
+</main>
+
+<script>
+function switchTrack(demoId, src, btn) {
+  var audio = document.getElementById('audio-' + demoId);
+  if (!audio) return;
+  audio.pause();
+  audio.src = src;
+  audio.load();
+  var btns = btn.parentElement.querySelectorAll('.toggle-btn');
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].classList.remove('active');
+  }
+  btn.classList.add('active');
+}
+(function() {
+  var demos = ['demo0', 'demo1', 'demo2', 'demo3', 'demo4'];
+  demos.forEach(function(did) {
+    var audio = document.getElementById('audio-' + did);
+    if (!audio) return;
+    var cues = document.querySelectorAll('.cue-line[data-demo="' + did + '"]');
+    audio.addEventListener('timeupdate', function() {
+      var t = audio.currentTime;
+      var isFull = audio.currentSrc.indexOf('show_only') === -1;
+      cues.forEach(function(el) {
+        var s = parseFloat(el.getAttribute('data-start'));
+        var e = parseFloat(el.getAttribute('data-end'));
+        if (isFull && t >= s && t <= e) {
+          el.classList.add('active-cue');
+        } else {
+          el.classList.remove('active-cue');
+        }
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

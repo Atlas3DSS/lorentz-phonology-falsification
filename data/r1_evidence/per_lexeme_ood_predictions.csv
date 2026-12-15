@@ -1,0 +1,801 @@
+unit_id,lex_id,family_id,family_name,glottocode,script_class,semantic_field,utf8_byte_len,n_morphemes,arm0_code,arm1_code,arm2_code,arm3_code,arm0_t1,arm1_t1,arm2_t1,arm3_t1,arm0_t2,arm1_t2,arm2_t2,arm3_t2,arm0_t3,arm1_t3,arm2_t3,arm3_t3,arm0_t4,arm1_t4,arm2_t4,arm3_t4
+lex_406642,406642,aust1307,Austronesian,plat1254,LATIN,The body,5,4,31,57,13,2,1,1,0,1,1,0,1,1,1,1,1,1,1,0,0,1
+lex_406547,406547,aust1307,Austronesian,indo1316,LATIN,The body,9,5,10,22,22,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0
+lex_401971,401971,aust1307,Austronesian,plat1254,LATIN,The body,5,3,44,5,12,4,0,0,1,1,0,1,1,1,0,0,0,0,0,0,1,1
+lex_408131,408131,aust1307,Austronesian,indo1316,LATIN,The body,9,4,24,50,22,0,1,0,0,0,1,1,1,1,0,0,1,1,1,0,0,0
+lex_402424,402424,aust1307,Austronesian,indo1316,LATIN,The body,11,6,28,48,22,4,0,0,0,1,1,1,1,1,0,1,0,0,0,0,0,1
+lex_403778,403778,aust1307,Austronesian,plat1254,LATIN,The body,5,3,58,5,23,13,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+lex_404404,404404,aust1307,Austronesian,plat1254,LATIN,The body,5,3,44,47,1,13,0,1,0,0,0,1,1,0,0,0,1,0,0,1,0,0
+lex_404632,404632,aust1307,Austronesian,taki1248,LATIN,The body,5,2,42,10,22,43,0,1,0,0,1,1,1,1,0,0,1,0,0,1,0,0
+lex_405854,405854,aust1307,Austronesian,plat1254,LATIN,The body,9,6,43,43,34,5,1,0,1,0,1,1,1,1,0,0,0,0,1,0,1,0
+lex_403214,403214,aust1307,Austronesian,hawa1245,LATIN,The body,5,3,42,5,38,8,0,0,0,0,1,0,1,1,1,0,0,0,0,0,0,0
+lex_402247,402247,aust1307,Austronesian,indo1316,LATIN,The body,6,3,27,43,34,4,1,0,1,1,0,0,1,0,1,1,1,1,0,0,1,0
+lex_405209,405209,aust1307,Austronesian,hawa1245,LATIN,The body,3,2,6,43,48,25,0,0,1,1,0,0,1,0,0,0,0,0,0,0,1,0
+lex_405903,405903,aust1307,Austronesian,plat1254,LATIN,The body,7,4,58,58,23,4,1,0,0,1,1,1,1,1,0,0,0,0,1,0,0,1
+lex_453562,453562,aust1307,Austronesian,plat1254,LATIN,The body,17,7,4,43,19,38,0,0,1,0,1,1,1,1,1,1,1,1,0,0,1,0
+lex_401922,401922,aust1307,Austronesian,plat1254,LATIN,The body,6,3,6,56,55,18,0,1,1,0,0,1,1,1,0,0,1,1,0,1,1,0
+lex_403690,403690,aust1307,Austronesian,indo1316,LATIN,The body,4,2,59,27,52,55,0,1,1,0,0,0,1,1,0,1,1,0,0,0,1,0
+lex_404358,404358,aust1307,Austronesian,hawa1245,LATIN,The body,6,2,1,43,15,12,0,0,1,0,0,0,1,0,1,1,1,1,0,0,1,0
+lex_404720,404720,aust1307,Austronesian,plat1254,LATIN,The body,4,3,42,43,2,46,0,0,0,1,0,0,1,0,1,0,0,1,0,0,0,0
+lex_403648,403648,aust1307,Austronesian,plat1254,LATIN,The body,11,6,37,51,22,52,1,0,0,1,1,1,1,1,1,1,0,1,1,0,0,1
+lex_405950,405950,aust1307,Austronesian,indo1316,LATIN,The body,6,3,17,2,42,24,0,0,0,0,0,0,1,1,1,0,1,1,0,0,0,0
+lex_399571,399571,aust1307,Austronesian,indo1316,LATIN,Animals,10,6,25,24,23,46,0,0,1,0,1,1,1,1,0,1,0,1,0,0,1,0
+lex_400529,400529,aust1307,Austronesian,hawa1245,LATIN,Animals,9,4,37,6,16,32,0,0,1,0,1,1,1,1,0,1,1,1,0,0,1,0
+lex_398485,398485,aust1307,Austronesian,plat1254,LATIN,Animals,12,8,37,43,3,58,0,0,0,0,1,1,1,1,1,0,0,0,0,0,0,0
+lex_400387,400387,aust1307,Austronesian,plat1254,LATIN,Animals,11,6,37,57,22,13,0,0,1,1,1,1,1,1,1,1,0,0,0,0,1,1
+lex_399833,399833,aust1307,Austronesian,indo1316,LATIN,Animals,4,2,54,46,39,43,0,0,0,0,1,1,1,0,0,1,1,1,0,0,0,0
+lex_399388,399388,aust1307,Austronesian,plat1254,LATIN,Animals,11,6,43,57,22,38,0,0,1,0,1,1,1,1,0,1,0,0,0,0,1,0
+lex_400050,400050,aust1307,Austronesian,plat1254,LATIN,Animals,4,3,29,43,59,25,1,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0
+lex_400431,400431,aust1307,Austronesian,plat1254,LATIN,Animals,11,6,17,48,19,7,0,0,0,0,1,1,1,1,0,1,0,0,0,0,0,0
+lex_400617,400617,aust1307,Austronesian,taki1248,LATIN,Animals,5,4,59,63,22,14,0,0,1,0,1,1,1,0,0,1,0,0,0,0,1,0
+lex_452612,452612,aust1307,Austronesian,taki1248,LATIN,Animals,5,3,22,43,14,43,0,0,1,0,1,1,1,1,0,1,1,0,0,0,1,0
+lex_399971,399971,aust1307,Austronesian,plat1254,LATIN,Animals,7,3,10,43,34,52,1,0,0,0,0,1,1,1,0,0,0,1,0,0,0,0
+lex_400131,400131,aust1307,Austronesian,plat1254,LATIN,Animals,7,4,58,43,14,46,0,0,1,0,1,1,1,1,0,0,0,1,0,0,1,0
+lex_399574,399574,aust1307,Austronesian,hawa1245,LATIN,Animals,5,3,31,43,34,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0
+lex_398977,398977,aust1307,Austronesian,hawa1245,LATIN,Animals,10,5,31,24,3,11,0,0,0,0,1,0,1,1,1,1,0,1,0,0,0,0
+lex_399682,399682,aust1307,Austronesian,plat1254,LATIN,Animals,9,5,58,50,3,52,0,1,0,0,1,0,1,1,0,1,0,1,0,0,0,0
+lex_397473,397473,aust1307,Austronesian,taki1248,LATIN,Animals,5,3,33,18,14,3,1,0,1,0,1,0,1,0,0,0,0,0,1,0,1,0
+lex_399161,399161,aust1307,Austronesian,taki1248,LATIN,Animals,4,2,42,63,60,34,1,0,0,1,0,1,1,1,1,1,0,0,0,0,0,1
+lex_398138,398138,aust1307,Austronesian,hawa1245,LATIN,Animals,9,5,52,50,29,63,0,1,1,0,0,1,1,1,1,1,0,1,0,1,1,0
+lex_400251,400251,aust1307,Austronesian,plat1254,LATIN,Animals,11,7,10,37,22,7,1,1,1,0,0,1,1,1,0,0,0,0,0,1,1,0
+lex_400987,400987,aust1307,Austronesian,indo1316,LATIN,Animals,5,2,27,43,42,24,0,0,0,1,1,0,1,1,1,1,1,1,0,0,0,1
+lex_396806,396806,aust1307,Austronesian,hawa1245,LATIN,Kinship,6,4,13,48,3,52,0,0,0,0,1,1,1,1,1,1,0,1,0,0,0,0
+lex_453263,453263,aust1307,Austronesian,indo1316,LATIN,Kinship,9,4,22,37,34,0,0,0,0,0,1,0,1,1,0,1,1,1,0,0,0,0
+lex_396634,396634,aust1307,Austronesian,plat1254,LATIN,Kinship,24,17,38,57,19,38,0,0,0,1,1,1,1,1,1,1,0,0,0,0,0,1
+lex_394122,394122,aust1307,Austronesian,indo1316,LATIN,Kinship,9,4,17,50,34,5,1,0,0,0,1,1,1,1,1,0,1,1,1,0,0,0
+lex_395369,395369,aust1307,Austronesian,plat1254,LATIN,Kinship,6,3,43,43,23,44,0,0,0,0,1,1,1,1,0,0,0,1,0,0,0,0
+lex_396169,396169,aust1307,Austronesian,plat1254,LATIN,Kinship,12,7,37,57,19,52,0,0,0,0,1,1,1,1,1,1,0,1,0,0,0,0
+lex_453229,453229,aust1307,Austronesian,plat1254,LATIN,Kinship,5,3,44,57,13,13,1,0,0,0,0,0,1,1,0,1,1,0,0,0,0,0
+lex_396907,396907,aust1307,Austronesian,indo1316,LATIN,Kinship,3,2,17,48,59,46,1,0,1,0,0,0,1,0,1,0,1,0,0,0,1,0
+lex_396911,396911,aust1307,Austronesian,taki1248,LATIN,Kinship,4,2,5,21,59,32,0,0,1,1,0,0,1,0,1,1,0,0,0,0,1,0
+lex_395870,395870,aust1307,Austronesian,taki1248,LATIN,Kinship,3,2,33,47,46,28,0,0,1,1,0,0,1,1,0,0,1,0,0,0,1,1
+lex_396910,396910,aust1307,Austronesian,plat1254,LATIN,Kinship,4,2,31,57,59,46,0,0,1,0,0,1,1,1,1,1,0,1,0,0,1,0
+lex_453264,453264,aust1307,Austronesian,plat1254,LATIN,Kinship,14,8,4,48,19,38,1,0,0,1,1,1,1,1,0,1,0,0,1,0,0,1
+lex_394646,394646,aust1307,Austronesian,hawa1245,LATIN,Kinship,10,5,57,58,3,52,0,0,0,0,1,1,1,1,0,0,0,1,0,0,0,0
+lex_396636,396636,aust1307,Austronesian,hawa1245,LATIN,Kinship,12,7,43,43,3,5,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0
+lex_395276,395276,aust1307,Austronesian,plat1254,LATIN,Kinship,10,6,43,57,3,52,0,0,0,0,1,1,1,1,0,1,0,1,0,0,0,0
+lex_395148,395148,aust1307,Austronesian,plat1254,LATIN,Kinship,5,4,44,43,6,13,1,0,0,0,1,1,1,1,0,0,0,0,1,0,0,0
+lex_395152,395152,aust1307,Austronesian,hawa1245,LATIN,Kinship,8,4,62,43,3,44,0,0,0,0,1,1,1,1,1,1,1,0,0,0,0,0
+lex_396343,396343,aust1307,Austronesian,hawa1245,LATIN,Kinship,14,8,4,5,19,38,1,1,0,1,1,1,1,1,0,0,0,0,1,1,0,1
+lex_394126,394126,aust1307,Austronesian,taki1248,LATIN,Kinship,5,3,31,5,1,0,0,1,1,0,0,0,1,1,1,0,1,0,0,0,1,0
+lex_453365,453365,aust1307,Austronesian,plat1254,LATIN,Kinship,9,4,27,28,22,52,0,0,0,0,0,0,1,1,0,0,0,1,0,0,0,0
+lex_390756,390756,aust1307,Austronesian,indo1316,LATIN,The physical world,5,2,42,43,34,28,0,1,0,0,0,1,1,1,0,1,1,1,0,1,0,0
+lex_392507,392507,aust1307,Austronesian,plat1254,LATIN,The physical world,9,4,37,43,55,22,0,1,0,0,0,0,1,1,1,0,1,1,0,0,0,0
+lex_391406,391406,aust1307,Austronesian,taki1248,LATIN,The physical world,4,2,51,43,6,3,1,1,0,1,0,1,1,0,1,0,0,0,0,1,0,0
+lex_393733,393733,aust1307,Austronesian,indo1316,LATIN,The physical world,10,4,14,37,3,11,0,0,1,0,1,1,1,1,0,1,1,0,0,0,1,0
+lex_391979,391979,aust1307,Austronesian,hawa1245,LATIN,The physical world,4,2,54,6,34,0,0,0,0,1,1,1,1,1,1,1,1,1,0,0,0,1
+lex_392184,392184,aust1307,Austronesian,taki1248,LATIN,The physical world,2,1,51,27,7,12,1,0,0,0,0,0,1,1,1,1,1,0,0,0,0,0
+lex_392980,392980,aust1307,Austronesian,taki1248,LATIN,The physical world,3,2,6,2,1,37,1,1,0,0,0,0,0,1,0,1,1,1,0,0,0,0
+lex_393320,393320,aust1307,Austronesian,indo1316,LATIN,The physical world,9,5,6,50,16,5,1,0,0,0,1,1,1,1,0,1,0,0,1,0,0,0
+lex_454309,454309,aust1307,Austronesian,indo1316,LATIN,The physical world,7,3,17,50,25,7,0,0,0,0,0,0,1,0,1,0,0,1,0,0,0,0
+lex_391516,391516,aust1307,Austronesian,indo1316,LATIN,The physical world,4,2,22,46,13,24,0,0,1,0,1,1,1,0,1,1,1,0,0,0,1,0
+lex_392939,392939,aust1307,Austronesian,hawa1245,LATIN,The physical world,2,2,29,43,7,25,0,1,0,0,0,0,1,1,0,0,1,0,0,0,0,0
+lex_391795,391795,aust1307,Austronesian,indo1316,LATIN,The physical world,5,3,27,43,26,22,0,1,0,0,1,0,1,0,0,0,1,1,0,0,0,0
+lex_393544,393544,aust1307,Austronesian,plat1254,LATIN,The physical world,3,2,52,43,15,54,0,1,0,0,0,0,1,0,1,0,0,1,0,0,0,0
+lex_391211,391211,aust1307,Austronesian,indo1316,LATIN,The physical world,7,3,29,50,22,0,0,0,0,1,1,0,1,1,1,0,1,1,0,0,0,1
+lex_392739,392739,aust1307,Austronesian,taki1248,LATIN,The physical world,6,3,29,43,32,28,0,1,0,0,0,0,1,1,1,1,1,1,0,0,0,0
+lex_393686,393686,aust1307,Austronesian,plat1254,LATIN,The physical world,10,5,57,43,14,52,0,1,0,0,1,1,1,1,0,0,0,1,0,1,0,0
+lex_393644,393644,aust1307,Austronesian,hawa1245,LATIN,The physical world,7,4,57,5,23,44,0,0,0,0,0,0,1,1,0,0,0,1,0,0,0,0
+lex_391916,391916,aust1307,Austronesian,indo1316,LATIN,The physical world,11,5,62,50,22,5,0,0,0,0,1,1,1,1,1,0,1,1,0,0,0,0
+lex_390863,390863,aust1307,Austronesian,plat1254,LATIN,The physical world,7,4,37,31,14,52,0,0,0,0,1,1,1,1,1,0,0,1,0,0,0,0
+lex_393542,393542,aust1307,Austronesian,indo1316,LATIN,The physical world,8,3,7,43,22,38,0,1,0,0,1,1,1,1,0,1,1,1,0,1,0,0
+lex_406266,406266,otom1299,Otomanguean,mezq1235,LATIN,The body,4,2,42,27,51,3,0,1,0,0,1,1,1,0,1,1,1,0,0,1,0,0
+lex_405863,405863,otom1299,Otomanguean,mezq1235,LATIN,The body,7,4,51,0,31,2,0,0,0,1,0,0,0,1,1,1,1,1,0,0,0,1
+lex_407858,407858,otom1299,Otomanguean,mezq1235,LATIN,The body,9,4,63,28,21,5,1,0,0,0,0,1,1,1,1,0,1,0,0,0,0,0
+lex_403914,403914,otom1299,Otomanguean,mezq1235,LATIN,The body,11,5,18,28,21,63,0,0,0,1,1,1,1,1,0,0,1,1,0,0,0,1
+lex_405479,405479,otom1299,Otomanguean,mezq1235,LATIN,The body,7,4,33,16,1,28,0,0,0,0,1,1,1,1,0,1,1,0,0,0,0,0
+lex_405961,405961,otom1299,Otomanguean,mezq1235,LATIN,The body,14,8,18,35,30,5,0,1,0,0,1,1,1,1,0,1,0,0,0,1,0,0
+lex_407026,407026,otom1299,Otomanguean,mezq1235,LATIN,The body,12,7,18,24,60,5,0,1,0,0,1,0,1,1,0,1,0,0,0,0,0,0
+lex_403657,403657,otom1299,Otomanguean,mezq1235,LATIN,The body,7,6,19,0,58,54,0,0,0,0,0,0,0,1,1,1,0,1,0,0,0,0
+lex_404683,404683,otom1299,Otomanguean,mezq1235,LATIN,The body,2,1,51,43,59,12,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0
+lex_401599,401599,otom1299,Otomanguean,mezq1235,LATIN,The body,2,1,51,43,51,34,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0
+lex_401472,401472,otom1299,Otomanguean,mezq1235,LATIN,The body,5,3,39,43,60,8,1,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0
+lex_404227,404227,otom1299,Otomanguean,mezq1235,LATIN,The body,6,4,33,3,1,28,0,0,0,0,0,0,1,1,0,0,1,0,0,0,0,0
+lex_402727,402727,otom1299,Otomanguean,mezq1235,LATIN,The body,5,4,63,24,38,63,1,1,0,1,0,0,1,1,1,1,0,1,0,0,0,1
+lex_407859,407859,otom1299,Otomanguean,mezq1235,LATIN,The body,9,5,18,28,60,5,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0
+lex_403524,403524,otom1299,Otomanguean,mezq1235,LATIN,The body,6,3,35,43,17,46,0,0,0,1,0,0,1,0,1,0,1,1,0,0,0,0
+lex_407700,407700,otom1299,Otomanguean,mezq1235,LATIN,The body,7,4,35,43,1,13,0,0,0,0,1,1,1,1,1,0,1,0,0,0,0,0
+lex_406309,406309,otom1299,Otomanguean,mezq1235,LATIN,The body,6,3,51,15,27,48,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0
+lex_406847,406847,otom1299,Otomanguean,mezq1235,LATIN,The body,9,5,26,0,1,7,0,0,0,1,0,1,1,1,1,1,1,0,0,0,0,1
+lex_406230,406230,otom1299,Otomanguean,mezq1235,LATIN,The body,5,3,15,50,34,54,0,0,1,0,0,1,1,0,1,1,0,1,0,0,1,0
+lex_403268,403268,otom1299,Otomanguean,mezq1235,LATIN,The body,12,7,5,0,21,63,1,0,0,1,1,0,1,1,1,1,1,1,1,0,0,1
+lex_399169,399169,otom1299,Otomanguean,mezq1235,LATIN,Animals,8,5,35,43,58,38,0,0,0,0,1,1,1,1,1,0,0,0,0,0,0,0
+lex_399549,399549,otom1299,Otomanguean,mezq1235,LATIN,Animals,10,6,5,35,29,62,0,0,1,0,1,0,1,0,1,1,0,0,0,0,1,0
+lex_397876,397876,otom1299,Otomanguean,mezq1235,LATIN,Animals,6,4,25,24,41,43,0,0,0,0,1,0,1,1,0,1,0,1,0,0,0,0
+lex_397347,397347,otom1299,Otomanguean,mezq1235,LATIN,Animals,5,3,35,48,46,40,0,0,0,1,0,0,1,0,1,1,1,1,0,0,0,0
+lex_399288,399288,otom1299,Otomanguean,mezq1235,LATIN,Animals,7,5,35,16,28,7,0,0,1,0,1,1,1,1,1,1,1,0,0,0,1,0
+lex_452683,452683,otom1299,Otomanguean,mezq1235,LATIN,Animals,7,4,5,31,11,63,0,1,1,0,0,0,1,1,1,0,0,1,0,0,1,0
+lex_400766,400766,otom1299,Otomanguean,mezq1235,LATIN,Animals,5,4,26,0,13,34,0,1,0,1,0,0,0,0,1,1,1,0,0,0,0,0
+lex_401095,401095,otom1299,Otomanguean,mezq1235,LATIN,Animals,5,3,58,46,51,8,0,0,0,0,1,1,1,1,0,1,1,0,0,0,0,0
+lex_399347,399347,otom1299,Otomanguean,mezq1235,LATIN,Animals,3,1,22,50,1,34,0,1,0,1,0,0,0,0,0,0,0,1,0,0,0,0
+lex_397567,397567,otom1299,Otomanguean,mezq1235,LATIN,Animals,8,5,25,0,60,51,0,1,0,0,0,0,1,0,0,1,0,0,0,0,0,0
+lex_398862,398862,otom1299,Otomanguean,mezq1235,LATIN,Animals,5,4,33,48,1,14,1,0,0,0,1,1,1,1,0,1,1,0,1,0,0,0
+lex_399841,399841,otom1299,Otomanguean,mezq1235,LATIN,Animals,8,4,35,13,36,24,0,0,0,1,0,0,1,1,1,0,1,0,0,0,0,1
+lex_400770,400770,otom1299,Otomanguean,mezq1235,LATIN,Animals,11,7,18,0,22,51,1,1,1,0,1,0,1,1,0,1,0,0,1,0,1,0
+lex_399476,399476,otom1299,Otomanguean,mezq1235,LATIN,Animals,5,3,33,35,51,3,1,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+lex_399840,399840,otom1299,Otomanguean,mezq1235,LATIN,Animals,10,5,5,24,29,13,0,0,1,1,1,1,1,1,1,1,0,0,0,0,1,1
+lex_451939,451939,otom1299,Otomanguean,mezq1235,LATIN,Animals,6,4,34,0,15,54,0,1,0,0,0,0,1,1,0,1,0,1,0,0,0,0
+lex_399688,399688,otom1299,Otomanguean,mezq1235,LATIN,Animals,7,3,51,58,25,42,0,1,0,0,0,0,1,0,1,0,1,1,0,0,0,0
+lex_398944,398944,otom1299,Otomanguean,mezq1235,LATIN,Animals,8,4,57,24,22,8,0,0,1,0,1,0,1,1,0,1,0,0,0,0,1,0
+lex_397846,397846,otom1299,Otomanguean,mezq1235,LATIN,Animals,6,3,19,43,1,11,0,0,0,0,0,0,1,0,1,0,1,1,0,0,0,0
+lex_452894,452894,otom1299,Otomanguean,mezq1235,LATIN,Animals,5,3,6,43,42,18,0,0,0,0,1,1,1,1,0,0,0,1,0,0,0,0
+lex_394559,394559,otom1299,Otomanguean,mezq1235,LATIN,Kinship,7,4,12,43,36,46,0,0,0,0,0,1,1,0,0,0,1,1,0,0,0,0
+lex_453199,453199,otom1299,Otomanguean,mezq1235,LATIN,Kinship,11,6,57,24,22,58,0,0,0,0,1,0,1,1,0,1,0,0,0,0,0,0
+lex_396045,396045,otom1299,Otomanguean,mezq1235,LATIN,Kinship,11,6,18,43,51,63,0,0,0,0,0,0,1,0,0,0,1,1,0,0,0,0
+lex_396918,396918,otom1299,Otomanguean,mezq1235,LATIN,Kinship,10,5,18,43,60,63,0,0,0,0,0,0,1,1,0,0,0,1,0,0,0,0
+lex_397146,397146,otom1299,Otomanguean,mezq1235,LATIN,Kinship,5,3,58,47,60,13,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0
+lex_394709,394709,otom1299,Otomanguean,mezq1235,LATIN,Kinship,6,4,42,47,1,28,0,0,1,1,0,1,1,1,1,0,1,0,0,0,1,1
+lex_396916,396916,otom1299,Otomanguean,mezq1235,LATIN,Kinship,6,3,35,47,21,13,1,0,1,0,0,0,1,0,1,0,1,0,0,0,1,0
+lex_394652,394652,otom1299,Otomanguean,mezq1235,LATIN,Kinship,4,2,1,31,14,24,1,0,0,0,0,0,1,0,1,1,1,1,0,0,0,0
+lex_394979,394979,otom1299,Otomanguean,mezq1235,LATIN,Kinship,6,4,63,35,26,47,0,0,0,0,1,0,1,1,1,1,1,1,0,0,0,0
+lex_393891,393891,otom1299,Otomanguean,mezq1235,LATIN,Kinship,10,6,26,43,21,17,0,0,1,0,0,0,0,0,1,0,1,0,0,0,0,0
+lex_453480,453480,otom1299,Otomanguean,mezq1235,LATIN,Kinship,6,4,35,0,41,27,1,0,0,0,1,1,1,0,1,1,0,1,1,0,0,0
+lex_394561,394561,otom1299,Otomanguean,mezq1235,LATIN,Kinship,3,1,33,50,1,0,0,0,1,0,0,0,1,1,1,0,0,1,0,0,1,0
+lex_396920,396920,otom1299,Otomanguean,mezq1235,LATIN,Kinship,10,5,43,43,51,63,0,0,0,0,0,0,1,1,0,0,1,1,0,0,0,0
+lex_453305,453305,otom1299,Otomanguean,mezq1235,LATIN,Kinship,5,2,13,50,60,3,0,0,0,0,1,1,1,1,1,1,0,0,0,0,0,0
+lex_394132,394132,otom1299,Otomanguean,mezq1235,LATIN,Kinship,5,3,54,35,26,18,0,0,0,0,1,0,1,1,0,1,1,1,0,0,0,0
+lex_394603,394603,otom1299,Otomanguean,mezq1235,LATIN,Kinship,12,5,37,5,36,22,0,1,0,0,1,1,1,1,1,0,1,1,0,1,0,0
+lex_395701,395701,otom1299,Otomanguean,mezq1235,LATIN,Kinship,3,2,26,0,35,42,0,0,0,1,0,0,0,0,1,1,1,1,0,0,0,0
+lex_395239,395239,otom1299,Otomanguean,mezq1235,LATIN,Kinship,13,8,4,13,19,11,1,1,0,0,1,1,1,1,0,0,0,1,1,1,0,0
+lex_395793,395793,otom1299,Otomanguean,mezq1235,LATIN,Kinship,6,3,54,5,39,18,0,1,1,0,0,1,1,1,0,0,1,1,0,1,1,0
+lex_395201,395201,otom1299,Otomanguean,mezq1235,LATIN,Kinship,14,8,4,43,29,5,1,0,0,0,1,1,1,1,0,0,0,0,1,0,0,0
+lex_392895,392895,otom1299,Otomanguean,mezq1235,LATIN,The physical world,2,1,13,43,59,44,0,1,0,0,0,0,1,0,1,0,0,1,0,0,0,0
+lex_393741,393741,otom1299,Otomanguean,mezq1235,LATIN,The physical world,3,2,51,46,40,43,1,0,1,0,0,0,0,0,1,1,1,1,0,0,0,0
+lex_393373,393373,otom1299,Otomanguean,mezq1235,LATIN,The physical world,5,3,29,50,13,43,0,0,1,0,0,0,1,0,0,1,1,1,0,0,1,0
+lex_392943,392943,otom1299,Otomanguean,mezq1235,LATIN,The physical world,6,3,35,43,1,11,0,1,0,0,1,1,1,1,1,0,1,1,0,1,0,0
+lex_391525,391525,otom1299,Otomanguean,mezq1235,LATIN,The physical world,6,4,35,43,13,63,0,1,1,0,0,0,1,1,1,0,1,1,0,0,1,0
+lex_428770,428770,otom1299,Otomanguean,mezq1235,LATIN,The physical world,9,4,16,52,26,14,1,0,0,0,0,1,1,0,1,0,1,0,0,0,0,0
+lex_390917,390917,otom1299,Otomanguean,mezq1235,LATIN,The physical world,5,3,25,50,25,8,0,0,0,1,0,0,1,0,0,1,1,0,0,0,0,0
+lex_391641,391641,otom1299,Otomanguean,mezq1235,LATIN,The physical world,4,2,59,43,52,43,0,1,0,0,1,1,1,1,0,0,1,1,0,1,0,0
+lex_391776,391776,otom1299,Otomanguean,mezq1235,LATIN,The physical world,5,3,26,0,41,54,1,0,0,0,0,0,0,1,1,1,0,1,0,0,0,0
+lex_393415,393415,otom1299,Otomanguean,mezq1235,LATIN,The physical world,6,4,13,0,26,43,0,0,0,0,0,0,1,0,1,1,1,1,0,0,0,0
+lex_392654,392654,otom1299,Otomanguean,mezq1235,LATIN,The physical world,8,4,63,35,1,5,0,0,0,0,0,0,1,1,1,1,1,0,0,0,0,0
+lex_392470,392470,otom1299,Otomanguean,mezq1235,LATIN,The physical world,9,5,63,43,33,22,0,1,0,0,0,0,1,1,1,0,1,1,0,0,0,0
+lex_391094,391094,otom1299,Otomanguean,mezq1235,LATIN,The physical world,6,3,29,50,31,8,0,0,1,1,0,0,0,0,0,1,1,0,0,0,0,0
+lex_454318,454318,otom1299,Otomanguean,mezq1235,LATIN,The physical world,7,4,35,31,26,47,0,0,0,0,0,1,1,1,1,0,1,1,0,0,0,0
+lex_391412,391412,otom1299,Otomanguean,mezq1235,LATIN,The physical world,7,4,63,57,22,5,0,0,0,0,1,1,1,1,1,1,0,0,0,0,0,0
+lex_393551,393551,otom1299,Otomanguean,mezq1235,LATIN,The physical world,4,2,35,28,39,47,0,0,0,0,0,0,0,0,1,0,1,1,0,0,0,0
+lex_391989,391989,otom1299,Otomanguean,mezq1235,LATIN,The physical world,4,2,52,43,34,43,0,1,0,0,0,0,0,0,1,0,0,1,0,0,0,0
+lex_392748,392748,otom1299,Otomanguean,mezq1235,LATIN,The physical world,5,3,6,43,42,43,1,1,0,0,1,1,1,1,0,0,0,1,1,1,0,0
+lex_393601,393601,otom1299,Otomanguean,mezq1235,LATIN,The physical world,7,4,63,31,26,47,0,0,0,0,1,1,1,1,1,0,1,1,0,0,0,0
+lex_391775,391775,otom1299,Otomanguean,mezq1235,LATIN,The physical world,4,3,26,0,35,61,1,0,1,0,0,0,0,0,1,1,1,1,0,0,0,0
+lex_406587,406587,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,The body,15,5,21,50,20,44,0,0,0,0,0,0,1,0,1,1,1,1,0,0,0,0
+lex_407595,407595,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,The body,6,2,24,50,50,58,1,0,0,1,0,0,0,0,1,1,1,0,0,0,0,0
+lex_404757,404757,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,The body,12,4,22,50,20,60,1,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+lex_403643,403643,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,The body,12,4,11,50,20,15,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+lex_402243,402243,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,The body,9,3,39,50,43,56,1,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0
+lex_403208,403208,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,The body,15,5,21,50,62,56,0,0,1,0,0,0,1,0,1,1,0,0,0,0,1,0
+lex_407893,407893,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,The body,12,4,21,50,20,31,0,0,0,1,0,0,0,0,1,1,1,1,0,0,0,0
+lex_407938,407938,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,The body,12,4,21,50,20,15,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0
+lex_403467,403467,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,The body,18,6,17,50,20,15,0,0,0,0,0,0,1,0,0,1,1,1,0,0,0,0
+lex_405897,405897,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,The body,12,4,11,48,28,31,0,0,0,1,0,0,0,0,1,1,1,1,0,0,0,0
+lex_404670,404670,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,The body,9,3,62,48,28,18,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0
+lex_403983,403983,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,The body,12,4,21,48,43,56,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0
+lex_406165,406165,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,The body,12,4,44,50,28,22,0,0,0,1,0,0,1,0,0,1,1,1,0,0,0,0
+lex_405667,405667,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,The body,12,4,21,50,48,27,0,0,1,0,0,0,1,0,1,1,0,1,0,0,1,0
+lex_404853,404853,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,The body,9,3,17,50,20,22,0,0,0,1,1,1,1,1,0,1,1,1,0,0,0,1
+lex_407842,407842,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,The body,12,4,21,50,20,15,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+lex_405198,405198,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,The body,9,3,2,50,17,36,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+lex_402979,402979,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,The body,12,4,11,50,28,15,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+lex_405995,405995,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,The body,18,6,27,50,17,15,1,0,0,0,0,0,1,0,0,1,1,1,0,0,0,0
+lex_407052,407052,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,The body,12,4,24,50,20,15,1,0,0,0,0,1,1,1,1,1,1,1,0,0,0,0
+lex_398689,398689,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,Animals,6,2,21,50,28,15,1,1,1,0,0,0,1,0,1,1,1,1,0,0,1,0
+lex_399932,399932,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,Animals,9,3,62,48,43,21,1,0,1,1,0,0,0,0,0,1,1,0,0,0,0,0
+lex_399242,399242,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,Animals,9,3,21,50,20,45,1,1,0,0,0,0,1,0,1,1,1,1,0,0,0,0
+lex_397429,397429,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,Animals,24,8,57,50,28,47,0,1,1,1,1,1,1,1,0,1,1,1,0,1,1,1
+lex_400889,400889,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,Animals,21,7,4,50,20,44,0,1,0,1,1,1,1,1,0,1,1,1,0,1,0,1
+lex_400805,400805,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,Animals,6,2,2,50,15,15,0,1,0,0,0,0,0,0,1,1,0,1,0,0,0,0
+lex_399330,399330,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,Animals,9,3,21,50,20,15,1,1,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+lex_400653,400653,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,Animals,12,4,11,50,28,15,1,1,1,0,0,0,0,0,1,1,1,1,0,0,0,0
+lex_452639,452639,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,Animals,12,4,24,50,20,15,0,1,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+lex_401131,401131,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,Animals,18,6,17,50,20,15,0,1,0,0,1,1,1,1,0,1,1,1,0,1,0,0
+lex_399644,399644,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,Animals,9,3,21,50,48,54,1,1,0,0,0,0,1,0,1,1,0,1,0,0,0,0
+lex_400937,400937,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,Animals,21,7,11,50,20,52,1,1,0,0,1,1,1,1,1,1,1,1,1,1,0,0
+lex_399498,399498,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,Animals,18,6,21,50,20,15,1,1,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+lex_400167,400167,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,Animals,18,6,21,50,62,56,1,1,0,1,0,0,0,1,1,1,0,0,0,0,0,1
+lex_452390,452390,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,Animals,12,4,21,50,28,15,1,1,1,0,0,0,0,0,1,1,1,1,0,0,0,0
+lex_401081,401081,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,Animals,24,8,14,50,51,27,0,1,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+lex_397471,397471,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,Animals,12,4,43,50,43,21,0,1,1,1,0,0,0,0,0,1,1,0,0,0,0,0
+lex_398559,398559,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,Animals,12,4,21,50,20,15,1,1,0,0,0,0,1,0,1,1,1,1,0,0,0,0
+lex_399464,399464,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,Animals,15,5,21,50,28,15,1,1,1,0,0,0,0,0,1,1,1,1,0,0,0,0
+lex_401177,401177,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,Animals,12,4,21,50,20,15,1,1,0,0,0,0,1,0,1,1,1,1,0,0,0,0
+lex_453399,453399,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,Kinship,9,3,53,48,46,45,1,0,1,1,0,0,1,0,1,1,1,1,0,0,1,0
+lex_393826,393826,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,Kinship,9,3,21,50,43,21,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0
+lex_453400,453400,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,Kinship,6,2,25,48,35,19,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+lex_395820,395820,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,Kinship,9,3,53,50,20,10,1,0,0,1,0,0,0,0,1,1,1,1,0,0,0,0
+lex_395361,395361,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,Kinship,9,3,22,48,54,15,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+lex_394216,394216,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,Kinship,9,3,21,50,20,10,0,0,0,1,0,0,1,0,1,1,1,1,0,0,0,0
+lex_395310,395310,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,Kinship,9,3,11,50,20,45,0,0,0,1,1,1,1,1,1,1,1,1,0,0,0,1
+lex_453320,453320,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,Kinship,18,6,21,50,20,5,0,0,0,0,1,1,1,1,1,1,1,0,0,0,0,0
+lex_453184,453184,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,Kinship,33,11,21,50,20,45,0,0,0,1,0,0,1,1,1,1,1,1,0,0,0,1
+lex_396959,396959,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,Kinship,12,4,21,50,9,21,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0
+lex_453359,453359,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,Kinship,24,8,4,50,62,56,1,0,0,0,1,1,1,1,0,1,0,0,1,0,0,0
+lex_395735,395735,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,Kinship,9,3,53,50,28,10,1,0,0,1,0,0,0,0,1,1,1,1,0,0,0,0
+lex_396849,396849,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,Kinship,12,4,21,50,43,56,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0
+lex_395692,395692,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,Kinship,9,3,53,50,20,10,1,0,0,1,0,0,0,0,1,1,1,1,0,0,0,0
+lex_396900,396900,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,Kinship,6,2,43,48,28,15,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0
+lex_395865,395865,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,Kinship,6,2,62,48,35,19,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+lex_396206,396206,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,Kinship,21,7,62,50,20,15,0,0,0,0,1,1,1,1,0,1,1,1,0,0,0,0
+lex_394891,394891,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,Kinship,18,6,21,50,20,45,0,0,0,1,1,1,1,1,1,1,1,1,0,0,0,1
+lex_394744,394744,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,Kinship,21,7,21,50,20,15,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0
+lex_393927,393927,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,Kinship,21,7,21,50,20,45,0,0,0,1,0,0,0,0,1,1,1,1,0,0,0,0
+lex_393637,393637,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,The physical world,9,3,62,50,28,15,0,0,0,1,0,0,0,0,0,1,1,1,0,0,0,0
+lex_391352,391352,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,The physical world,9,3,48,50,20,52,0,0,1,0,0,0,0,0,1,1,1,1,0,0,0,0
+lex_391028,391028,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,The physical world,6,2,62,48,43,21,0,1,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+lex_392411,392411,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,The physical world,15,5,21,48,28,15,0,1,0,1,0,1,1,1,1,1,1,1,0,1,0,1
+lex_392971,392971,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,The physical world,6,2,21,50,28,15,0,0,0,1,0,0,0,0,1,1,1,1,0,0,0,0
+lex_391472,391472,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,The physical world,15,5,21,50,20,15,0,0,1,1,0,0,0,0,1,1,1,1,0,0,0,0
+lex_392594,392594,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,The physical world,18,6,11,50,20,15,0,0,1,1,1,1,1,0,1,1,1,1,0,0,1,0
+lex_390858,390858,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,The physical world,12,4,21,50,28,27,0,0,0,1,0,0,0,0,1,1,1,1,0,0,0,0
+lex_393234,393234,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,The physical world,33,11,21,50,20,52,0,0,1,0,0,1,1,1,1,1,1,1,0,0,1,0
+lex_392074,392074,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,The physical world,9,3,62,48,20,15,0,1,1,1,0,0,0,0,0,1,1,1,0,0,0,0
+lex_454306,454306,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,The physical world,12,4,24,50,43,56,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0
+lex_392548,392548,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,The physical world,21,7,21,50,20,15,0,0,1,1,0,0,1,1,1,1,1,1,0,0,1,1
+lex_393585,393585,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,The physical world,9,3,21,48,28,15,0,1,0,1,0,0,0,0,1,1,1,1,0,0,0,0
+lex_393774,393774,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,The physical world,12,4,21,50,9,56,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0
+lex_393729,393729,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,The physical world,9,3,15,50,28,15,0,0,0,1,0,0,0,0,1,1,1,1,0,0,0,0
+lex_428755,428755,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,The physical world,9,3,24,50,28,15,0,0,0,1,0,0,1,0,1,1,1,1,0,0,0,0
+lex_390654,390654,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,The physical world,12,4,21,50,48,44,0,0,0,0,0,0,1,0,1,1,0,1,0,0,0,0
+lex_391768,391768,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,The physical world,24,8,21,50,20,45,0,0,1,0,0,1,1,1,1,1,1,1,0,0,1,0
+lex_391258,391258,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,The physical world,12,4,43,50,20,22,0,0,1,0,0,1,0,0,0,1,1,1,0,0,0,0
+lex_391701,391701,taik1256,Tai-Kadai,thai1261,SE_ASIAN_UNSPACED,The physical world,12,4,40,50,20,27,0,0,1,1,0,0,1,0,1,1,1,1,0,0,1,0
+lex_405797,405797,sino1245,Sino-Tibetan,mana1288,LATIN,The body,11,6,28,5,22,11,0,0,0,1,1,1,1,1,0,0,0,1,0,0,0,1
+lex_402188,402188,sino1245,Sino-Tibetan,mana1288,LATIN,The body,10,6,18,13,60,63,0,0,0,1,1,0,1,0,0,0,0,1,0,0,0,0
+lex_404662,404662,sino1245,Sino-Tibetan,mana1288,LATIN,The body,9,5,32,4,62,47,0,0,1,0,0,0,1,1,1,1,0,1,0,0,1,0
+lex_405556,405556,sino1245,Sino-Tibetan,mana1288,IPA_PHONETIC,The body,4,3,35,35,39,31,0,1,0,1,0,0,0,0,1,1,1,1,0,0,0,0
+lex_402143,402143,sino1245,Sino-Tibetan,mana1288,LATIN,The body,3,2,39,12,48,31,1,0,1,1,0,0,0,0,1,0,0,1,0,0,0,0
+lex_406336,406336,sino1245,Sino-Tibetan,mana1288,LATIN,The body,16,11,47,12,22,0,1,0,0,0,1,0,1,1,0,0,0,0,1,0,0,0
+lex_405243,405243,sino1245,Sino-Tibetan,mana1288,LATIN,The body,4,3,35,13,15,63,0,0,1,1,0,0,0,0,1,0,0,1,0,0,0,0
+lex_404160,404160,sino1245,Sino-Tibetan,mana1288,LATIN,The body,12,9,47,19,32,0,1,1,0,0,1,1,1,1,0,1,0,0,1,1,0,0
+lex_404565,404565,sino1245,Sino-Tibetan,mana1288,LATIN,The body,4,3,13,31,42,31,1,0,0,1,0,1,1,1,1,0,0,1,0,0,0,1
+lex_402323,402323,sino1245,Sino-Tibetan,mana1288,LATIN,The body,6,3,39,46,42,55,1,1,0,0,0,0,1,0,1,1,0,0,0,0,0,0
+lex_404940,404940,sino1245,Sino-Tibetan,mana1288,LATIN,The body,6,4,26,12,20,46,0,0,0,1,1,1,1,1,1,0,1,1,0,0,0,1
+lex_406630,406630,sino1245,Sino-Tibetan,mana1288,IPA_PHONETIC,The body,4,3,8,13,39,6,1,0,0,0,0,0,0,0,1,0,1,1,0,0,0,0
+lex_404348,404348,sino1245,Sino-Tibetan,mand1415,CJK,The body,6,2,53,48,8,27,0,0,1,0,0,0,0,0,1,1,1,1,0,0,0,0
+lex_401812,401812,sino1245,Sino-Tibetan,mana1288,LATIN,The body,5,3,34,58,15,14,0,0,1,1,0,1,1,0,0,0,0,0,0,0,1,0
+lex_401578,401578,sino1245,Sino-Tibetan,mana1288,LATIN,The body,3,2,39,12,51,31,1,0,0,1,0,0,1,0,1,0,1,1,0,0,0,0
+lex_401724,401724,sino1245,Sino-Tibetan,mana1288,LATIN,The body,26,18,47,19,19,38,1,1,1,0,1,1,1,1,0,1,0,0,1,1,1,0
+lex_407782,407782,sino1245,Sino-Tibetan,mana1288,LATIN,The body,9,5,18,4,9,21,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0
+lex_405370,405370,sino1245,Sino-Tibetan,mana1288,LATIN,The body,11,7,63,5,62,56,1,0,1,0,1,1,1,1,1,0,0,0,1,0,1,0
+lex_402235,402235,sino1245,Sino-Tibetan,mana1288,LATIN,The body,8,6,18,4,20,15,0,0,0,0,1,1,1,1,0,1,1,1,0,0,0,0
+lex_406721,406721,sino1245,Sino-Tibetan,mana1288,LATIN,The body,5,3,28,31,52,31,0,0,1,1,1,1,1,1,0,0,1,1,0,0,1,1
+lex_398167,398167,sino1245,Sino-Tibetan,mana1288,LATIN,Animals,4,3,35,31,42,31,0,1,0,0,0,1,1,1,1,0,0,1,0,1,0,0
+lex_399820,399820,sino1245,Sino-Tibetan,mana1288,LATIN,Animals,4,3,13,13,43,21,0,0,1,1,0,0,0,0,1,0,1,0,0,0,0,0
+lex_452383,452383,sino1245,Sino-Tibetan,mana1288,IPA_PHONETIC,Animals,4,3,35,4,33,9,0,0,0,1,0,0,0,0,1,1,1,1,0,0,0,0
+lex_397747,397747,sino1245,Sino-Tibetan,mana1288,LATIN,Animals,14,8,47,12,26,22,0,0,1,0,1,1,1,1,0,0,1,1,0,0,1,0
+lex_399013,399013,sino1245,Sino-Tibetan,mana1288,LATIN,Animals,12,7,18,43,22,38,1,0,1,0,1,1,1,1,0,0,0,0,1,0,1,0
+lex_400883,400883,sino1245,Sino-Tibetan,mana1288,LATIN,Animals,13,8,18,4,29,5,1,0,1,1,1,1,1,1,0,1,0,0,1,0,1,1
+lex_398440,398440,sino1245,Sino-Tibetan,mand1415,CJK,Animals,6,2,21,48,8,45,1,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+lex_397667,397667,sino1245,Sino-Tibetan,mana1288,LATIN,Animals,7,4,39,43,6,13,0,0,0,1,0,0,1,1,1,0,0,0,0,0,0,1
+lex_398638,398638,sino1245,Sino-Tibetan,mana1288,LATIN,Animals,6,3,33,46,4,24,1,0,1,1,0,0,1,1,0,1,1,0,0,0,1,1
+lex_397898,397898,sino1245,Sino-Tibetan,mana1288,LATIN,Animals,16,10,47,4,26,47,0,0,1,1,1,1,1,1,0,1,1,1,0,0,1,1
+lex_400418,400418,sino1245,Sino-Tibetan,mana1288,LATIN,Animals,16,9,47,4,22,38,0,0,1,0,1,1,1,1,0,1,0,0,0,0,1,0
+lex_399146,399146,sino1245,Sino-Tibetan,mana1288,LATIN,Animals,7,5,18,5,60,63,1,0,0,0,1,0,1,1,0,0,0,1,1,0,0,0
+lex_397791,397791,sino1245,Sino-Tibetan,mana1288,LATIN,Animals,6,4,26,37,43,21,0,1,1,1,0,0,1,0,1,0,1,0,0,0,1,0
+lex_399193,399193,sino1245,Sino-Tibetan,mana1288,LATIN,Animals,7,4,18,24,60,63,1,0,0,0,0,1,1,1,0,1,0,1,0,0,0,0
+lex_452043,452043,sino1245,Sino-Tibetan,mana1288,LATIN,Animals,20,13,47,4,19,38,0,0,0,0,1,1,1,1,0,1,0,0,0,0,0,0
+lex_398131,398131,sino1245,Sino-Tibetan,mana1288,IPA_PHONETIC,Animals,15,9,47,4,39,17,0,0,0,0,0,0,1,0,0,1,1,0,0,0,0,0
+lex_399322,399322,sino1245,Sino-Tibetan,mana1288,LATIN,Animals,6,3,35,12,15,54,0,0,0,0,0,0,1,0,1,0,0,1,0,0,0,0
+lex_400605,400605,sino1245,Sino-Tibetan,mana1288,LATIN,Animals,8,4,39,12,34,5,0,0,0,1,0,0,1,1,1,0,0,0,0,0,0,1
+lex_400735,400735,sino1245,Sino-Tibetan,mana1288,LATIN,Animals,5,3,2,43,16,4,0,0,1,0,1,1,1,1,1,0,0,0,0,0,1,0
+lex_400286,400286,sino1245,Sino-Tibetan,mana1288,LATIN,Animals,6,4,39,12,1,55,0,0,0,0,0,0,1,0,1,0,1,0,0,0,0,0
+lex_394681,394681,sino1245,Sino-Tibetan,mana1288,LATIN,Kinship,5,3,35,22,20,58,1,0,0,0,0,1,1,0,1,0,1,0,0,0,0,0
+lex_394157,394157,sino1245,Sino-Tibetan,mana1288,LATIN,Kinship,6,3,8,46,59,11,0,0,1,0,0,1,1,1,1,1,0,1,0,0,1,0
+lex_396068,396068,sino1245,Sino-Tibetan,mana1288,LATIN,Kinship,5,3,52,58,15,32,1,0,0,1,0,1,1,0,1,0,0,0,0,0,0,0
+lex_394479,394479,sino1245,Sino-Tibetan,mana1288,LATIN,Kinship,15,8,47,46,62,22,0,0,0,0,0,0,1,1,0,1,0,1,0,0,0,0
+lex_395682,395682,sino1245,Sino-Tibetan,mana1288,LATIN,Kinship,6,3,50,46,14,11,0,0,0,0,0,1,1,1,1,1,0,1,0,0,0,0
+lex_395814,395814,sino1245,Sino-Tibetan,mana1288,LATIN,Kinship,11,7,50,4,62,47,0,0,0,0,0,0,1,1,1,1,0,1,0,0,0,0
+lex_394956,394956,sino1245,Sino-Tibetan,mana1288,LATIN,Kinship,5,3,53,12,12,55,1,1,0,0,1,0,1,1,1,0,0,0,1,0,0,0
+lex_396454,396454,sino1245,Sino-Tibetan,mana1288,LATIN,Kinship,6,3,39,46,4,6,0,0,0,0,0,0,1,1,1,1,1,1,0,0,0,0
+lex_395725,395725,sino1245,Sino-Tibetan,mana1288,LATIN,Kinship,12,8,18,4,62,5,0,0,0,0,1,1,1,1,0,1,0,0,0,0,0,0
+lex_395092,395092,sino1245,Sino-Tibetan,mana1288,LATIN,Kinship,8,4,35,4,44,11,1,0,0,0,1,1,1,1,1,1,0,1,1,0,0,0
+lex_394109,394109,sino1245,Sino-Tibetan,mana1288,LATIN,Kinship,6,4,8,5,25,63,0,1,1,0,0,0,1,1,1,0,1,1,0,0,1,0
+lex_394836,394836,sino1245,Sino-Tibetan,mana1288,LATIN,Kinship,5,3,13,4,39,6,0,0,1,0,0,0,1,1,1,1,1,1,0,0,1,0
+lex_395908,395908,sino1245,Sino-Tibetan,mand1415,CJK,Kinship,6,2,11,61,20,1,0,1,0,1,1,1,1,1,1,1,1,1,0,1,0,1
+lex_394208,394208,sino1245,Sino-Tibetan,mana1288,LATIN,Kinship,7,5,35,35,46,14,1,0,1,0,0,0,0,0,1,1,1,0,0,0,0,0
+lex_396331,396331,sino1245,Sino-Tibetan,mana1288,LATIN,Kinship,2,1,52,44,15,33,1,0,0,0,0,0,1,0,0,0,1,1,0,0,0,0
+lex_393919,393919,sino1245,Sino-Tibetan,mana1288,LATIN,Kinship,9,6,18,13,15,32,0,1,0,1,0,0,1,0,0,0,0,0,0,0,0,0
+lex_453391,453391,sino1245,Sino-Tibetan,mana1288,LATIN,Kinship,5,4,26,35,43,21,0,0,0,0,0,0,1,0,1,1,1,0,0,0,0,0
+lex_394369,394369,sino1245,Sino-Tibetan,mand1415,CJK,Kinship,6,2,20,48,28,45,1,0,0,1,0,1,0,1,1,1,1,1,0,0,0,1
+lex_396947,396947,sino1245,Sino-Tibetan,mana1288,LATIN,Kinship,5,4,13,4,51,1,0,0,0,1,0,1,1,0,1,1,1,1,0,0,0,0
+lex_394426,394426,sino1245,Sino-Tibetan,mand1415,CJK,Kinship,6,2,55,48,9,56,0,0,0,0,0,1,0,0,1,1,0,0,0,0,0,0
+lex_393058,393058,sino1245,Sino-Tibetan,mana1288,LATIN,The physical world,6,3,25,58,60,34,0,0,1,0,0,0,1,1,0,0,0,0,0,0,1,0
+lex_391346,391346,sino1245,Sino-Tibetan,mana1288,LATIN,The physical world,4,3,39,37,38,3,0,0,1,1,0,0,1,0,1,0,0,0,0,0,1,0
+lex_392873,392873,sino1245,Sino-Tibetan,mana1288,LATIN,The physical world,6,4,60,4,20,44,0,1,1,0,0,0,0,0,0,1,1,1,0,0,0,0
+lex_391852,391852,sino1245,Sino-Tibetan,mana1288,LATIN,The physical world,12,7,47,46,6,51,0,0,0,1,1,1,1,1,0,1,0,0,0,0,0,1
+lex_392409,392409,sino1245,Sino-Tibetan,mand1415,CJK,The physical world,6,2,21,48,20,52,0,1,1,0,0,1,1,0,1,1,1,1,0,1,1,0
+lex_392268,392268,sino1245,Sino-Tibetan,mana1288,LATIN,The physical world,8,4,18,43,11,5,0,1,0,0,1,0,1,0,0,0,0,0,0,0,0,0
+lex_391071,391071,sino1245,Sino-Tibetan,mana1288,LATIN,The physical world,5,3,26,37,25,63,1,0,0,0,0,0,0,0,1,0,1,1,0,0,0,0
+lex_393017,393017,sino1245,Sino-Tibetan,mand1415,CJK,The physical world,14,5,48,62,20,55,0,0,1,1,1,1,1,1,1,1,1,0,0,0,1,1
+lex_391020,391020,sino1245,Sino-Tibetan,mana1288,LATIN,The physical world,5,3,32,6,9,21,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0
+lex_393265,393265,sino1245,Sino-Tibetan,mana1288,LATIN,The physical world,4,3,13,58,25,32,0,0,0,0,0,1,0,0,1,0,1,0,0,0,0,0
+lex_393311,393311,sino1245,Sino-Tibetan,mana1288,LATIN,The physical world,8,5,18,4,10,11,0,1,0,0,0,0,1,1,0,1,0,1,0,0,0,0
+lex_392455,392455,sino1245,Sino-Tibetan,mand1415,CJK,The physical world,6,2,21,48,8,36,0,1,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+lex_392015,392015,sino1245,Sino-Tibetan,mana1288,LATIN,The physical world,6,4,35,13,37,21,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0
+lex_393485,393485,sino1245,Sino-Tibetan,mana1288,LATIN,The physical world,9,6,28,5,62,63,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0
+lex_390897,390897,sino1245,Sino-Tibetan,mana1288,LATIN,The physical world,5,3,62,48,25,3,0,1,0,1,0,1,1,1,0,1,1,0,0,1,0,1
+lex_393147,393147,sino1245,Sino-Tibetan,mana1288,LATIN,The physical world,7,5,35,35,43,21,0,0,0,0,0,0,1,0,1,1,1,0,0,0,0,0
+lex_393674,393674,sino1245,Sino-Tibetan,mana1288,LATIN,The physical world,7,4,32,4,52,45,1,1,0,0,1,1,1,1,1,1,1,1,1,1,0,0
+lex_393103,393103,sino1245,Sino-Tibetan,mana1288,LATIN,The physical world,3,2,13,12,15,11,0,0,0,0,0,0,1,0,1,0,0,1,0,0,0,0
+lex_392965,392965,sino1245,Sino-Tibetan,mana1288,LATIN,The physical world,3,2,13,56,48,32,0,0,0,0,0,1,1,0,1,0,0,0,0,0,0,0
+lex_391764,391764,sino1245,Sino-Tibetan,mana1288,LATIN,The physical world,10,6,28,13,29,58,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0
+lex_403148,403148,ural1272,Uralic,kild1236,CYRILLIC,The body,12,6,37,48,36,47,1,0,0,0,0,0,1,1,1,1,1,1,0,0,0,0
+lex_405605,405605,ural1272,Uralic,kild1236,CYRILLIC,The body,16,8,14,48,20,47,1,0,0,0,1,0,0,1,1,1,1,1,1,0,0,0
+lex_402232,402232,ural1272,Uralic,kild1236,CYRILLIC,The body,18,9,57,50,20,47,1,0,0,0,1,1,1,1,0,1,1,1,1,0,0,0
+lex_407676,407676,ural1272,Uralic,kild1236,CYRILLIC,The body,14,7,14,48,20,52,1,0,0,1,0,1,1,0,1,1,1,1,0,0,0,0
+lex_408013,408013,ural1272,Uralic,kild1236,CYRILLIC,The body,18,9,11,50,28,13,0,0,0,0,0,1,1,0,1,1,1,0,0,0,0,0
+lex_406426,406426,ural1272,Uralic,kild1236,CYRILLIC,The body,12,6,37,28,20,45,1,0,0,0,0,0,0,0,1,0,1,1,0,0,0,0
+lex_406533,406533,ural1272,Uralic,kild1236,CYRILLIC,The body,13,7,18,37,40,47,0,0,0,0,0,0,1,1,0,0,1,1,0,0,0,0
+lex_405184,405184,ural1272,Uralic,kild1236,CYRILLIC,The body,10,5,43,48,4,47,1,0,0,0,0,0,1,0,0,1,1,1,0,0,0,0
+lex_405794,405794,ural1272,Uralic,kild1236,CYRILLIC,The body,10,5,57,48,20,22,1,0,0,1,1,1,1,1,0,1,1,1,1,0,0,1
+lex_407144,407144,ural1272,Uralic,kild1236,CYRILLIC,The body,22,11,4,48,28,47,0,0,0,0,0,0,1,1,0,1,1,1,0,0,0,0
+lex_405367,405367,ural1272,Uralic,kild1236,CYRILLIC,The body,10,5,25,50,20,45,1,0,0,0,1,1,0,1,0,1,1,1,1,0,0,0
+lex_407520,407520,ural1272,Uralic,kild1236,CYRILLIC,The body,12,6,2,50,20,52,0,0,0,1,0,1,0,0,1,1,1,1,0,0,0,0
+lex_406152,406152,ural1272,Uralic,kild1236,CYRILLIC,The body,14,7,37,48,20,52,1,0,0,1,0,1,0,0,1,1,1,1,0,0,0,0
+lex_402838,402838,ural1272,Uralic,kild1236,CYRILLIC,The body,14,7,14,28,28,45,1,0,0,0,0,0,0,0,1,0,1,1,0,0,0,0
+lex_406772,406772,ural1272,Uralic,kild1236,CYRILLIC,The body,12,6,43,48,20,52,1,0,0,1,1,1,1,1,0,1,1,1,1,0,0,1
+lex_405658,405658,ural1272,Uralic,kild1236,CYRILLIC,The body,12,6,57,48,20,52,1,0,0,1,1,1,1,1,0,1,1,1,1,0,0,1
+lex_405742,405742,ural1272,Uralic,kild1236,CYRILLIC,The body,12,6,5,48,20,52,1,0,0,1,1,1,1,0,1,1,1,1,1,0,0,0
+lex_403062,403062,ural1272,Uralic,kild1236,CYRILLIC,The body,10,5,27,48,20,15,1,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0
+lex_405409,405409,ural1272,Uralic,kild1236,CYRILLIC,The body,14,7,14,48,20,52,1,0,0,1,1,1,0,0,1,1,1,1,1,0,0,0
+lex_403763,403763,ural1272,Uralic,kild1236,CYRILLIC,The body,12,6,50,28,4,47,1,0,0,0,0,0,1,1,1,0,1,1,0,0,0,0
+lex_400332,400332,ural1272,Uralic,kild1236,CYRILLIC,Animals,12,6,37,28,20,45,0,1,0,0,1,1,0,0,1,0,1,1,0,1,0,0
+lex_399418,399418,ural1272,Uralic,kild1236,CYRILLIC,Animals,14,7,37,48,39,47,0,0,0,1,0,0,0,0,1,1,1,1,0,0,0,0
+lex_452016,452016,ural1272,Uralic,kild1236,CYRILLIC,Animals,8,4,2,48,20,15,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0
+lex_399666,399666,ural1272,Uralic,kild1236,CYRILLIC,Animals,16,8,14,48,39,47,0,0,0,1,1,0,1,1,1,1,1,1,0,0,0,1
+lex_452728,452728,ural1272,Uralic,kild1236,CYRILLIC,Animals,16,8,24,48,20,15,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0
+lex_399372,399372,ural1272,Uralic,kild1236,CYRILLIC,Animals,12,6,27,48,28,63,0,0,1,0,0,0,0,0,0,1,1,1,0,0,0,0
+lex_399457,399457,ural1272,Uralic,kild1236,CYRILLIC,Animals,10,5,54,50,28,47,0,1,1,1,0,0,0,0,0,1,1,1,0,0,0,0
+lex_452071,452071,ural1272,Uralic,kild1236,CYRILLIC,Animals,8,4,62,48,20,15,1,0,0,0,1,1,1,1,0,1,1,1,1,0,0,0
+lex_452380,452380,ural1272,Uralic,kild1236,CYRILLIC,Animals,10,5,37,48,4,15,0,0,1,0,0,0,1,0,1,1,1,1,0,0,1,0
+lex_400331,400331,ural1272,Uralic,kild1236,CYRILLIC,Animals,6,3,39,48,20,52,0,0,0,0,0,0,0,1,1,1,1,1,0,0,0,0
+lex_400684,400684,ural1272,Uralic,kild1236,CYRILLIC,Animals,12,6,14,48,33,47,0,0,0,1,0,0,0,0,1,1,1,1,0,0,0,0
+lex_452454,452454,ural1272,Uralic,kild1236,CYRILLIC,Animals,10,5,44,48,20,52,0,0,0,0,1,1,1,1,0,1,1,1,0,0,0,0
+lex_398590,398590,ural1272,Uralic,kild1236,CYRILLIC,Animals,14,7,18,48,4,47,1,0,1,1,0,0,1,0,0,1,1,1,0,0,1,0
+lex_398679,398679,ural1272,Uralic,kild1236,CYRILLIC,Animals,14,7,18,48,28,13,1,0,1,1,0,0,1,0,0,1,1,0,0,0,1,0
+lex_400374,400374,ural1272,Uralic,kild1236,CYRILLIC,Animals,23,12,4,48,20,52,0,0,0,0,1,1,1,1,0,1,1,1,0,0,0,0
+lex_397322,397322,ural1272,Uralic,kild1236,CYRILLIC,Animals,12,6,12,48,20,46,1,0,0,0,1,1,1,1,0,1,1,1,1,0,0,0
+lex_399191,399191,ural1272,Uralic,kild1236,CYRILLIC,Animals,16,8,57,50,20,45,0,1,0,0,0,0,1,0,0,1,1,1,0,0,0,0
+lex_401072,401072,ural1272,Uralic,kild1236,CYRILLIC,Animals,20,10,47,48,20,38,0,0,0,0,1,1,0,1,0,1,1,0,0,0,0,0
+lex_397936,397936,ural1272,Uralic,kild1236,CYRILLIC,Animals,10,5,17,50,20,45,0,1,0,0,1,1,1,1,0,1,1,1,0,1,0,0
+lex_398635,398635,ural1272,Uralic,kild1236,CYRILLIC,Animals,12,6,14,48,20,47,0,0,0,1,0,0,0,0,1,1,1,1,0,0,0,0
+lex_394798,394798,ural1272,Uralic,kild1236,CYRILLIC,Kinship,10,5,27,50,20,52,0,0,0,0,0,1,0,0,0,1,1,1,0,0,0,0
+lex_395552,395552,ural1272,Uralic,kild1236,CYRILLIC,Kinship,12,6,14,28,20,52,0,0,0,0,1,1,1,1,1,0,1,1,0,0,0,0
+lex_395508,395508,ural1272,Uralic,kild1236,CYRILLIC,Kinship,10,5,14,28,20,47,0,0,0,0,0,0,0,0,1,0,1,1,0,0,0,0
+lex_396242,396242,ural1272,Uralic,kild1236,CYRILLIC,Kinship,12,6,18,48,28,52,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0
+lex_397169,397169,ural1272,Uralic,kild1236,CYRILLIC,Kinship,8,4,11,48,20,15,0,0,0,0,0,1,0,0,1,1,1,1,0,0,0,0
+lex_394882,394882,ural1272,Uralic,kild1236,CYRILLIC,Kinship,12,6,2,48,28,38,0,0,0,1,0,0,0,0,1,1,1,0,0,0,0,0
+lex_396328,396328,ural1272,Uralic,kild1236,CYRILLIC,Kinship,8,4,1,48,13,47,1,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0
+lex_395219,395219,ural1272,Uralic,kild1236,CYRILLIC,Kinship,31,16,4,50,20,52,1,0,0,0,1,1,1,1,0,1,1,1,1,0,0,0
+lex_394475,394475,ural1272,Uralic,kild1236,CYRILLIC,Kinship,23,12,4,50,20,52,1,0,0,0,1,1,1,1,0,1,1,1,1,0,0,0
+lex_394255,394255,ural1272,Uralic,kild1236,CYRILLIC,Kinship,16,8,37,48,28,47,0,0,0,0,0,0,1,1,1,1,1,1,0,0,0,0
+lex_394582,394582,ural1272,Uralic,kild1236,CYRILLIC,Kinship,20,10,47,48,20,52,0,0,0,0,1,1,1,1,0,1,1,1,0,0,0,0
+lex_393915,393915,ural1272,Uralic,kild1236,CYRILLIC,Kinship,10,5,21,50,28,0,0,0,0,0,0,0,1,1,1,1,1,0,0,0,0,0
+lex_395178,395178,ural1272,Uralic,kild1236,CYRILLIC,Kinship,33,17,4,50,20,52,1,0,0,0,1,1,1,1,0,1,1,1,1,0,0,0
+lex_395812,395812,ural1272,Uralic,kild1236,CYRILLIC,Kinship,14,7,57,48,20,15,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0
+lex_396452,396452,ural1272,Uralic,kild1236,CYRILLIC,Kinship,10,5,45,48,20,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0
+lex_453216,453216,ural1272,Uralic,kild1236,CYRILLIC,Kinship,10,5,37,28,20,16,0,0,0,1,1,0,1,0,1,0,1,0,0,0,0,0
+lex_396065,396065,ural1272,Uralic,kild1236,CYRILLIC,Kinship,14,7,37,48,28,45,0,0,0,1,0,1,1,0,1,1,1,1,0,0,0,0
+lex_395723,395723,ural1272,Uralic,kild1236,CYRILLIC,Kinship,10,5,37,43,51,63,0,0,0,0,0,0,0,0,1,0,1,1,0,0,0,0
+lex_395455,395455,ural1272,Uralic,kild1236,CYRILLIC,Kinship,8,4,32,43,20,16,0,0,0,1,0,0,0,0,1,0,1,0,0,0,0,0
+lex_396411,396411,ural1272,Uralic,kild1236,CYRILLIC,Kinship,10,5,27,48,20,52,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0
+lex_393262,393262,ural1272,Uralic,kild1236,CYRILLIC,The physical world,10,5,10,48,28,16,0,1,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+lex_391017,391017,ural1272,Uralic,kild1236,CYRILLIC,The physical world,10,5,11,48,28,52,0,1,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+lex_392921,392921,ural1272,Uralic,kild1236,CYRILLIC,The physical world,14,7,57,48,20,52,0,1,1,0,1,1,1,1,0,1,1,1,0,1,1,0
+lex_392631,392631,ural1272,Uralic,kild1236,CYRILLIC,The physical world,12,6,37,48,28,47,0,1,0,0,0,0,0,1,1,1,1,1,0,0,0,0
+lex_390842,390842,ural1272,Uralic,kild1236,CYRILLIC,The physical world,12,6,45,50,28,4,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0
+lex_393144,393144,ural1272,Uralic,kild1236,CYRILLIC,The physical world,10,5,14,43,39,47,0,1,0,0,0,0,0,0,1,0,1,1,0,0,0,0
+lex_392216,392216,ural1272,Uralic,kild1236,CYRILLIC,The physical world,14,7,18,48,20,47,0,1,1,0,0,0,0,0,0,1,1,1,0,0,0,0
+lex_393529,393529,ural1272,Uralic,kild1236,CYRILLIC,The physical world,12,6,27,50,20,52,0,0,1,0,0,0,0,0,0,1,1,1,0,0,0,0
+lex_390643,390643,ural1272,Uralic,kild1236,CYRILLIC,The physical world,18,9,43,50,28,7,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+lex_393055,393055,ural1272,Uralic,kild1236,CYRILLIC,The physical world,10,5,37,48,33,24,0,1,0,0,0,0,1,0,1,1,1,0,0,0,0,0
+lex_392065,392065,ural1272,Uralic,kild1236,CYRILLIC,The physical world,12,6,14,48,51,47,0,1,1,0,0,0,0,0,1,1,1,1,0,0,0,0
+lex_393223,393223,ural1272,Uralic,kild1236,CYRILLIC,The physical world,10,5,63,28,20,47,0,0,1,0,0,1,0,0,1,0,1,1,0,0,0,0
+lex_393671,393671,ural1272,Uralic,kild1236,CYRILLIC,The physical world,12,6,17,50,4,47,0,0,0,0,0,1,1,1,0,1,1,1,0,0,0,0
+lex_392962,392962,ural1272,Uralic,kild1236,CYRILLIC,The physical world,12,6,18,48,51,63,0,1,1,0,0,0,0,0,0,1,1,1,0,0,0,0
+lex_391296,391296,ural1272,Uralic,kild1236,CYRILLIC,The physical world,12,6,18,48,20,15,0,1,1,1,1,0,0,0,0,1,1,1,0,0,0,0
+lex_393350,393350,ural1272,Uralic,kild1236,CYRILLIC,The physical world,10,5,27,43,39,47,0,1,0,0,0,0,0,0,0,0,1,1,0,0,0,0
+lex_390741,390741,ural1272,Uralic,kild1236,CYRILLIC,The physical world,12,6,11,50,28,0,0,0,0,1,0,0,0,1,1,1,1,0,0,0,0,1
+lex_391651,391651,ural1272,Uralic,kild1236,CYRILLIC,The physical world,12,6,48,48,20,52,0,1,1,0,1,1,1,1,1,1,1,1,0,1,1,0
+lex_392773,392773,ural1272,Uralic,kild1236,CYRILLIC,The physical world,14,7,37,48,39,47,0,1,0,0,0,1,1,0,1,1,1,1,0,1,0,0
+lex_393482,393482,ural1272,Uralic,kild1236,CYRILLIC,The physical world,16,8,57,50,20,46,0,0,1,0,1,1,1,0,0,1,1,1,0,0,1,0
+lex_406924,406924,yeni1252,Yeniseian,kett1243,LATIN,The body,6,3,44,43,34,5,0,0,1,0,1,1,1,1,0,0,0,0,0,0,1,0
+lex_403725,403725,yeni1252,Yeniseian,kett1243,LATIN,The body,6,3,14,28,63,31,1,0,0,1,0,0,0,0,1,0,0,1,0,0,0,0
+lex_453598,453598,yeni1252,Yeniseian,kett1243,LATIN,The body,5,3,51,21,17,11,0,0,0,1,0,0,1,1,1,1,1,1,0,0,0,1
+lex_404209,404209,yeni1252,Yeniseian,kett1243,LATIN,The body,6,3,32,31,0,6,0,0,0,0,0,0,1,0,1,0,0,1,0,0,0,0
+lex_403767,403767,yeni1252,Yeniseian,kett1243,LATIN,The body,3,2,27,48,46,54,1,0,0,0,0,0,0,1,0,1,1,1,0,0,0,0
+lex_407284,407284,yeni1252,Yeniseian,kett1243,LATIN,The body,4,2,58,40,12,4,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+lex_406580,406580,yeni1252,Yeniseian,kett1243,LATIN,The body,3,2,34,27,17,15,0,1,0,0,0,0,1,0,0,1,1,1,0,0,0,0
+lex_451769,451769,yeni1252,Yeniseian,kett1243,LATIN,The body,4,3,58,10,55,47,1,1,1,0,0,0,0,0,0,1,1,1,0,0,0,0
+lex_452229,452229,yeni1252,Yeniseian,kett1243,LATIN,The body,5,3,19,45,48,31,0,0,1,1,0,0,0,0,1,1,0,1,0,0,0,0
+lex_401814,401814,yeni1252,Yeniseian,kett1243,LATIN,The body,5,3,19,10,0,6,0,1,0,0,0,0,0,0,1,1,0,1,0,0,0,0
+lex_405112,405112,yeni1252,Yeniseian,kett1243,LATIN,The body,6,3,34,48,22,52,0,0,0,1,0,1,1,1,0,1,0,1,0,0,0,1
+lex_407731,407731,yeni1252,Yeniseian,kett1243,LATIN,The body,6,3,25,24,60,11,1,1,0,1,1,1,1,1,0,1,0,1,1,1,0,1
+lex_401681,401681,yeni1252,Yeniseian,kett1243,LATIN,The body,4,3,19,46,0,31,0,1,0,1,0,0,0,0,1,1,0,1,0,0,0,0
+lex_454215,454215,yeni1252,Yeniseian,kett1243,LATIN,The body,6,4,36,4,20,63,0,0,0,1,0,0,0,0,1,1,1,1,0,0,0,0
+lex_402889,402889,yeni1252,Yeniseian,kett1243,LATIN,The body,4,3,10,37,11,34,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+lex_454121,454121,yeni1252,Yeniseian,kett1243,LATIN,The body,5,2,22,5,42,24,1,0,0,0,0,0,1,1,0,1,1,1,0,0,0,0
+lex_403244,403244,yeni1252,Yeniseian,kett1243,LATIN,The body,6,2,58,37,42,22,1,0,0,1,0,0,1,1,1,1,1,0,0,0,0,1
+lex_404999,404999,yeni1252,Yeniseian,kett1243,LATIN,The body,5,3,19,31,0,6,0,0,0,0,0,0,1,0,1,0,0,1,0,0,0,0
+lex_411047,411047,yeni1252,Yeniseian,kett1243,LATIN,The body,5,3,19,31,0,6,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0
+lex_406825,406825,yeni1252,Yeniseian,kett1243,LATIN,The body,6,3,32,33,34,11,0,0,1,1,0,1,1,1,1,1,0,1,0,0,1,1
+lex_398798,398798,yeni1252,Yeniseian,kett1243,LATIN,Animals,4,2,19,45,27,54,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+lex_399323,399323,yeni1252,Yeniseian,kett1243,LATIN,Animals,3,2,44,31,11,31,0,1,1,0,0,1,1,0,0,0,0,1,0,1,1,0
+lex_400979,400979,yeni1252,Yeniseian,kett1243,IPA_PHONETIC,Animals,5,3,19,45,45,39,0,0,1,1,0,0,0,0,1,1,1,1,0,0,0,0
+lex_397748,397748,yeni1252,Yeniseian,kett1243,LATIN,Animals,5,3,6,5,12,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+lex_399092,399092,yeni1252,Yeniseian,kett1243,LATIN,Animals,6,4,35,45,35,2,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+lex_398922,398922,yeni1252,Yeniseian,kett1243,LATIN,Animals,16,8,47,10,19,38,0,0,0,0,1,1,1,1,0,1,0,0,0,0,0,0
+lex_400688,400688,yeni1252,Yeniseian,kett1243,LATIN,Animals,4,3,32,10,52,22,0,0,0,0,0,1,1,0,1,1,1,1,0,0,0,0
+lex_400559,400559,yeni1252,Yeniseian,kett1243,LATIN,Animals,5,3,35,15,4,24,0,0,1,1,0,0,1,1,1,0,1,0,0,0,1,1
+lex_399493,399493,yeni1252,Yeniseian,kett1243,LATIN,Animals,7,4,18,10,22,52,1,0,1,0,1,0,1,0,0,1,0,1,1,0,1,0
+lex_452107,452107,yeni1252,Yeniseian,kett1243,LATIN,Animals,5,3,34,31,55,31,0,1,0,0,0,0,0,0,0,0,1,1,0,0,0,0
+lex_398886,398886,yeni1252,Yeniseian,kett1243,LATIN,Animals,5,3,63,57,51,11,0,0,0,0,0,0,1,0,1,1,1,1,0,0,0,0
+lex_397706,397706,yeni1252,Yeniseian,kett1243,LATIN,Animals,5,3,19,10,0,6,0,0,0,0,0,0,0,0,1,1,0,1,0,0,0,0
+lex_399997,399997,yeni1252,Yeniseian,kett1243,LATIN,Animals,6,4,62,50,32,4,1,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0
+lex_398683,398683,yeni1252,Yeniseian,kett1243,LATIN,Animals,9,5,63,43,22,52,0,0,1,0,1,1,1,1,1,0,0,1,0,0,1,0
+lex_397630,397630,yeni1252,Yeniseian,kett1243,LATIN,Animals,6,4,32,28,40,47,0,1,0,1,0,0,1,1,1,0,1,1,0,0,0,1
+lex_397280,397280,yeni1252,Yeniseian,kett1243,LATIN,Animals,5,3,6,48,12,4,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0
+lex_400799,400799,yeni1252,Yeniseian,kett1243,LATIN,Animals,5,3,19,31,42,22,0,1,0,0,0,1,1,1,1,0,0,1,0,1,0,0
+lex_399531,399531,yeni1252,Yeniseian,kett1243,LATIN,Animals,7,4,44,5,48,32,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+lex_397464,397464,yeni1252,Yeniseian,kett1243,LATIN,Animals,2,1,13,43,18,35,0,0,0,0,0,0,1,1,1,0,1,1,0,0,0,0
+lex_452072,452072,yeni1252,Yeniseian,kett1243,LATIN,Animals,4,3,44,10,55,22,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0
+lex_395182,395182,yeni1252,Yeniseian,kett1243,LATIN,Kinship,12,7,4,51,29,5,1,0,0,0,1,1,1,1,0,1,0,0,1,0,0,0
+lex_396791,396791,yeni1252,Yeniseian,kett1243,LATIN,Kinship,12,5,18,46,1,7,0,0,1,0,1,0,1,1,0,1,1,0,0,0,1,0
+lex_395858,395858,yeni1252,Yeniseian,kett1243,LATIN,Kinship,4,3,42,27,51,2,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0
+lex_394058,394058,yeni1252,Yeniseian,kett1243,LATIN,Kinship,7,4,18,63,42,13,0,0,1,0,1,1,1,0,0,1,0,0,0,0,1,0
+lex_396202,396202,yeni1252,Yeniseian,kett1243,LATIN,Kinship,6,3,13,51,14,18,0,0,0,0,0,1,1,1,1,1,0,1,0,0,0,0
+lex_396664,396664,yeni1252,Yeniseian,kett1243,LATIN,Kinship,6,4,23,27,21,62,0,0,1,1,1,1,1,1,0,1,1,0,0,0,1,1
+lex_453258,453258,yeni1252,Yeniseian,kett1243,LATIN,Kinship,6,4,60,63,42,31,1,0,1,0,0,0,0,0,0,1,0,1,0,0,0,0
+lex_395857,395857,yeni1252,Yeniseian,kett1243,LATIN,Kinship,5,3,19,45,27,2,0,0,1,0,0,0,0,0,1,1,1,1,0,0,0,0
+lex_395512,395512,yeni1252,Yeniseian,kett1243,LATIN,Kinship,4,2,54,22,15,28,0,0,0,1,0,0,0,0,1,1,1,1,0,0,0,0
+lex_394209,394209,yeni1252,Yeniseian,kett1243,LATIN,Kinship,4,3,6,51,25,54,0,0,1,1,0,0,0,0,0,1,1,1,0,0,0,0
+lex_395405,395405,yeni1252,Yeniseian,kett1243,LATIN,Kinship,4,2,29,51,40,22,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0
+lex_395859,395859,yeni1252,Yeniseian,kett1243,LATIN,Kinship,4,2,13,51,41,3,0,0,0,0,1,0,1,1,1,1,0,0,0,0,0,0
+lex_396246,396246,yeni1252,Yeniseian,kett1243,LATIN,Kinship,5,2,52,22,34,28,1,0,0,1,1,1,1,1,1,0,0,0,1,0,0,1
+lex_453182,453182,yeni1252,Yeniseian,kett1243,LATIN,Kinship,13,8,4,51,29,38,1,0,0,1,1,0,1,1,0,1,0,0,1,0,0,1
+lex_393970,393970,yeni1252,Yeniseian,kett1243,LATIN,Kinship,5,3,19,32,51,63,0,0,0,0,0,0,0,0,1,0,1,1,0,0,0,0
+lex_395136,395136,yeni1252,Yeniseian,kett1243,LATIN,Kinship,10,6,43,51,44,11,0,0,0,0,1,1,1,0,0,1,0,1,0,0,0,0
+lex_394110,394110,yeni1252,Yeniseian,kett1243,LATIN,Kinship,6,3,44,43,51,5,1,0,0,0,1,0,1,1,0,0,1,0,1,0,0,0
+lex_396114,396114,yeni1252,Yeniseian,kett1243,LATIN,Kinship,13,6,28,45,21,38,1,0,1,1,0,0,1,1,0,1,1,0,0,0,1,1
+lex_453128,453128,yeni1252,Yeniseian,kett1243,LATIN,Kinship,9,5,37,57,44,2,0,0,0,0,1,0,1,1,1,1,0,1,0,0,0,0
+lex_396708,396708,yeni1252,Yeniseian,kett1243,LATIN,Kinship,7,4,31,15,34,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0
+lex_392119,392119,yeni1252,Yeniseian,kett1243,LATIN,The physical world,7,4,5,27,52,1,0,0,0,0,0,0,1,0,1,1,1,1,0,0,0,0
+lex_452202,452202,yeni1252,Yeniseian,kett1243,LATIN,The physical world,11,6,28,51,22,5,0,0,0,0,1,1,1,1,0,1,0,0,0,0,0,0
+lex_391905,391905,yeni1252,Yeniseian,kett1243,LATIN,The physical world,5,3,46,48,12,58,0,1,0,0,0,0,1,0,1,1,0,0,0,0,0,0
+lex_391505,391505,yeni1252,Yeniseian,kett1243,LATIN,The physical world,4,2,33,51,12,18,0,0,0,1,0,0,0,0,0,1,0,1,0,0,0,0
+lex_428749,428749,yeni1252,Yeniseian,kett1243,LATIN,The physical world,3,2,27,43,2,12,0,1,0,0,0,0,1,1,1,1,1,1,0,0,0,0
+lex_391072,391072,yeni1252,Yeniseian,kett1243,LATIN,The physical world,6,3,42,43,34,28,0,1,0,0,0,0,1,1,1,0,0,0,0,0,0,0
+lex_393533,393533,yeni1252,Yeniseian,kett1243,LATIN,The physical world,7,4,32,51,22,7,1,0,0,0,1,1,1,1,1,1,0,0,1,0,0,0
+lex_391204,391204,yeni1252,Yeniseian,kett1243,LATIN,The physical world,6,3,19,45,27,51,1,1,0,1,0,0,0,0,1,1,1,0,0,0,0,0
+lex_392171,392171,yeni1252,Yeniseian,kett1243,LATIN,The physical world,4,3,31,43,26,6,0,1,0,1,0,0,1,1,1,0,1,1,0,0,0,1
+lex_393579,393579,yeni1252,Yeniseian,kett1243,LATIN,The physical world,4,2,0,43,42,37,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0
+lex_391470,391470,yeni1252,Yeniseian,kett1243,LATIN,The physical world,9,5,5,43,31,11,0,1,1,0,1,1,1,1,1,0,1,1,0,1,1,0
+lex_390847,390847,yeni1252,Yeniseian,kett1243,LATIN,The physical world,4,3,44,10,4,18,0,0,0,1,0,1,1,1,0,1,1,1,0,0,0,1
+lex_392543,392543,yeni1252,Yeniseian,kett1243,LATIN,The physical world,4,2,63,21,51,54,0,1,1,0,0,0,1,0,1,1,1,1,0,0,1,0
+lex_391587,391587,yeni1252,Yeniseian,kett1243,LATIN,The physical world,4,2,34,45,27,2,1,1,0,0,0,0,0,0,0,1,1,1,0,0,0,0
+lex_393148,393148,yeni1252,Yeniseian,kett1243,LATIN,The physical world,5,3,32,31,0,6,1,0,1,1,0,0,0,0,1,0,0,1,0,0,0,0
+lex_391626,391626,yeni1252,Yeniseian,kett1243,LATIN,The physical world,5,3,19,13,31,31,1,0,1,0,0,0,0,0,1,0,1,1,0,0,0,0
+lex_392679,392679,yeni1252,Yeniseian,kett1243,LATIN,The physical world,5,3,13,46,11,3,0,0,0,1,0,0,0,0,1,1,0,0,0,0,0,0
+lex_392777,392777,yeni1252,Yeniseian,kett1243,LATIN,The physical world,6,4,15,51,26,18,0,0,0,1,1,1,1,1,1,1,1,1,0,0,0,1
+lex_391906,391906,yeni1252,Yeniseian,kett1243,LATIN,The physical world,14,8,18,43,19,11,0,1,0,0,1,1,1,1,0,0,0,1,0,1,0,0
+lex_391347,391347,yeni1252,Yeniseian,kett1243,LATIN,The physical world,3,2,58,10,45,39,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0
+lex_406322,406322,saha1256,Saharan,cent2050,LATIN,The body,8,5,25,57,2,52,1,1,0,1,1,1,1,1,0,1,0,1,1,1,0,1
+lex_405229,405229,saha1256,Saharan,cent2050,LATIN,The body,9,5,58,28,1,7,1,0,0,1,0,1,1,1,0,0,1,0,0,0,0,1
+lex_407565,407565,saha1256,Saharan,cent2050,LATIN,The body,8,5,37,37,11,13,1,0,0,0,0,1,1,0,1,0,0,0,0,0,0,0
+lex_404283,404283,saha1256,Saharan,cent2050,LATIN,The body,10,6,37,37,22,38,1,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0
+lex_406523,406523,saha1256,Saharan,cent2050,LATIN,The body,14,7,43,28,22,38,1,0,0,0,1,1,1,1,0,0,0,0,1,0,0,0
+lex_407763,407763,saha1256,Saharan,cent2050,LATIN,The body,7,4,31,58,44,46,1,0,0,1,1,1,1,1,1,0,0,1,1,0,0,1
+lex_407917,407917,saha1256,Saharan,cent2050,LATIN,The body,6,4,29,50,13,45,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0
+lex_452215,452215,saha1256,Saharan,cent2050,LATIN,The body,8,4,5,28,33,47,1,0,1,0,0,0,1,1,1,0,1,1,0,0,1,0
+lex_405358,405358,saha1256,Saharan,cent2050,LATIN,The body,12,7,63,50,26,24,1,0,0,0,1,0,1,0,1,1,1,0,1,0,0,0
+lex_402399,402399,saha1256,Saharan,cent2050,LATIN,The body,19,11,4,57,19,38,0,1,1,0,1,0,1,1,0,1,0,0,0,0,1,0
+lex_401711,401711,saha1256,Saharan,cent2050,LATIN,The body,19,11,4,57,55,22,0,1,1,1,1,0,1,1,0,1,1,1,0,0,1,1
+lex_403445,403445,saha1256,Saharan,cent2050,LATIN,The body,9,5,5,31,10,40,1,0,1,0,1,1,1,1,1,0,0,1,1,0,1,0
+lex_405594,405594,saha1256,Saharan,cent2050,LATIN,The body,11,7,12,31,1,7,0,0,0,1,0,1,1,1,0,0,1,0,0,0,0,1
+lex_407916,407916,saha1256,Saharan,cent2050,LATIN,The body,6,4,37,57,38,63,1,1,0,1,0,0,1,0,1,1,0,1,0,0,0,0
+lex_405875,405875,saha1256,Saharan,cent2050,LATIN,The body,8,3,58,28,14,47,1,0,0,0,0,0,1,1,0,0,0,1,0,0,0,0
+lex_454105,454105,saha1256,Saharan,cent2050,LATIN,The body,7,4,23,57,60,8,0,1,0,0,0,0,1,1,0,1,0,0,0,0,0,0
+lex_404606,404606,saha1256,Saharan,cent2050,LATIN,The body,6,4,10,57,13,53,0,1,0,1,0,0,1,0,0,1,1,1,0,0,0,0
+lex_405690,405690,saha1256,Saharan,cent2050,LATIN,The body,6,4,54,31,11,63,1,0,0,1,1,0,1,1,0,0,0,1,1,0,0,1
+lex_401991,401991,saha1256,Saharan,cent2050,LATIN,The body,6,4,25,50,52,27,1,0,1,0,0,1,1,1,0,1,1,1,0,0,1,0
+lex_403365,403365,saha1256,Saharan,cent2050,LATIN,The body,10,6,37,57,32,4,1,1,0,1,0,0,1,0,1,1,0,0,0,0,0,0
+lex_400271,400271,saha1256,Saharan,cent2050,LATIN,Animals,12,8,57,57,26,22,0,0,1,0,1,0,1,1,0,1,1,1,0,0,1,0
+lex_400365,400365,saha1256,Saharan,cent2050,LATIN,Animals,17,9,4,57,19,52,0,0,0,0,1,1,1,1,0,1,0,1,0,0,0,0
+lex_400962,400962,saha1256,Saharan,cent2050,LATIN,Animals,10,7,37,57,51,8,0,0,0,0,0,0,1,1,1,1,1,0,0,0,0,0
+lex_399856,399856,saha1256,Saharan,cent2050,LATIN,Animals,9,5,43,63,55,22,0,0,0,0,1,1,1,1,0,1,1,1,0,0,0,0
+lex_401062,401062,saha1256,Saharan,cent2050,LATIN,Animals,10,6,37,57,22,5,0,0,1,1,1,1,1,1,1,1,0,0,0,0,1,1
+lex_397613,397613,saha1256,Saharan,cent2050,LATIN,Animals,6,4,31,57,16,7,0,0,1,0,1,1,1,1,1,1,0,0,0,0,1,0
+lex_398504,398504,saha1256,Saharan,cent2050,LATIN,Animals,8,5,37,57,38,63,0,0,0,0,0,0,1,1,1,1,0,1,0,0,0,0
+lex_399628,399628,saha1256,Saharan,cent2050,LATIN,Animals,12,8,37,57,29,38,0,0,1,0,1,1,1,1,1,1,0,0,0,0,1,0
+lex_400593,400593,saha1256,Saharan,cent2050,LATIN,Animals,6,4,58,57,17,44,0,0,0,1,0,0,0,0,0,1,1,1,0,0,0,0
+lex_452629,452629,saha1256,Saharan,cent2050,LATIN,Animals,7,5,31,37,34,54,0,1,0,0,1,0,1,1,1,0,0,1,0,0,0,0
+lex_397885,397885,saha1256,Saharan,cent2050,LATIN,Animals,6,2,54,57,34,13,0,0,0,1,0,1,1,0,0,1,0,0,0,0,0,0
+lex_399223,399223,saha1256,Saharan,cent2050,LATIN,Animals,11,7,37,57,22,38,0,0,1,0,1,0,1,1,1,1,0,0,0,0,1,0
+lex_452874,452874,saha1256,Saharan,cent2050,LATIN,Animals,11,6,37,57,6,63,0,0,0,0,1,0,1,0,1,1,0,1,0,0,0,0
+lex_401013,401013,saha1256,Saharan,cent2050,LATIN,Animals,7,3,58,37,51,8,0,1,0,0,0,1,1,0,0,0,1,0,0,1,0,0
+lex_399447,399447,saha1256,Saharan,cent2050,LATIN,Animals,9,6,37,57,6,13,0,0,0,1,1,0,1,1,1,1,0,0,0,0,0,1
+lex_400069,400069,saha1256,Saharan,cent2050,LATIN,Animals,7,3,25,37,60,8,0,1,0,0,0,1,1,1,0,0,0,0,0,1,0,0
+lex_397577,397577,saha1256,Saharan,cent2050,LATIN,Animals,3,2,31,57,13,53,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+lex_400320,400320,saha1256,Saharan,cent2050,LATIN,Animals,10,5,37,57,2,52,0,0,0,0,1,1,1,1,1,1,0,1,0,0,0,0
+lex_399699,399699,saha1256,Saharan,cent2050,LATIN,Animals,9,5,5,28,1,40,0,1,0,1,0,1,1,0,1,0,1,1,0,1,0,0
+lex_399224,399224,saha1256,Saharan,cent2050,LATIN,Animals,5,3,15,28,46,0,1,1,0,0,0,0,1,1,1,0,1,0,0,0,0,0
+lex_453123,453123,saha1256,Saharan,cent2050,LATIN,Kinship,5,3,58,57,59,52,0,0,1,0,0,1,1,1,0,1,0,1,0,0,1,0
+lex_453381,453381,saha1256,Saharan,cent2050,LATIN,Kinship,4,2,31,43,33,9,0,0,0,0,0,0,0,1,1,0,1,1,0,0,0,0
+lex_394143,394143,saha1256,Saharan,cent2050,LATIN,Kinship,6,4,54,50,20,46,0,0,0,0,1,1,1,1,0,1,1,1,0,0,0,0
+lex_396650,396650,saha1256,Saharan,cent2050,LATIN,Kinship,10,5,5,28,21,40,0,0,1,0,0,1,1,1,1,0,1,1,0,0,1,0
+lex_396873,396873,saha1256,Saharan,cent2050,LATIN,Kinship,3,2,19,18,47,59,0,0,0,0,0,0,1,1,1,0,1,1,0,0,0,0
+lex_396099,396099,saha1256,Saharan,cent2050,LATIN,Kinship,9,6,37,57,38,63,0,0,0,0,0,0,1,1,1,1,0,1,0,0,0,0
+lex_393799,393799,saha1256,Saharan,cent2050,LATIN,Kinship,4,3,58,37,34,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0
+lex_394941,394941,saha1256,Saharan,cent2050,LATIN,Kinship,6,4,23,50,26,7,0,0,0,0,0,0,1,0,0,1,1,0,0,0,0,0
+lex_396692,396692,saha1256,Saharan,cent2050,LATIN,Kinship,7,3,44,25,34,52,1,0,0,0,0,1,1,0,0,0,0,1,0,0,0,0
+lex_395392,395392,saha1256,Saharan,cent2050,LATIN,Kinship,6,4,12,57,52,22,0,0,0,0,0,0,1,1,0,1,1,1,0,0,0,0
+lex_395845,395845,saha1256,Saharan,cent2050,LATIN,Kinship,6,4,37,57,59,12,0,0,1,1,0,1,1,1,1,1,0,0,0,0,1,1
+lex_396775,396775,saha1256,Saharan,cent2050,LATIN,Kinship,4,3,58,57,1,22,0,0,1,0,0,0,1,0,0,1,1,1,0,0,1,0
+lex_397041,397041,saha1256,Saharan,cent2050,LATIN,Kinship,6,3,31,57,1,7,0,0,1,0,1,1,1,1,1,1,1,0,0,0,1,0
+lex_453206,453206,saha1256,Saharan,cent2050,LATIN,Kinship,6,4,31,18,60,63,0,0,0,0,0,1,1,1,1,0,0,1,0,0,0,0
+lex_395716,395716,saha1256,Saharan,cent2050,LATIN,Kinship,13,8,37,57,3,52,0,0,0,0,1,1,1,1,1,1,0,1,0,0,0,0
+lex_395803,395803,saha1256,Saharan,cent2050,LATIN,Kinship,9,6,37,57,3,52,0,0,0,0,1,1,1,1,1,1,0,1,0,0,0,0
+lex_394093,394093,saha1256,Saharan,cent2050,LATIN,Kinship,9,6,37,43,22,52,0,0,0,0,1,1,1,1,1,0,0,1,0,0,0,0
+lex_395756,395756,saha1256,Saharan,cent2050,LATIN,Kinship,7,4,44,57,1,7,1,0,1,0,1,0,1,1,0,1,1,0,1,0,1,0
+lex_395291,395291,saha1256,Saharan,cent2050,LATIN,Kinship,6,3,37,18,38,3,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0
+lex_395715,395715,saha1256,Saharan,cent2050,LATIN,Kinship,13,8,37,57,3,52,0,0,0,0,1,1,1,1,1,1,0,1,0,0,0,0
+lex_392712,392712,saha1256,Saharan,cent2050,LATIN,The physical world,7,3,37,28,1,11,0,0,0,0,0,1,1,1,1,0,1,1,0,0,0,0
+lex_392809,392809,saha1256,Saharan,cent2050,LATIN,The physical world,8,5,37,57,2,52,0,0,0,0,1,1,1,1,1,1,0,1,0,0,0,0
+lex_391230,391230,saha1256,Saharan,cent2050,LATIN,The physical world,9,6,37,18,12,52,0,1,0,0,0,1,1,0,1,0,0,1,0,1,0,0
+lex_392201,392201,saha1256,Saharan,cent2050,LATIN,The physical world,4,3,54,37,59,44,0,0,0,0,0,1,1,1,0,0,0,1,0,0,0,0
+lex_391936,391936,saha1256,Saharan,cent2050,LATIN,The physical world,7,5,58,15,34,13,0,1,0,0,0,1,1,0,0,0,0,0,0,1,0,0
+lex_391105,391105,saha1256,Saharan,cent2050,LATIN,The physical world,5,3,25,48,1,0,0,1,0,1,0,0,1,1,0,1,1,0,0,0,0,1
+lex_390731,390731,saha1256,Saharan,cent2050,LATIN,The physical world,6,4,54,43,4,18,0,1,0,1,0,0,1,1,0,0,1,1,0,0,0,1
+lex_391715,391715,saha1256,Saharan,cent2050,LATIN,The physical world,16,10,4,57,19,38,0,0,0,0,1,1,1,1,0,1,0,0,0,0,0,0
+lex_393296,393296,saha1256,Saharan,cent2050,LATIN,The physical world,15,8,37,43,19,38,0,1,0,0,1,1,1,1,1,0,0,0,0,1,0,0
+lex_391150,391150,saha1256,Saharan,cent2050,LATIN,The physical world,6,4,27,43,11,63,0,1,0,0,0,0,1,1,0,0,0,1,0,0,0,0
+lex_393519,393519,saha1256,Saharan,cent2050,LATIN,The physical world,9,5,43,28,32,0,0,0,0,1,0,1,1,1,0,0,0,0,0,0,0,1
+lex_428735,428735,saha1256,Saharan,cent2050,LATIN,The physical world,9,6,54,57,6,2,0,0,0,0,0,0,1,1,0,1,0,1,0,0,0,0
+lex_392997,392997,saha1256,Saharan,cent2050,LATIN,The physical world,6,4,44,57,13,3,0,0,1,1,0,0,0,1,0,1,1,0,0,0,0,1
+lex_393340,393340,saha1256,Saharan,cent2050,LATIN,The physical world,7,4,44,37,51,8,0,0,1,1,1,1,1,0,0,0,1,0,0,0,1,0
+lex_392255,392255,saha1256,Saharan,cent2050,LATIN,The physical world,18,11,18,28,55,47,0,0,0,0,1,1,1,1,0,0,1,1,0,0,0,0
+lex_391052,391052,saha1256,Saharan,cent2050,LATIN,The physical world,7,4,58,57,14,13,0,0,0,0,1,1,1,1,0,1,0,0,0,0,0,0
+lex_391380,391380,saha1256,Saharan,cent2050,LATIN,The physical world,11,6,43,28,22,38,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0
+lex_391229,391229,saha1256,Saharan,cent2050,LATIN,The physical world,11,7,18,57,44,47,0,0,0,0,0,0,1,1,0,1,0,1,0,0,0,0
+lex_422058,422058,saha1256,Saharan,cent2050,LATIN,The physical world,11,6,37,28,22,52,0,0,0,0,1,1,1,1,1,0,0,1,0,0,0,0
+lex_390831,390831,saha1256,Saharan,cent2050,LATIN,The physical world,6,4,51,50,32,14,1,0,0,0,0,0,1,0,1,1,0,0,0,0,0,0
+lex_419286,419286,arau1255,Araucanian,mapu1245,LATIN,The body,11,4,43,43,22,13,1,0,0,0,1,1,1,1,0,0,0,0,1,0,0,0
+lex_404370,404370,arau1255,Araucanian,mapu1245,LATIN,The body,5,2,27,50,38,13,1,0,0,0,1,0,1,1,0,1,0,0,1,0,0,0
+lex_404733,404733,arau1255,Araucanian,mapu1245,LATIN,The body,8,4,10,37,29,13,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0
+lex_407999,407999,arau1255,Araucanian,mapu1245,LATIN,The body,5,3,33,37,44,37,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0
+lex_401889,401889,arau1255,Araucanian,mapu1245,LATIN,The body,4,2,31,43,23,43,1,0,0,0,0,0,1,1,1,0,0,1,0,0,0,0
+lex_403791,403791,arau1255,Araucanian,mapu1245,LATIN,The body,4,2,42,18,12,48,0,0,1,0,0,0,0,0,0,1,1,1,0,0,0,0
+lex_404546,404546,arau1255,Araucanian,mapu1245,LATIN,The body,5,3,23,48,39,13,0,0,0,0,1,1,1,1,0,1,1,0,0,0,0,0
+lex_401935,401935,arau1255,Araucanian,mapu1245,LATIN,The body,9,4,28,13,29,63,0,0,0,1,1,1,1,1,0,0,0,1,0,0,0,1
+lex_454147,454147,arau1255,Araucanian,mapu1245,LATIN,The body,5,2,29,16,1,14,0,0,0,1,0,1,1,0,0,1,1,0,0,0,0,0
+lex_408045,408045,arau1255,Araucanian,mapu1245,LATIN,The body,6,4,17,44,44,47,0,0,0,0,1,1,1,1,0,1,0,1,0,0,0,0
+lex_401393,401393,arau1255,Araucanian,mapu1245,LATIN,The body,6,3,8,43,10,14,1,0,1,1,0,1,0,0,1,0,0,0,0,0,0,0
+lex_404234,404234,arau1255,Araucanian,mapu1245,LATIN,The body,19,10,4,28,19,38,0,0,1,0,1,1,1,1,0,0,0,0,0,0,1,0
+lex_407816,407816,arau1255,Araucanian,mapu1245,LATIN,The body,6,3,52,50,44,43,0,0,0,0,0,1,1,1,1,1,0,1,0,0,0,0
+lex_404322,404322,arau1255,Araucanian,mapu1245,LATIN,The body,7,4,42,24,44,24,0,1,0,0,0,0,1,1,1,1,0,0,0,0,0,0
+lex_405028,405028,arau1255,Araucanian,mapu1245,LATIN,The body,6,3,44,5,23,46,0,0,0,1,1,0,1,1,0,0,0,1,0,0,0,1
+lex_406272,406272,arau1255,Araucanian,mapu1245,LATIN,The body,7,3,44,43,12,46,0,0,1,1,0,0,1,1,0,0,0,1,0,0,1,1
+lex_405870,405870,arau1255,Araucanian,mapu1245,LATIN,The body,8,4,43,6,11,63,1,1,0,1,1,1,1,1,0,0,0,1,1,1,0,1
+lex_405685,405685,arau1255,Araucanian,mapu1245,LATIN,The body,8,4,0,37,34,4,0,0,1,1,1,0,1,0,0,0,0,0,0,0,1,0
+lex_454100,454100,arau1255,Araucanian,mapu1245,LATIN,The body,4,3,32,46,48,46,0,1,1,1,0,0,1,0,1,1,0,1,0,0,1,0
+lex_405486,405486,arau1255,Araucanian,mapu1245,LATIN,The body,7,3,54,43,23,13,1,0,0,0,1,1,1,1,0,0,0,0,1,0,0,0
+lex_397306,397306,arau1255,Araucanian,mapu1245,LATIN,Animals,7,3,44,37,6,63,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0
+lex_399127,399127,arau1255,Araucanian,mapu1245,LATIN,Animals,6,3,63,43,60,13,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0
+lex_400461,400461,arau1255,Araucanian,mapu1245,LATIN,Animals,8,5,12,18,6,4,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0
+lex_397353,397353,arau1255,Araucanian,mapu1245,LATIN,Animals,6,3,22,48,26,62,0,0,1,0,0,1,1,1,1,1,1,0,0,0,1,0
+lex_452011,452011,arau1255,Araucanian,mapu1245,LATIN,Animals,6,4,23,50,36,8,1,1,0,0,0,1,1,1,0,1,1,0,0,1,0,0
+lex_400631,400631,arau1255,Araucanian,mapu1245,LATIN,Animals,8,5,44,43,16,46,0,0,1,0,1,1,1,1,0,0,0,1,0,0,1,0
+lex_399177,399177,arau1255,Araucanian,mapu1245,LATIN,Animals,5,3,25,46,6,43,0,0,0,0,1,0,1,1,0,1,0,1,0,0,0,0
+lex_398994,398994,arau1255,Araucanian,mapu1245,LATIN,Animals,8,4,12,44,12,62,1,1,0,0,1,0,1,1,0,1,0,0,1,0,0,0
+lex_397525,397525,arau1255,Araucanian,mapu1245,LATIN,Animals,14,6,43,37,30,5,0,1,0,1,0,1,0,0,0,0,0,0,0,1,0,0
+lex_400956,400956,arau1255,Araucanian,mapu1245,LATIN,Animals,5,2,29,35,52,43,1,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0
+lex_398621,398621,arau1255,Araucanian,mapu1245,LATIN,Animals,4,2,44,18,12,12,0,0,0,0,0,1,1,1,1,1,1,1,0,0,0,0
+lex_398737,398737,arau1255,Araucanian,mapu1245,LATIN,Animals,7,4,27,43,33,43,0,0,0,0,0,0,1,1,0,0,1,1,0,0,0,0
+lex_398712,398712,arau1255,Araucanian,mapu1245,LATIN,Animals,7,4,8,43,20,14,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0
+lex_397398,397398,arau1255,Araucanian,mapu1245,LATIN,Animals,4,2,42,43,1,28,1,0,0,0,1,1,1,1,1,0,1,0,1,0,0,0
+lex_400399,400399,arau1255,Araucanian,mapu1245,LATIN,Animals,15,8,37,28,32,32,0,1,0,0,1,1,1,1,1,0,0,0,0,1,0,0
+lex_399272,399272,arau1255,Araucanian,mapu1245,LATIN,Animals,5,3,51,47,22,0,0,0,1,0,1,1,1,1,1,0,0,0,0,0,1,0
+lex_400144,400144,arau1255,Araucanian,mapu1245,LATIN,Animals,6,3,25,48,1,54,0,0,0,0,0,1,1,1,0,1,1,1,0,0,0,0
+lex_400716,400716,arau1255,Araucanian,mapu1245,LATIN,Animals,16,8,4,43,29,13,0,0,1,1,1,1,1,1,0,0,0,0,0,0,1,1
+lex_398869,398869,arau1255,Araucanian,mapu1245,LATIN,Animals,11,5,28,43,30,17,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0
+lex_397960,397960,arau1255,Araucanian,mapu1245,LATIN,Animals,5,3,44,35,6,43,0,0,0,0,1,1,1,1,0,1,0,1,0,0,0,0
+lex_395926,395926,arau1255,Araucanian,mapu1245,LATIN,Kinship,6,3,37,24,16,4,0,0,0,0,1,1,1,1,1,1,0,0,0,0,0,0
+lex_395837,395837,arau1255,Araucanian,mapu1245,LATIN,Kinship,8,4,2,34,60,11,0,0,0,0,1,1,1,1,1,1,0,1,0,0,0,0
+lex_395535,395535,arau1255,Araucanian,mapu1245,LATIN,Kinship,4,2,42,37,6,43,0,0,0,1,1,1,1,1,0,1,1,0,0,0,0,1
+lex_396268,396268,arau1255,Araucanian,mapu1245,LATIN,Kinship,6,3,22,43,48,44,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+lex_397207,397207,arau1255,Araucanian,mapu1245,LATIN,Kinship,6,3,58,58,34,54,0,0,0,1,0,1,1,1,0,0,0,1,0,0,0,1
+lex_394865,394865,arau1255,Araucanian,mapu1245,LATIN,Kinship,15,9,63,43,19,5,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0
+lex_395385,395385,arau1255,Araucanian,mapu1245,LATIN,Kinship,6,4,35,28,12,46,1,0,0,0,1,1,1,1,1,0,0,1,1,0,0,0
+lex_395624,395624,arau1255,Araucanian,mapu1245,LATIN,Kinship,4,2,54,37,38,8,0,0,0,0,0,0,1,0,1,1,1,1,0,0,0,0
+lex_395975,395975,arau1255,Araucanian,mapu1245,LATIN,Kinship,8,4,37,24,1,13,0,0,1,0,0,0,1,1,1,1,1,0,0,0,1,0
+lex_396138,396138,arau1255,Araucanian,mapu1245,LATIN,Kinship,3,2,51,5,25,34,0,1,1,0,0,0,1,0,1,0,1,0,0,0,1,0
+lex_396644,396644,arau1255,Araucanian,mapu1245,LATIN,Kinship,11,5,63,58,3,46,0,0,0,0,0,1,1,1,1,0,0,1,0,0,0,0
+lex_396731,396731,arau1255,Araucanian,mapu1245,LATIN,Kinship,12,6,18,48,22,7,0,0,0,0,1,1,1,1,0,1,0,0,0,0,0,0
+lex_397255,397255,arau1255,Araucanian,mapu1245,LATIN,Kinship,7,4,12,43,23,13,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0
+lex_396686,396686,arau1255,Araucanian,mapu1245,LATIN,Kinship,9,4,37,43,6,34,0,0,0,0,1,0,1,1,1,0,0,0,0,0,0,0
+lex_396867,396867,arau1255,Araucanian,mapu1245,LATIN,Kinship,6,4,23,48,52,46,0,0,0,0,1,1,1,1,0,1,1,1,0,0,0,0
+lex_453456,453456,arau1255,Araucanian,mapu1245,LATIN,Kinship,3,2,12,5,6,5,0,1,0,0,1,0,1,0,0,0,0,0,0,0,0,0
+lex_396927,396927,arau1255,Araucanian,mapu1245,LATIN,Kinship,6,3,26,35,44,46,0,0,0,0,0,0,1,0,1,1,0,1,0,0,0,0
+lex_395164,395164,arau1255,Araucanian,mapu1245,LATIN,Kinship,12,5,12,22,32,28,0,0,1,1,0,1,1,1,1,1,1,1,0,0,1,1
+lex_394286,394286,arau1255,Araucanian,mapu1245,LATIN,Kinship,10,4,12,6,44,18,0,0,0,0,1,1,1,1,1,1,1,0,0,0,0,0
+lex_395163,395163,arau1255,Araucanian,mapu1245,LATIN,Kinship,7,3,62,50,32,48,0,0,1,0,0,0,1,0,1,0,1,1,0,0,1,0
+lex_390923,390923,arau1255,Araucanian,mapu1245,LATIN,The physical world,6,4,58,37,60,63,0,0,1,0,1,1,1,1,0,0,0,1,0,0,1,0
+lex_393557,393557,arau1255,Araucanian,mapu1245,LATIN,The physical world,6,3,2,34,23,46,1,0,0,0,0,0,1,1,1,1,0,1,0,0,0,0
+lex_392992,392992,arau1255,Araucanian,mapu1245,LATIN,The physical world,7,3,51,37,6,13,1,0,0,0,1,1,1,1,1,0,0,0,1,0,0,0
+lex_391887,391887,arau1255,Araucanian,mapu1245,LATIN,The physical world,8,5,63,28,16,46,0,0,0,0,0,1,1,1,1,0,0,1,0,0,0,0
+lex_392250,392250,arau1255,Araucanian,mapu1245,LATIN,The physical world,3,1,42,5,48,37,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+lex_390924,390924,arau1255,Araucanian,mapu1245,LATIN,The physical world,12,7,57,43,29,5,0,1,0,0,1,1,1,1,0,0,0,0,0,1,0,0
+lex_391099,391099,arau1255,Araucanian,mapu1245,LATIN,The physical world,7,4,23,43,16,4,0,1,0,0,0,0,1,1,0,0,0,0,0,0,0,0
+lex_392433,392433,arau1255,Araucanian,mapu1245,LATIN,The physical world,8,4,63,50,6,5,0,0,0,0,0,1,1,1,1,1,0,0,0,0,0,0
+lex_453116,453116,arau1255,Araucanian,mapu1245,LATIN,The physical world,7,4,25,50,60,62,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0
+lex_392384,392384,arau1255,Araucanian,mapu1245,LATIN,The physical world,5,2,58,43,1,54,0,1,0,0,0,1,1,1,0,0,1,1,0,1,0,0
+lex_393335,393335,arau1255,Araucanian,mapu1245,LATIN,The physical world,7,4,35,43,17,48,0,1,0,1,0,0,1,1,1,0,1,0,0,0,0,1
+lex_392855,392855,arau1255,Araucanian,mapu1245,LATIN,The physical world,6,3,12,30,17,12,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0
+lex_393512,393512,arau1255,Araucanian,mapu1245,LATIN,The physical world,7,4,37,6,4,18,0,0,0,1,0,0,1,1,1,0,1,1,0,0,0,1
+lex_390995,390995,arau1255,Araucanian,mapu1245,LATIN,The physical world,6,3,58,58,3,46,0,0,1,0,1,1,1,1,0,0,0,1,0,0,1,0
+lex_393422,393422,arau1255,Araucanian,mapu1245,LATIN,The physical world,10,6,54,43,29,32,0,1,0,0,1,0,1,1,0,0,0,0,0,0,0,0
+lex_391221,391221,arau1255,Araucanian,mapu1245,LATIN,The physical world,4,2,15,24,25,11,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0
+lex_393655,393655,arau1255,Araucanian,mapu1245,LATIN,The physical world,11,5,23,43,34,54,0,1,0,0,1,1,1,1,0,0,0,1,0,1,0,0
+lex_391533,391533,arau1255,Araucanian,mapu1245,LATIN,The physical world,7,4,53,50,1,14,0,0,0,0,0,0,1,0,1,1,1,0,0,0,0,0
+lex_454320,454320,arau1255,Araucanian,mapu1245,LATIN,The physical world,12,6,11,28,58,13,0,0,0,0,0,1,1,0,1,0,0,0,0,0,0,0
+lex_392476,392476,arau1255,Araucanian,mapu1245,LATIN,The physical world,11,6,37,16,32,7,0,0,0,0,1,1,1,1,1,1,0,0,0,0,0,0
+lex_404141,404141,mata1289,Mataguayan,wich1264,LATIN,The body,7,4,15,43,62,56,0,0,1,0,0,1,1,1,1,0,0,0,0,0,1,0
+lex_408096,408096,mata1289,Mataguayan,wich1264,LATIN,The body,9,5,25,52,51,51,1,1,0,0,0,0,1,1,0,0,1,0,0,0,0,0
+lex_403273,403273,mata1289,Mataguayan,wich1264,LATIN,The body,7,4,15,43,1,13,0,0,0,0,1,1,1,1,0,1,0,1,0,0,0,0
+lex_403919,403919,mata1289,Mataguayan,wich1264,LATIN,The body,8,4,17,43,55,18,0,0,1,0,1,1,1,1,1,1,0,0,0,0,1,0
+lex_402259,402259,mata1289,Mataguayan,wich1264,LATIN,The body,15,6,4,5,55,46,0,0,1,1,1,1,1,1,1,1,0,0,0,0,1,1
+lex_401391,401391,mata1289,Mataguayan,wich1264,LATIN,The body,10,5,57,52,41,7,1,1,1,1,1,1,1,1,0,0,0,0,1,1,1,1
+lex_404872,404872,mata1289,Mataguayan,wich1264,LATIN,The body,9,4,62,50,55,55,0,0,1,0,1,1,1,1,0,1,1,0,0,0,1,0
+lex_403223,403223,mata1289,Mataguayan,wich1264,LATIN,The body,10,5,62,52,29,13,0,1,0,0,1,1,1,1,0,0,0,0,0,1,0,0
+lex_403439,403439,mata1289,Mataguayan,wich1264,LATIN,The body,7,3,57,37,42,18,1,0,0,0,1,1,1,1,1,1,1,0,1,0,0,0
+lex_402523,402523,mata1289,Mataguayan,wich1264,LATIN,The body,9,5,57,43,26,18,1,0,0,0,0,0,1,1,0,0,1,1,0,0,0,0
+lex_404276,404276,mata1289,Mataguayan,wich1264,LATIN,The body,7,5,17,43,55,18,0,0,1,0,1,1,1,1,0,0,1,1,0,0,1,0
+lex_403529,403529,mata1289,Mataguayan,wich1264,LATIN,The body,6,3,54,50,11,8,1,0,0,0,1,1,1,1,1,0,1,1,1,0,0,0
+lex_406608,406608,mata1289,Mataguayan,wich1264,LATIN,The body,4,2,6,48,32,28,0,0,0,0,0,0,1,0,1,0,1,1,0,0,0,0
+lex_401840,401840,mata1289,Mataguayan,wich1264,LATIN,The body,6,3,22,43,4,18,1,0,0,0,0,0,1,1,0,1,0,0,0,0,0,0
+lex_401607,401607,mata1289,Mataguayan,wich1264,LATIN,The body,8,4,25,52,6,63,1,1,1,1,0,0,1,1,0,0,0,1,0,0,1,1
+lex_401519,401519,mata1289,Mataguayan,wich1264,LATIN,The body,14,7,4,52,30,32,0,1,0,0,1,0,1,1,0,0,0,0,0,0,0,0
+lex_425894,425894,mata1289,Mataguayan,wich1264,LATIN,The body,4,2,13,5,52,51,1,0,1,0,0,1,1,0,1,0,1,0,0,0,1,0
+lex_406186,406186,mata1289,Mataguayan,wich1264,LATIN,The body,11,5,62,50,4,18,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0
+lex_407353,407353,mata1289,Mataguayan,wich1264,LATIN,The body,5,2,0,22,60,63,0,0,0,1,0,0,1,1,1,1,1,0,0,0,0,1
+lex_403704,403704,mata1289,Mataguayan,wich1264,LATIN,The body,7,5,13,18,13,18,1,0,0,0,0,0,1,0,1,0,1,1,0,0,0,0
+lex_452080,452080,mata1289,Mataguayan,wich1264,LATIN,Animals,10,4,12,52,52,1,1,0,0,0,1,1,1,1,0,0,1,1,1,0,0,0
+lex_400313,400313,mata1289,Mataguayan,wich1264,LATIN,Animals,8,4,12,43,14,18,1,0,1,0,1,1,1,1,1,1,1,0,1,0,1,0
+lex_398310,398310,mata1289,Mataguayan,wich1264,LATIN,Animals,15,8,4,52,19,13,0,0,0,1,1,1,1,1,0,0,0,0,0,0,0,1
+lex_452010,452010,mata1289,Mataguayan,wich1264,LATIN,Animals,5,3,22,27,14,18,0,0,1,0,1,0,1,1,1,1,0,1,0,0,1,0
+lex_452897,452897,mata1289,Mataguayan,wich1264,LATIN,Animals,5,3,0,30,14,13,1,0,1,1,1,1,1,1,0,0,0,0,1,0,1,1
+lex_400143,400143,mata1289,Mataguayan,wich1264,LATIN,Animals,6,3,43,24,38,63,0,0,0,0,0,0,1,0,0,1,0,1,0,0,0,0
+lex_398038,398038,mata1289,Mataguayan,wich1264,LATIN,Animals,14,9,57,43,19,38,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0
+lex_397352,397352,mata1289,Mataguayan,wich1264,LATIN,Animals,5,3,31,43,14,18,0,0,1,0,1,1,1,1,1,0,0,1,0,0,1,0
+lex_399356,399356,mata1289,Mataguayan,wich1264,LATIN,Animals,8,4,8,31,4,18,0,1,1,0,0,0,1,1,1,0,1,1,0,0,1,0
+lex_398663,398663,mata1289,Mataguayan,wich1264,LATIN,Animals,4,3,22,6,55,62,0,0,0,0,0,1,1,1,1,0,1,0,0,0,0,0
+lex_400776,400776,mata1289,Mataguayan,wich1264,LATIN,Animals,4,2,6,41,38,3,0,1,0,0,0,1,1,1,0,0,0,0,0,1,0,0
+lex_398269,398269,mata1289,Mataguayan,wich1264,LATIN,Animals,18,9,4,52,19,5,0,0,0,1,1,1,1,1,0,0,0,0,0,0,0,1
+lex_399442,399442,mata1289,Mataguayan,wich1264,LATIN,Animals,5,4,22,50,55,62,0,1,0,0,0,0,0,0,1,1,1,0,0,0,0,0
+lex_398775,398775,mata1289,Mataguayan,wich1264,LATIN,Animals,8,3,43,43,51,8,0,0,0,0,0,0,1,0,1,1,0,1,0,0,0,0
+lex_400458,400458,mata1289,Mataguayan,wich1264,LATIN,Animals,8,4,57,50,22,13,0,1,1,1,1,1,1,1,0,1,0,0,0,1,1,1
+lex_399125,399125,mata1289,Mataguayan,wich1264,LATIN,Animals,10,5,12,5,55,18,1,0,0,0,0,1,1,1,1,1,0,0,0,0,0,0
+lex_398950,398950,mata1289,Mataguayan,wich1264,LATIN,Animals,4,2,22,48,39,22,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0
+lex_398574,398574,mata1289,Mataguayan,wich1264,LATIN,Animals,9,5,57,31,26,18,0,1,1,0,0,1,1,1,0,0,1,1,0,1,1,0
+lex_400828,400828,mata1289,Mataguayan,wich1264,LATIN,Animals,8,4,57,18,14,8,0,0,1,0,1,0,1,1,0,0,0,0,0,0,1,0
+lex_452654,452654,mata1289,Mataguayan,wich1264,LATIN,Animals,9,4,32,52,41,62,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0
+lex_395534,395534,mata1289,Mataguayan,wich1264,LATIN,Kinship,13,6,6,50,19,62,0,0,0,1,1,1,1,1,1,0,1,1,0,0,0,1
+lex_395577,395577,mata1289,Mataguayan,wich1264,LATIN,Kinship,8,4,23,5,26,47,0,1,0,0,1,1,1,1,0,0,1,1,0,1,0,0
+lex_396093,396093,mata1289,Mataguayan,wich1264,LATIN,Kinship,9,5,57,6,44,18,0,0,0,0,1,0,1,1,0,0,0,1,0,0,0,0
+lex_396223,396223,mata1289,Mataguayan,wich1264,LATIN,Kinship,7,3,52,43,26,18,1,0,0,0,0,0,1,1,0,1,0,0,0,0,0,0
+lex_394185,394185,mata1289,Mataguayan,wich1264,LATIN,Kinship,7,5,44,43,62,56,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0
+lex_395796,395796,mata1289,Mataguayan,wich1264,LATIN,Kinship,10,4,26,52,29,13,0,0,0,0,1,1,1,1,1,0,0,0,0,0,0,0
+lex_394816,394816,mata1289,Mataguayan,wich1264,LATIN,Kinship,23,10,4,43,19,38,1,0,0,1,1,1,1,1,1,1,1,1,1,0,0,1
+lex_394517,394517,mata1289,Mataguayan,wich1264,LATIN,Kinship,8,4,37,31,3,58,0,0,0,0,1,0,1,1,1,0,0,0,0,0,0,0
+lex_396310,396310,mata1289,Mataguayan,wich1264,LATIN,Kinship,8,3,57,51,22,38,0,0,0,1,1,1,1,1,1,0,1,1,0,0,0,1
+lex_396685,396685,mata1289,Mataguayan,wich1264,LATIN,Kinship,7,3,15,25,44,24,0,0,0,0,1,0,1,1,0,1,1,1,0,0,0,0
+lex_453485,453485,mata1289,Mataguayan,wich1264,LATIN,Kinship,4,3,42,5,32,28,0,1,1,1,0,0,1,1,1,0,0,0,0,0,1,1
+lex_396137,396137,mata1289,Mataguayan,wich1264,LATIN,Kinship,12,7,28,43,16,62,1,0,0,1,1,1,1,1,0,0,0,0,1,0,0,1
+lex_394137,394137,mata1289,Mataguayan,wich1264,LATIN,Kinship,5,2,62,43,34,28,0,0,0,1,0,1,1,1,1,1,1,1,0,0,0,1
+lex_394658,394658,mata1289,Mataguayan,wich1264,LATIN,Kinship,7,4,29,43,26,18,0,0,0,0,0,0,1,1,0,0,1,1,0,0,0,0
+lex_397254,397254,mata1289,Mataguayan,wich1264,LATIN,Kinship,7,4,12,43,16,4,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0
+lex_395431,395431,mata1289,Mataguayan,wich1264,LATIN,Kinship,13,5,12,24,30,54,0,0,1,1,1,1,1,1,1,0,1,0,0,0,1,1
+lex_395971,395971,mata1289,Mataguayan,wich1264,LATIN,Kinship,11,4,54,52,58,13,0,0,1,0,1,1,1,1,1,1,1,1,0,0,1,0
+lex_395328,395328,mata1289,Mataguayan,wich1264,LATIN,Kinship,6,3,12,35,11,3,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0
+lex_395206,395206,mata1289,Mataguayan,wich1264,LATIN,Kinship,7,3,52,5,26,18,1,1,0,0,1,1,1,1,0,1,0,0,1,1,0,0
+lex_394863,394863,mata1289,Mataguayan,wich1264,LATIN,Kinship,6,4,17,50,26,18,1,0,0,0,0,0,1,1,0,1,1,1,0,0,0,0
+lex_392704,392704,mata1289,Mataguayan,wich1264,LATIN,The physical world,4,2,8,24,12,11,0,0,0,0,0,1,0,0,1,1,0,1,0,0,0,0
+lex_392152,392152,mata1289,Mataguayan,wich1264,LATIN,The physical world,5,3,23,50,6,43,0,0,0,0,1,1,1,1,0,1,0,1,0,0,0,0
+lex_391755,391755,mata1289,Mataguayan,wich1264,LATIN,The physical world,8,4,57,2,51,8,0,1,1,1,1,0,1,1,1,0,0,1,0,0,1,1
+lex_391191,391191,mata1289,Mataguayan,wich1264,LATIN,The physical world,8,4,57,28,16,7,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0
+lex_391279,391279,mata1289,Mataguayan,wich1264,LATIN,The physical world,10,6,43,31,11,8,0,0,0,1,1,1,1,1,0,0,0,0,0,0,0,1
+lex_393247,393247,mata1289,Mataguayan,wich1264,LATIN,The physical world,6,4,44,43,12,11,0,1,0,0,0,0,1,0,0,0,0,1,0,0,0,0
+lex_391531,391531,mata1289,Mataguayan,wich1264,LATIN,The physical world,5,2,2,48,11,8,1,1,0,1,0,1,1,1,1,1,0,0,0,1,0,1
+lex_390768,390768,mata1289,Mataguayan,wich1264,LATIN,The physical world,6,4,57,2,26,62,0,1,0,0,1,1,1,1,0,1,1,0,0,1,0,0
+lex_392524,392524,mata1289,Mataguayan,wich1264,LATIN,The physical world,6,4,54,43,29,4,0,1,0,0,1,1,1,1,0,0,0,0,0,1,0,0
+lex_393084,393084,mata1289,Mataguayan,wich1264,LATIN,The physical world,8,4,62,43,26,18,0,1,0,1,0,0,1,1,0,0,1,1,0,0,0,1
+lex_393036,393036,mata1289,Mataguayan,wich1264,LATIN,The physical world,4,2,42,43,16,32,0,1,0,0,1,1,1,1,1,0,0,0,0,1,0,0
+lex_391097,391097,mata1289,Mataguayan,wich1264,LATIN,The physical world,4,2,58,43,48,25,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+lex_393208,393208,mata1289,Mataguayan,wich1264,LATIN,The physical world,9,5,12,52,41,31,0,0,0,0,1,1,1,1,0,0,0,1,0,0,0,0
+lex_390822,390822,mata1289,Mataguayan,wich1264,LATIN,The physical world,4,2,1,43,12,14,0,1,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+lex_393289,393289,mata1289,Mataguayan,wich1264,LATIN,The physical world,4,2,51,27,11,3,1,0,0,1,1,0,1,0,1,1,0,0,1,0,0,0
+lex_390877,390877,mata1289,Mataguayan,wich1264,LATIN,The physical world,5,3,39,43,6,43,0,1,0,0,1,1,1,1,1,0,0,1,0,1,0,0
+lex_392570,392570,mata1289,Mataguayan,wich1264,LATIN,The physical world,16,9,4,43,30,5,0,1,0,0,1,1,1,1,0,0,0,0,0,1,0,0
+lex_392753,392753,mata1289,Mataguayan,wich1264,LATIN,The physical world,5,3,6,54,12,12,1,0,0,0,1,1,1,1,0,0,0,0,1,0,0,0
+lex_391328,391328,mata1289,Mataguayan,wich1264,LATIN,The physical world,6,3,62,50,6,34,0,0,0,0,1,1,1,1,0,1,0,0,0,0,0,0
+lex_392802,392802,mata1289,Mataguayan,wich1264,LATIN,The physical world,7,4,57,27,22,13,0,0,0,0,1,1,1,1,0,1,0,0,0,0,0,0
+lex_407865,407865,nada1235,Naduhup,hupd1244,LATIN,The body,10,7,57,43,22,62,1,0,0,0,1,1,1,1,0,0,0,0,1,0,0,0
+lex_404818,404818,nada1235,Naduhup,hupd1244,LATIN,The body,4,3,19,31,42,22,0,0,0,1,0,0,1,0,1,0,0,1,0,0,0,0
+lex_404368,404368,nada1235,Naduhup,hupd1244,LATIN,The body,11,6,5,11,21,40,1,0,0,0,0,1,1,1,1,1,1,1,0,0,0,0
+lex_401436,401436,nada1235,Naduhup,hupd1244,LATIN,The body,7,5,37,11,21,40,1,0,0,0,0,0,1,1,1,1,1,1,0,0,0,0
+lex_403703,403703,nada1235,Naduhup,hupd1244,LATIN,The body,4,3,19,15,51,63,0,0,0,1,0,0,0,0,1,0,1,1,0,0,0,0
+lex_401839,401839,nada1235,Naduhup,hupd1244,LATIN,The body,7,4,26,52,11,2,0,1,0,1,0,0,0,0,1,0,0,1,0,0,0,0
+lex_401749,401749,nada1235,Naduhup,hupd1244,LATIN,The body,14,8,18,63,41,51,0,1,1,0,1,0,1,1,0,1,0,0,0,0,1,0
+lex_402775,402775,nada1235,Naduhup,hupd1244,LATIN,The body,10,6,63,11,21,40,1,0,0,0,0,1,1,1,1,1,1,1,0,0,0,0
+lex_406652,406652,nada1235,Naduhup,hupd1244,LATIN,The body,7,4,44,63,51,40,0,1,0,0,0,0,0,0,0,1,1,1,0,0,0,0
+lex_401791,401791,nada1235,Naduhup,hupd1244,LATIN,The body,7,4,34,52,34,7,0,1,1,1,0,0,1,0,0,0,0,0,0,0,1,0
+lex_406748,406748,nada1235,Naduhup,hupd1244,LATIN,The body,8,5,37,43,44,22,1,0,0,1,1,1,1,1,1,0,0,1,1,0,0,1
+lex_404462,404462,nada1235,Naduhup,hupd1244,LATIN,The body,8,5,12,5,11,18,0,0,0,0,0,0,1,1,0,0,0,1,0,0,0,0
+lex_407449,407449,nada1235,Naduhup,hupd1244,LATIN,The body,11,6,18,32,21,40,0,0,0,0,1,0,1,1,0,0,1,1,0,0,0,0
+lex_403359,403359,nada1235,Naduhup,hupd1244,LATIN,The body,12,7,18,52,51,2,0,1,0,1,0,0,1,0,0,0,1,1,0,0,0,0
+lex_405147,405147,nada1235,Naduhup,hupd1244,LATIN,The body,10,7,18,32,29,13,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0
+lex_403222,403222,nada1235,Naduhup,hupd1244,LATIN,The body,13,7,28,52,22,13,0,1,0,0,1,1,1,1,0,0,0,0,0,1,0,0
+lex_404599,404599,nada1235,Naduhup,hupd1244,LATIN,The body,9,6,60,32,51,63,0,0,0,1,1,0,1,1,0,0,1,1,0,0,0,1
+lex_402911,402911,nada1235,Naduhup,hupd1244,LATIN,The body,10,6,5,11,1,40,1,0,0,0,0,1,1,1,1,1,1,1,0,0,0,0
+lex_401983,401983,nada1235,Naduhup,hupd1244,LATIN,The body,4,3,27,43,1,28,1,0,0,0,0,1,1,0,0,0,1,0,0,0,0,0
+lex_403484,403484,nada1235,Naduhup,hupd1244,LATIN,The body,6,4,58,43,14,43,1,0,0,0,0,1,1,1,0,0,0,1,0,0,0,0
+lex_398903,398903,nada1235,Naduhup,hupd1244,LATIN,Animals,7,4,18,11,35,63,1,0,0,0,0,0,1,0,0,1,1,1,0,0,0,0
+lex_397351,397351,nada1235,Naduhup,hupd1244,LATIN,Animals,7,4,35,11,41,2,0,0,0,0,0,0,0,0,1,1,0,1,0,0,0,0
+lex_398662,398662,nada1235,Naduhup,hupd1244,LATIN,Animals,15,10,47,4,41,22,0,0,0,0,0,1,1,0,0,1,0,1,0,0,0,0
+lex_400496,400496,nada1235,Naduhup,hupd1244,LATIN,Animals,11,7,18,5,21,5,1,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0
+lex_399404,399404,nada1235,Naduhup,hupd1244,LATIN,Animals,8,5,19,11,21,1,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+lex_397686,397686,nada1235,Naduhup,hupd1244,LATIN,Animals,4,3,19,31,26,22,0,1,1,0,0,0,1,1,1,0,1,1,0,0,1,0
+lex_401102,401102,nada1235,Naduhup,hupd1244,IPA_PHONETIC,Animals,7,4,36,11,35,40,1,0,0,1,0,0,0,0,1,1,1,1,0,0,0,0
+lex_400585,400585,nada1235,Naduhup,hupd1244,IPA_PHONETIC,Animals,7,4,36,11,35,1,1,0,0,0,0,0,1,0,1,1,1,1,0,0,0,0
+lex_398867,398867,nada1235,Naduhup,hupd1244,LATIN,Animals,4,3,34,45,17,61,0,0,0,1,0,0,1,0,0,1,1,1,0,0,0,0
+lex_394936,394936,nada1235,Naduhup,hupd1244,LATIN,Animals,4,3,19,31,20,22,0,1,0,0,1,1,1,1,1,0,1,1,0,1,0,0
+lex_397570,397570,nada1235,Naduhup,hupd1244,LATIN,Animals,9,6,18,11,21,40,1,0,0,1,1,1,1,1,0,1,1,1,1,0,0,1
+lex_400827,400827,nada1235,Naduhup,hupd1244,LATIN,Animals,13,6,60,32,20,47,0,1,0,1,1,1,1,0,0,0,1,1,0,1,0,0
+lex_452063,452063,nada1235,Naduhup,hupd1244,LATIN,Animals,6,4,19,11,25,40,0,0,0,1,0,0,1,0,1,1,1,1,0,0,0,0
+lex_400100,400100,nada1235,Naduhup,hupd1244,LATIN,Animals,9,6,63,58,1,0,0,1,0,0,0,1,0,1,1,0,1,0,0,1,0,0
+lex_397396,397396,nada1235,Naduhup,hupd1244,LATIN,Animals,8,5,19,11,41,2,0,0,0,0,0,0,1,1,1,1,0,1,0,0,0,0
+lex_400312,400312,nada1235,Naduhup,hupd1244,LATIN,Animals,6,4,1,50,13,62,0,1,0,0,0,0,1,0,0,1,1,0,0,0,0,0
+lex_400183,400183,nada1235,Naduhup,hupd1244,LATIN,Animals,4,3,19,5,51,2,0,0,0,0,0,0,0,0,1,0,1,1,0,0,0,0
+lex_399293,399293,nada1235,Naduhup,hupd1244,LATIN,Animals,8,5,19,11,41,2,0,0,0,0,0,0,1,0,1,1,0,1,0,0,0,0
+lex_452788,452788,nada1235,Naduhup,hupd1244,LATIN,Animals,7,4,32,11,41,2,0,0,0,0,0,0,1,0,1,1,0,1,0,0,0,0
+lex_400629,400629,nada1235,Naduhup,hupd1244,LATIN,Animals,6,4,58,63,21,1,0,0,0,0,0,1,0,1,0,1,1,1,0,0,0,0
+lex_396925,396925,nada1235,Naduhup,hupd1244,LATIN,Kinship,5,3,35,11,35,2,1,1,0,0,0,0,1,0,1,1,1,1,0,0,0,0
+lex_395878,395878,nada1235,Naduhup,hupd1244,LATIN,Kinship,15,8,47,4,35,2,0,0,0,0,0,0,1,0,0,1,1,1,0,0,0,0
+lex_395835,395835,nada1235,Naduhup,hupd1244,LATIN,Kinship,11,6,5,11,31,2,0,1,0,0,0,0,1,0,1,1,1,1,0,0,0,0
+lex_397204,397204,nada1235,Naduhup,hupd1244,LATIN,Kinship,7,3,60,32,46,0,1,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0
+lex_395749,395749,nada1235,Naduhup,hupd1244,LATIN,Kinship,7,4,33,6,51,47,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0
+lex_397253,397253,nada1235,Naduhup,hupd1244,LATIN,Kinship,6,3,19,32,42,1,0,0,1,1,1,1,1,1,1,0,0,1,0,0,1,1
+lex_396568,396568,nada1235,Naduhup,hupd1244,LATIN,Kinship,11,6,5,11,35,17,0,1,0,0,0,0,1,0,1,1,1,0,0,0,0,0
+lex_394184,394184,nada1235,Naduhup,hupd1244,LATIN,Kinship,14,8,18,11,41,2,0,1,0,0,0,1,1,1,0,1,0,1,0,1,0,0
+lex_395383,395383,nada1235,Naduhup,hupd1244,LATIN,Kinship,5,3,36,11,38,63,0,1,0,0,0,0,0,0,1,1,0,1,0,0,0,0
+lex_396435,396435,nada1235,Naduhup,hupd1244,LATIN,Kinship,13,8,36,4,58,5,0,0,1,0,0,0,1,0,1,1,0,0,0,0,1,0
+lex_395327,395327,nada1235,Naduhup,hupd1244,LATIN,Kinship,14,7,5,52,21,47,0,0,1,0,0,1,0,1,1,0,1,1,0,0,0,0
+lex_396643,396643,nada1235,Naduhup,hupd1244,LATIN,Kinship,9,6,36,11,58,40,0,1,1,0,1,1,1,0,1,1,0,1,0,1,1,0
+lex_395114,395114,nada1235,Naduhup,hupd1244,LATIN,Kinship,7,5,37,18,3,12,0,0,0,1,0,1,1,1,1,0,0,0,0,0,0,1
+lex_396092,396092,nada1235,Naduhup,hupd1244,LATIN,Kinship,10,6,5,52,26,47,0,0,0,0,1,1,1,1,1,0,1,1,0,0,0,0
+lex_394450,394450,nada1235,Naduhup,hupd1244,LATIN,Kinship,11,7,36,4,58,47,0,0,1,0,0,0,1,0,1,1,0,1,0,0,1,0
+lex_396048,396048,nada1235,Naduhup,hupd1244,LATIN,Kinship,7,3,25,52,13,51,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0
+lex_453239,453239,nada1235,Naduhup,hupd1244,LATIN,Kinship,3,2,42,57,11,63,0,0,0,0,0,0,1,0,1,1,0,1,0,0,0,0
+lex_394657,394657,nada1235,Naduhup,hupd1244,LATIN,Kinship,5,3,35,11,35,2,1,1,0,0,0,0,0,0,1,1,1,1,0,0,0,0
+lex_394391,394391,nada1235,Naduhup,hupd1244,LATIN,Kinship,11,7,36,4,58,47,0,0,1,0,0,0,1,0,1,1,0,1,0,0,1,0
+lex_395205,395205,nada1235,Naduhup,hupd1244,LATIN,Kinship,9,6,50,11,31,47,0,1,0,0,0,0,1,0,1,1,1,1,0,0,0,0
+lex_392900,392900,nada1235,Naduhup,hupd1244,LATIN,The physical world,24,14,47,11,19,38,0,0,0,0,1,1,1,1,0,1,0,0,0,0,0,0
+lex_392150,392150,nada1235,Naduhup,hupd1244,LATIN,The physical world,7,4,26,52,51,2,1,0,1,0,0,0,0,0,1,0,1,1,0,0,0,0
+lex_392901,392901,nada1235,Naduhup,hupd1244,LATIN,The physical world,10,5,18,43,34,5,0,1,0,0,0,1,1,1,0,0,0,0,0,1,0,0
+lex_392801,392801,nada1235,Naduhup,hupd1244,LATIN,The physical world,8,5,32,11,11,51,1,0,0,1,0,0,1,1,1,1,0,0,0,0,0,1
+lex_392247,392247,nada1235,Naduhup,hupd1244,LATIN,The physical world,5,3,19,6,51,2,1,0,1,0,0,0,0,0,1,0,1,1,0,0,0,0
+lex_393746,393746,nada1235,Naduhup,hupd1244,LATIN,The physical world,4,3,27,63,42,18,0,0,0,1,0,1,1,1,0,1,0,1,0,0,0,1
+lex_393333,393333,nada1235,Naduhup,hupd1244,LATIN,The physical world,9,5,63,11,21,40,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0
+lex_393035,393035,nada1235,Naduhup,hupd1244,LATIN,The physical world,13,6,5,52,11,2,0,0,0,0,0,0,1,0,1,0,0,1,0,0,0,0
+lex_428776,428776,nada1235,Naduhup,hupd1244,LATIN,The physical world,3,2,59,31,11,63,0,0,0,0,0,1,1,0,0,0,0,1,0,0,0,0
+lex_392151,392151,nada1235,Naduhup,hupd1244,LATIN,The physical world,4,3,19,5,20,44,1,0,1,0,0,0,0,1,1,0,1,1,0,0,0,0
+lex_391190,391190,nada1235,Naduhup,hupd1244,LATIN,The physical world,4,3,42,6,42,18,0,0,0,1,0,1,1,1,1,0,0,1,0,0,0,1
+lex_390674,390674,nada1235,Naduhup,hupd1244,LATIN,The physical world,7,4,26,52,51,2,1,0,1,0,0,1,1,0,1,0,1,1,0,0,1,0
+lex_391327,391327,nada1235,Naduhup,hupd1244,LATIN,The physical world,10,6,63,11,21,13,0,0,0,0,0,1,1,1,1,1,1,0,0,0,0,0
+lex_391753,391753,nada1235,Naduhup,hupd1244,LATIN,The physical world,8,4,36,11,35,17,0,0,1,0,0,0,1,0,1,1,1,0,0,0,1,0
+lex_393126,393126,nada1235,Naduhup,hupd1244,LATIN,The physical world,4,3,25,43,55,9,0,1,0,0,0,1,1,0,0,0,1,1,0,1,0,0
+lex_391884,391884,nada1235,Naduhup,hupd1244,LATIN,The physical world,6,4,23,43,34,2,0,1,0,0,1,1,1,1,0,0,0,1,0,1,0,0
+lex_392611,392611,nada1235,Naduhup,hupd1244,LATIN,The physical world,6,4,32,4,20,11,1,1,1,0,0,0,0,0,1,1,1,1,0,0,0,0
+lex_391096,391096,nada1235,Naduhup,hupd1244,LATIN,The physical world,6,4,6,43,29,43,1,1,0,0,0,1,1,1,0,0,0,1,0,1,0,0
+lex_393419,393419,nada1235,Naduhup,hupd1244,LATIN,The physical world,10,6,63,11,21,40,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0
+lex_392990,392990,nada1235,Naduhup,hupd1244,LATIN,The physical world,6,4,31,50,29,43,0,0,0,0,1,1,1,0,1,1,0,1,0,0,0,0

@@ -1,0 +1,868 @@
+{
+  "auditor_id": "gemini-sibling-blind-audit-b",
+  "date_utc": "2026-12-15T11:15:56Z",
+  "sources_queried": [
+    "arXiv API & abs metadata (https://export.arxiv.org/api/query, https://arxiv.org/abs/*)",
+    "ACL Anthology BibTeX & records (https://aclanthology.org/*.bib)",
+    "Crossref REST API (https://api.crossref.org/works)",
+    "DOI CSL-JSON resolver (https://doi.org/*)",
+    "Live web search across ACL, EMNLP, NAACL, COLING, TACL, Computational Linguistics, ICML, ICLR, NeurIPS, ECCV, Interspeech, ICASSP, Speech Prosody, Phonetica, Lingua, Linguistic Typology, PNAS, Trends in Cognitive Sciences, PLOS Computational Biology, IEEE TVCG, IEEE/ACM TASLP, IEEE JSTSP"
+  ],
+  "certifies_zero_unknowns": false,
+  "overall_novelty_verdict": "NARROW_NOVEL_INTERSECTION_ONLY",
+  "overall_audit_rationale": "Across the five proposed MVP claims, zero claims stand as wholly novel breakthroughs and two claims (CLAIM_2 2D projection distortion cliff; CLAIM_5 voice/prosody continuous manifold gliding vs discrete stepping) are heavily scooped by established literature through 2026 AND empirically unsupported for audio/prosody in the sealed text/IPA dossier. A genuine but narrow publishable intersection remains ONLY if reframed strictly around isolated-lexeme multilingual tokenization and mechanistic interpretability: (1) an equal-bit (6-bit, K=64) lossless UTF-8 FP64 Lorentz PanPhon codebook evaluated under Glottolog family-disjoint splits (requiring a matched-dimension Euclidean PanPhon VQ ablation to isolate curvature from PanPhon features), (2) a preregistered negative-result quantification of the -18.13 pp fixed-bit capacity-dilution tax from naively fusing bare-word frozen-LLM semantic neurons, and (3) a compact (80.06 KB) closed-form FP16 dual-weight SwiGLU cross-layer pullback (L07->L15) paired with L19 phonological-vs-semantic neuron contrast (requiring grapheme/script de-confounding).",
+  "per_claim_verdicts": {
+    "CLAIM_1_LORENTZ_OOD_PHONOLOGY_TOKENIZER": {
+      "claim_short_id": "CLAIM_1",
+      "verdict": "PARTIALLY_PRIOR_ART_REFRAME",
+      "what_prior_art_already_established": "Using PanPhon articulatory feature vectors to outperform orthographic or subword representations on cross-lingual phonological transfer and phonetic word similarity is well-established (Mortensen et al. 2016; Bharadwaj et al. 2016; Zouhar et al. 2024 PWESuite; Magoshi et al. 2026), and subword BPE's systematic failure to encode phonological structure was directly demonstrated by Liao & Shi (ACL 2026). Separately, Lorentz hyperbolic representation learning (Nickel & Kiela 2018), FP64 numerical-precision requirements on hyperbolic manifolds (De Sa et al. 2018; Mishne et al. 2023), and hyperbolic vector quantization / codebooks (Goswami et al. 2024 HyperVQ; Colombo & Ayoughi 2026 Geometry-Aware Hyperbolic RQ-VAE) are already published.",
+      "what_remains_genuinely_new_or_unmeasured": "No prior paper was found that combines a 100% lossless UTF-8 round-trip, equal-bit-budget (6-bit, K=64) native FP64 Lorentz (H^27 x H^2, 31D ambient) PanPhon+MDL codebook with strict Galton-immune Glottolog/WOLD family-disjoint OOD evaluation. However, the +31.13 pp headline gain (0.7588 vs 0.4475 flat BPE) currently confounds PanPhon articulatory feature supervision with hyperbolic Lorentz geometry because ARM_1 flat BPE receives only surface orthography and no equal-bit 31D Euclidean PanPhon Voronoi baseline was run; isolating Lorentz curvature requires that missing ablation.",
+      "closest_prior_art": [
+        {
+          "authors": "David R. Mortensen, Patrick Littell, Akash Bharadwaj, Kartik Goyal, Chris Dyer, Lori Levin",
+          "year": 2016,
+          "title": "PanPhon: A Resource for Mapping IPA Segments to Articulatory Feature Vectors",
+          "venue": "Proceedings of COLING 2016",
+          "url_or_doi": "https://aclanthology.org/C16-1328/",
+          "verified_live": true,
+          "exact_overlap": "Provides the exact articulatory feature vector space and IPA-to-feature representation that ARM_2 encodes and Task 2 evaluates.",
+          "exact_gap": "Does not construct a fixed-bit Lorentz hyperbolic Voronoi codebook or evaluate lossless UTF-8 tokenization under Glottolog family-disjoint splits."
+        },
+        {
+          "authors": "Disen Liao, Freda Shi",
+          "year": 2026,
+          "title": "How Tokenization Limits Phonological Knowledge Representation in Language Models and How to Improve Them",
+          "venue": "ACL 2026 (arXiv:2604.17105)",
+          "url_or_doi": "https://arxiv.org/abs/2604.17105",
+          "verified_live": true,
+          "exact_overlap": "Directly proves that standard subword tokenization (BPE-style) systematically degrades phonological feature representation in LMs and studies phonologically aligned tokenization remedies.",
+          "exact_gap": "Operates in Euclidean/subword alignment space (STAD) rather than native FP64 Lorentz hyperbolic quantization across unseen Glottolog families."
+        },
+        {
+          "authors": "Vilém Zouhar, Kalvin Chang, Chenxuan Cui, Nathaniel Carlson, Nathaniel Robinson et al.",
+          "year": 2024,
+          "title": "PWESuite: Phonetic Word Embeddings and Tasks They Facilitate",
+          "venue": "LREC-COLING 2024 (arXiv:2304.02541)",
+          "url_or_doi": "https://arxiv.org/abs/2304.02541",
+          "verified_live": true,
+          "exact_overlap": "Builds articulatory/PanPhon-informed phonetic word embeddings and benchmarks cross-lingual phonological similarity and cognate/sound tasks.",
+          "exact_gap": "Uses continuous Euclidean neural encoders rather than an equal-bit 6-bit lossless UTF-8 Lorentz hyperbolic codebook."
+        },
+        {
+          "authors": "Nabarun Goswami, Yusuke Mukuta, Tatsuya Harada",
+          "year": 2024,
+          "title": "HyperVQ: MLR-based Vector Quantization in Hyperbolic Space",
+          "venue": "arXiv preprint (arXiv:2403.13015)",
+          "url_or_doi": "https://arxiv.org/abs/2403.13015",
+          "verified_live": true,
+          "exact_overlap": "Introduces discrete hyperbolic vector quantization codebooks explicitly to overcome Euclidean packing and codebook-collapse limitations.",
+          "exact_gap": "Targets learned VQ-VAE vision/audio latents via hyperbolic MLR rather than PanPhon articulatory typology or lossless UTF-8 lexical tokenization."
+        },
+        {
+          "authors": "Alessio Colombo, Melika Ayoughi",
+          "year": 2026,
+          "title": "Geometry-Aware Hyperbolic Residual-Quantized Variational Autoencoders",
+          "venue": "Beyond Euclidean Workshop, ECCV 2026 (Oral) (arXiv:2609.26342)",
+          "url_or_doi": "https://arxiv.org/abs/2609.26342",
+          "verified_live": true,
+          "exact_overlap": "Establishes geometry-aware hyperbolic discrete tokenization and multi-level codebook quantization on curved manifolds.",
+          "exact_gap": "Focuses on multi-stage residual VQ-VAE optimization rather than single-stage 6-bit FP64 Lorentz phonological partitioning on unseen language families."
+        },
+        {
+          "authors": "Maximilian Nickel, Douwe Kiela",
+          "year": 2018,
+          "title": "Learning Continuous Hierarchies in the Lorentz Model of Hyperbolic Geometry",
+          "venue": "ICML 2018 (arXiv:1806.03417)",
+          "url_or_doi": "https://arxiv.org/abs/1806.03417",
+          "verified_live": true,
+          "exact_overlap": "Introduces the exact Lorentz/hyperboloid manifold formulation used for hierarchical embeddings with superior numerical stability over Poincare balls.",
+          "exact_gap": "Does not quantize PanPhon articulatory vectors into lossless UTF-8 tokenizer codebooks."
+        }
+      ]
+    },
+    "CLAIM_2_2D_PROJECTION_DISTORTION_CLIFF": {
+      "claim_short_id": "CLAIM_2",
+      "verdict": "SCOOPED_DO_NOT_CLAIM_NOVEL",
+      "what_prior_art_already_established": "Severe metric, k-NN neighborhood, and Betti-0 topological distortion when flattening high-dimensional or hyperbolic manifolds to 2D Euclidean space is extensively established mathematically and empirically: De Sa et al. (ICML 2018) proved hyperbolic dimension-vs-distortion and bit-precision tradeoffs, Mishne et al. (ICML 2023) characterized FP64/numerical stability on Lorentz manifolds, Moor et al. (ICML 2020) quantified Betti-0 topological collapse under 2D embeddings, and Espadoto et al. (IEEE TVCG 2021) plus Chari & Pachter (PLOS Comp Bio 2023) systematically proved massive 2D k-NN Recall@k loss across PCA, MDS, Isomap, Spectral, t-SNE, and UMAP. In phonetics, Mielke (Lingua 2012) and Browman & Goldstein (1992) already showed articulatory/phonological similarity requires >2D geometry.",
+      "what_remains_genuinely_new_or_unmeasured": "Only the dataset-specific diagnostic table (68.98%-91.10% Recall@10 loss and Betti-0 L1 distortion 26-111 for 2D MDS, Isomap, Spectral, and PCA on 800 WOLD PanPhon vectors, omitting UMAP/t-SNE) is new as a local sanity check. Critically, the proposed link to prosodic transition clipping is wholly unmeasured in the dossier (zero audio/prosody trajectories were tested) and attacks a strawman, because production speech tokenizers (EnCodec, Mimi, HuBERT, Qwen3-TTS) operate in high-D Euclidean latent spaces rather than 2D flat projections.",
+      "closest_prior_art": [
+        {
+          "authors": "Christopher De Sa, Albert Gu, Christopher Ré, Frederic Sala",
+          "year": 2018,
+          "title": "Representation Tradeoffs for Hyperbolic Embeddings",
+          "venue": "ICML 2018 (arXiv:1804.03329)",
+          "url_or_doi": "https://arxiv.org/abs/1804.03329",
+          "verified_live": true,
+          "exact_overlap": "Formalizes the exact distortion-vs-dimension and floating-point precision tradeoffs of hyperbolic vs Euclidean embeddings.",
+          "exact_gap": "Analyzes general trees and WordNet rather than 800 WOLD PanPhon lexemes."
+        },
+        {
+          "authors": "Tara Chari, Lior Pachter",
+          "year": 2023,
+          "title": "The specious art of single-cell genomics",
+          "venue": "PLOS Computational Biology",
+          "url_or_doi": "https://doi.org/10.1371/journal.pcbi.1011288",
+          "verified_live": true,
+          "exact_overlap": "Quantitatively proves severe k-NN neighborhood loss under 2D dimensionality reduction (PCA, MDS, t-SNE, UMAP) and establishes why 2D maps must remain visualization aids rather than computational coordinate spaces.",
+          "exact_gap": "Evaluated on high-dimensional single-cell manifolds rather than 31D Lorentz PanPhon vectors."
+        },
+        {
+          "authors": "Michael Moor, Max Horn, Bastian Rieck, Karsten Borgwardt",
+          "year": 2020,
+          "title": "Topological Autoencoders",
+          "venue": "ICML 2020 (arXiv:1906.00722)",
+          "url_or_doi": "https://arxiv.org/abs/1906.00722",
+          "verified_live": true,
+          "exact_overlap": "Uses Betti-0 persistent-homology topological distortion and k-NN neighborhood preservation to quantify how 2D projections (PCA, Isomap, etc.) break high-dimensional manifold connectivity.",
+          "exact_gap": "Studies Euclidean autoencoders on synthetic/vision/bio manifolds rather than FP64 Lorentz phonological spaces."
+        },
+        {
+          "authors": "Mateus Espadoto, Rafael M. Martins, Andreas Kerren, Nina S. T. Hirata, Alexandru C. Telea",
+          "year": 2021,
+          "title": "Toward a Quantitative Survey of Dimension Reduction Techniques",
+          "venue": "IEEE Transactions on Visualization and Computer Graphics (TVCG)",
+          "url_or_doi": "https://doi.org/10.1109/TVCG.2019.2944182",
+          "verified_live": true,
+          "exact_overlap": "Systematically benchmarks 2D neighborhood preservation loss (trustworthiness/continuity/k-NN hit rate) across 44 DR techniques including PCA, Classical MDS, Isomap, and Spectral Embedding.",
+          "exact_gap": "Does not benchmark native FP64 Lorentz PanPhon phonological coordinates."
+        },
+        {
+          "authors": "Gal Mishne, Zhengchao Wan, Yusu Wang, Sheng Yang",
+          "year": 2023,
+          "title": "The Numerical Stability of Hyperbolic Representation Learning",
+          "venue": "ICML 2023 (arXiv:2211.00181)",
+          "url_or_doi": "https://arxiv.org/abs/2211.00181",
+          "verified_live": true,
+          "exact_overlap": "Establishes why Lorentz/Poincare hyperbolic coordinates require high floating-point precision (FP64) to avoid manifold residual drift and numerical collapse.",
+          "exact_gap": "Does not evaluate PanPhon phonological quantization or 2D Recall@10 collapse on WOLD."
+        },
+        {
+          "authors": "Jeff Mielke",
+          "year": 2012,
+          "title": "A phonetically based metric of sound similarity",
+          "venue": "Lingua, Vol. 122(2), pp. 145-163",
+          "url_or_doi": "https://doi.org/10.1016/j.lingua.2011.04.006",
+          "verified_live": true,
+          "exact_overlap": "Quantifies multidimensional acoustic/articulatory sound similarity across languages and shows 2D reductions lose contrastive phonological structure.",
+          "exact_gap": "Uses phonetic/acoustic metrics rather than 31D Lorentz coordinates or Betti-0 persistent homology."
+        }
+      ]
+    },
+    "CLAIM_3_FROZEN_LLM_ARTICULATORY_SWIGLU_RESONANCE_AND_PULLBACK": {
+      "claim_short_id": "CLAIM_3",
+      "verdict": "PARTIALLY_PRIOR_ART_REFRAME",
+      "what_prior_art_already_established": "Probing text LLMs and multilingual Transformers for phonological and subphonemic features is already an active, well-published subfield (Suvarna et al. 2024 PhonologyBench; Astrach & Pinter Findings of ACL 2025; Liao & Shi ACL 2026; Keller & Glavaš EMNLP 2026 mPhonBench; Li et al. 2026), and middle-layer specialization plus sparse MLP/SwiGLU language neurons are well documented (Wendler et al. ACL 2024; Tang et al. ACL 2024; Voita et al. ACL 2024). Likewise, cross-layer activation prediction and gated-MLP interpretability have substantial prior art via Tuned Lens (Belrose et al. 2023), linear layer-skipping maps (Din et al. LREC-COLING 2024), bilinear/gated MLP weight analysis (Pearce et al. ICLR 2025), and Cross-Layer Transcoders for multilingual LLMs (Dunefsky et al. NeurIPS 2024; Harrasse et al. 2025).",
+      "what_remains_genuinely_new_or_unmeasured": "The genuinely unmeasured narrow technical contribution is the closed-form FP16 dual-weight SwiGLU cross-layer pullback (10,248 B/neuron; 80.06 KB for 8 neurons, zero target-layer MLP weights, L07->L15) achieving r = +0.7049 vs +0.1167 for a linear gate pullback on unseen Glottolog families, alongside the sharp L19 contrast between 8-neuron PanPhon AUROC (0.7912) and bare-word semantic AUROC (0.5561) in Qwen3.5-4B. However, as L3 candidly admits, 625/800 test lexemes are Latin-script and grapheme identity was NOT de-confounded—so claiming pure 'articulatory' rather than orthographic-to-phonetic neuron resonance is currently unverified.",
+      "closest_prior_art": [
+        {
+          "authors": "Gal Astrach, Yuval Pinter",
+          "year": 2025,
+          "title": "Probing Subphonemes in Morphology Models",
+          "venue": "Findings of ACL 2025 (arXiv:2505.11297)",
+          "url_or_doi": "https://arxiv.org/abs/2505.11297",
+          "verified_live": true,
+          "exact_overlap": "Probes Transformer layers and embeddings across languages for implicit subphonemic/articulatory phonological features and maps their depth localization.",
+          "exact_gap": "Probes phoneme-sequence morphology Transformers via MDL probes rather than sparse SwiGLU neurons and closed-form cross-layer pullbacks in a frozen 4B text LLM."
+        },
+        {
+          "authors": "Lennart Keller, Goran Glavaš",
+          "year": 2026,
+          "title": "mPhonBench: Evaluating LLMs On Multilingual Phonology",
+          "venue": "Proceedings of EMNLP 2026",
+          "url_or_doi": "https://doi.org/10.18653/2026.emnlp-main.2456",
+          "verified_live": true,
+          "exact_overlap": "Evaluates multilingual phonological competence across diverse languages and scripts in modern text LLMs, directly exposing script/orthography confounds.",
+          "exact_gap": "Behavioral/benchmark evaluation rather than sparse SwiGLU neuron AUROC depth profiling and FP16 cross-layer pullback."
+        },
+        {
+          "authors": "Abir Harrasse, Florent Draye, Punya Syon Pandey, Zhijing Jin, Bernhard Schölkopf",
+          "year": 2025,
+          "title": "Tracing Multilingual Representations in LLMs with Cross-Layer Transcoders",
+          "venue": "arXiv preprint (arXiv:2511.10840)",
+          "url_or_doi": "https://arxiv.org/abs/2511.10840",
+          "verified_live": true,
+          "exact_overlap": "Uses cross-layer nonlinear feature mappings (CLTs) to trace shared vs language-specific MLP representations across depths in multilingual LLMs.",
+          "exact_gap": "Trains full dictionary-sized transcoders rather than computing an 80.06 KB closed-form dual-weight FP16 SwiGLU pullback of 8 specific neurons."
+        },
+        {
+          "authors": "Tianyi Tang, Wenyang Luo, Haoyang Huang, Dongdong Zhang, Xiaolei Wang, Wayne Xin Zhao, Furu Wei, Ji-Rong Wen",
+          "year": 2024,
+          "title": "Language-Specific Neurons: The Key to Multilingual Capabilities in Large Language Models",
+          "venue": "Proceedings of ACL 2024",
+          "url_or_doi": "https://doi.org/10.18653/v1/2024.acl-long.309",
+          "verified_live": true,
+          "exact_overlap": "Identifies sparse multilingual MLP/SwiGLU neurons localized in specific depth bands of frozen multilingual LLMs.",
+          "exact_gap": "Focuses on language-identity steering neurons rather than unseen-family PanPhon articulatory probing or L07->L15 dual-weight pullback."
+        },
+        {
+          "authors": "Michael T. Pearce, Thomas Dooms, Alice Rigg, Jose M. Oramas, Lee Sharkey",
+          "year": 2025,
+          "title": "Bilinear MLPs enable weight-based mechanistic interpretability",
+          "venue": "ICLR 2025 (arXiv:2410.08417)",
+          "url_or_doi": "https://arxiv.org/abs/2410.08417",
+          "verified_live": true,
+          "exact_overlap": "Directly analyzes the dual-weight (gate x up) bilinear structure of gated MLPs (GLU/SwiGLU family) for compact weight-based neuron interpretability.",
+          "exact_gap": "Replaces SiLU gating with linear bilinear layers for weight eigendecomposition rather than pulling frozen SiLU SwiGLU neurons across distant layers."
+        },
+        {
+          "authors": "Alexander Yom Din, Taelin Karidi, Leshem Choshen, Mor Geva",
+          "year": 2024,
+          "title": "Jump to Conclusions: Short-Cutting Transformers With Linear Transformations",
+          "venue": "LREC-COLING 2024 (arXiv:2303.09435)",
+          "url_or_doi": "https://arxiv.org/abs/2303.09435",
+          "verified_live": true,
+          "exact_overlap": "Predicts deeper Transformer layer representations from earlier layers using compact linear projections.",
+          "exact_gap": "Uses linear residual-stream shortcuts rather than non-linear dual-weight (gate+up) SwiGLU neuron pullbacks, which CLAIM_3 shows outperform linear gate pullback (+0.7049 vs +0.1167)."
+        }
+      ]
+    },
+    "CLAIM_4_CAPACITY_DILUTION_TAX_NEGATIVE_RESULT": {
+      "claim_short_id": "CLAIM_4",
+      "verdict": "PARTIALLY_PRIOR_ART_REFRAME",
+      "what_prior_art_already_established": "First, that isolated bare word forms across genealogically unrelated language families cannot generally predict lexical semantics above chance (barring weak sound-symbolism biases on a narrow set of basic concepts) is foundational linguistics (Saussurean arbitrariness; Dingemanse et al. 2015; Blasi et al. PNAS 2016; Pimentel et al. NAACL 2021) and why typological NLP requires genealogical bias control (Ponti et al. 2019; Guzmán Naranjo & Becker 2021). Second, that fusing conflicting or noisy semantic signals into a fixed-bitrate vector-quantized codebook degrades phonological/acoustic fidelity is already a core result in neural speech tokenization—motivating hierarchical/factorized/split-RVQ separation in SpeechTokenizer (Zhang et al. ICLR 2024), FACodec (Ju et al. ICML 2024), Mimi/Moshi (Défossez et al. 2024), and DualCodec (Li et al. 2025).",
+      "what_remains_genuinely_new_or_unmeasured": "What is genuinely useful and cleanly executed is the preregistered, equal-bit (6-bit, K=64) falsification experiment on cross-family lexical tokenization itself: explicitly quantifying the -18.13 pp topological tax (0.7588 -> 0.5775, 1/10 unseen families positive, exact Wilcoxon p = 0.0176) when 50/50 fusing frozen-LLM bare-word semantic neurons into a native Lorentz phonological codebook, and ruling out pullback error as the culprit via ARM_3C parity. It should be framed as an honest preregistered engineering falsification instantiating known rate-distortion and arbitrariness constraints—not a novel linguistic law.",
+      "closest_prior_art": [
+        {
+          "authors": "Mark Dingemanse, Damián E. Blasi, Gary Lupyan, Morten H. Christiansen, Padraic Monaghan",
+          "year": 2015,
+          "title": "Arbitrariness, Iconicity, and Systematicity in Language",
+          "venue": "Trends in Cognitive Sciences, Vol. 19(10), pp. 603-615",
+          "url_or_doi": "https://doi.org/10.1016/j.tics.2015.07.013",
+          "verified_live": true,
+          "exact_overlap": "Synthesizes cross-linguistic evidence showing bare form-meaning mappings are predominantly arbitrary across unrelated language families, predicting chance-level cross-family bare-lexeme semantic classification.",
+          "exact_gap": "Does not test frozen-LLM Rosetta neuron extraction or fixed-bit hyperbolic codebook dilution."
+        },
+        {
+          "authors": "Tiago Pimentel, Brian Roark, Søren Wichmann, Ryan Cotterell, Damián Blasi",
+          "year": 2021,
+          "title": "Finding Concept-specific Biases in Form–Meaning Associations",
+          "venue": "Proceedings of NAACL-HLT 2021",
+          "url_or_doi": "https://doi.org/10.18653/v1/2021.naacl-main.349",
+          "verified_live": true,
+          "exact_overlap": "Directly quantifies the mutual information between phonetic form and lexical concept across genealogically controlled language families, proving the signal is tiny and restricted to specific concepts.",
+          "exact_gap": "Measures form-meaning mutual information directly rather than 6-bit Voronoi codebook capacity dilution with LLM neurons."
+        },
+        {
+          "authors": "Xin Zhang, Dong Zhang, Shimin Li, Yaqian Zhou, Xipeng Qiu",
+          "year": 2024,
+          "title": "SpeechTokenizer: Unified Speech Tokenizer for Speech Large Language Models",
+          "venue": "ICLR 2024 (arXiv:2308.16692)",
+          "url_or_doi": "https://arxiv.org/abs/2308.16692",
+          "verified_live": true,
+          "exact_overlap": "Demonstrates semantic-vs-acoustic conflict inside shared fixed-bitrate VQ codebooks and resolves capacity interference by separating semantic distillation from acoustic/phonetic layers.",
+          "exact_gap": "Operates on speech waveforms via multi-layer RVQ rather than single-codebook 6-bit Lorentz lexical tokenization."
+        },
+        {
+          "authors": "Alexandre Défossez, Laurent Mazaré, Manu Orsini, Amélie Royer, Patrick Pérez et al.",
+          "year": 2024,
+          "title": "Moshi: a speech-text foundation model for real-time dialogue",
+          "venue": "arXiv preprint (arXiv:2410.00037)",
+          "url_or_doi": "https://arxiv.org/abs/2410.00037",
+          "verified_live": true,
+          "exact_overlap": "Explicitly documents that naive semantic distillation into a shared neural codec codebook degrades acoustic/phonetic reconstruction quality, motivating Mimi's split-RVQ architecture.",
+          "exact_gap": "Studies real-time streaming audio codecs rather than cross-family WOLD bare-word LLM semantic neuron fusion."
+        },
+        {
+          "authors": "Matías Guzmán Naranjo, Laura Becker",
+          "year": 2021,
+          "title": "Statistical bias control in typology",
+          "venue": "Linguistic Typology",
+          "url_or_doi": "https://doi.org/10.1515/lingty-2021-0002",
+          "verified_live": true,
+          "exact_overlap": "Establishes why genealogical (Galton's problem) and areal autocorrelation inflate naive cross-linguistic accuracy unless strictly family-clustered/disjoint.",
+          "exact_gap": "Statistical typology methodology rather than neural tokenizer codebook evaluation."
+        }
+      ]
+    },
+    "CLAIM_5_PROSODY_VOICE_CONTINUOUS_MANIFOLD_SLIDING_VS_FLAT_STEPPING": {
+      "claim_short_id": "CLAIM_5",
+      "verdict": "SCOOPED_DO_NOT_CLAIM_NOVEL",
+      "what_prior_art_already_established": "Every substantive piece of the voice/prosody discrete-clipping vs continuous-manifold argument is ALREADY extensively published through 2026: (1) discrete SSL/k-means and codec tokens losing F0 pitch, duration, lexical tone, and nuclear intonational tunes was proved by Polyak et al. (2021), Kharitonov et al. (ACL 2022 pGSLM), Mousavi et al. (2024 DASB), Vigneaux & Cole (Speech Prosody 2026), and Osakuade & King (Speech Prosody 2026); (2) factorized/prosody-aware discrete codecs already address this via multi-codebook disentanglement (SoundStream 2022, EnCodec 2022, SpeechTokenizer 2024, FACodec 2024, Mimi 2024, CosyVoice 2 2024, DualCodec 2025, Qwen3-TTS-12Hz 2026, Onda et al. ICASSP 2026 Phonological Tokenizer); (3) continuous speech latents and continuous vocal-tract articulatory trajectories avoiding VQ step-clipping are directly realized in MELLE (Meng et al. ACL 2025), Yuan et al. (2024), SPARC (Cho et al. IEEE JSTSP 2024), and Bandekar et al. (2026); and (4) hyperbolic audio/speech representations and hyperbolic VQ/RVQ already exist (Petermann et al. 2023; Phukan et al. Interspeech 2025 HYFuse; Goswami et al. 2024; Colombo & Ayoughi ECCV 2026).",
+      "what_remains_genuinely_new_or_unmeasured": "While no single published paper combines all four text/IPA ingredients (a)+(b)+(c)+(d) into a unified speech/prosody theory, NEITHER DOES THE SEALED DOSSIER: blind_qmd_rosetta_tokenizer_toy_20261215 contains ZERO audio waveforms, ZERO F0 pitch contours, ZERO duration/co-articulation trajectories, and ZERO comparisons against any speech tokenizer. Furthermore, the 2D flat-map distortion result (b) does not mechanistically explain prosody clipping in modern speech codecs (which quantize high-dimensional Euclidean latents at low frame rates or strip F0 via semantic distillation). Putting voice/prosody continuous manifold gliding in the paper's claims without running audio experiments would be both scooped on concept and empirically unsubstantiated.",
+      "closest_prior_art": [
+        {
+          "authors": "Eugene Kharitonov, Ann Lee, Adam Polyak, Yossi Adi, Jade Copet, Kushal Lakhotia, Tu Anh Nguyen, Morgane Riviere, Abdelrahman Mohamed, Emmanuel Dupoux, Wei-Ning Hsu",
+          "year": 2022,
+          "title": "Text-Free Prosody-Aware Generative Spoken Language Modeling",
+          "venue": "Proceedings of ACL 2022",
+          "url_or_doi": "https://aclanthology.org/2022.acl-long.593/",
+          "verified_live": true,
+          "exact_overlap": "Directly establishes that discrete HuBERT/SSL speech tokens strip F0 pitch and duration prosody, necessitating explicit continuous prosody/duration streams.",
+          "exact_gap": "Does not use hyperbolic Lorentz manifolds or cross-layer LLM SwiGLU pullbacks."
+        },
+        {
+          "authors": "Opeyemi Osakuade, Simon King",
+          "year": 2026,
+          "title": "Lexical Tone is Hard to Quantize: Probing Discrete Speech Units in Mandarin and Yorùbá",
+          "venue": "Proc. Speech Prosody 2026, pp. 38-42 (arXiv:2604.07467)",
+          "url_or_doi": "https://arxiv.org/abs/2604.07467",
+          "verified_live": true,
+          "exact_overlap": "Directly probes and proves that discrete speech units (DSUs) systematically clip/degrade suprasegmental F0 pitch contours (lexical tone/prosody) relative to segmental phones.",
+          "exact_gap": "Evaluates Euclidean SSL k-means DSUs on audio rather than hyperbolic codebooks."
+        },
+        {
+          "authors": "Juan Pablo Vigneaux, Jennifer Cole",
+          "year": 2026,
+          "title": "Probing neural audio codecs for distinctions among English nuclear tunes",
+          "venue": "Speech Prosody 2026 (arXiv:2603.14035)",
+          "url_or_doi": "https://arxiv.org/abs/2603.14035",
+          "verified_live": true,
+          "exact_overlap": "Directly compares unquantized continuous latents vs quantized hierarchical codebooks in modern neural audio codecs (e.g., Mimi) on continuous English intonational pitch trajectories.",
+          "exact_gap": "Empirical codec probing study without proposing a Lorentz hyperbolic replacement tokenizer."
+        },
+        {
+          "authors": "Lingwei Meng, Long Zhou, Shujie Liu, Sanyuan Chen, Bing Han et al.",
+          "year": 2025,
+          "title": "Autoregressive Speech Synthesis without Vector Quantization",
+          "venue": "ACL 2025 Main (arXiv:2407.08551)",
+          "url_or_doi": "https://arxiv.org/abs/2407.08551",
+          "verified_live": true,
+          "exact_overlap": "Directly attacks VQ discretization bottlenecks/step-clipping in speech synthesis and demonstrates smoother prosody/fidelity by predicting continuous acoustic trajectories directly.",
+          "exact_gap": "Models continuous Euclidean mel-spectrograms rather than a non-flat Lorentz hyperbolic articulatory manifold."
+        },
+        {
+          "authors": "Cheol Jun Cho, Peter Wu, Tejas S. Prabhune, Dhruv Agarwal, Gopala K. Anumanchipalli",
+          "year": 2024,
+          "title": "Coding Speech through Vocal Tract Kinematics",
+          "venue": "IEEE Journal of Selected Topics in Signal Processing, Vol. 18(8), pp. 1427-1440",
+          "url_or_doi": "https://arxiv.org/abs/2406.12998",
+          "verified_live": true,
+          "exact_overlap": "Directly encodes speech onto smooth continuous articulatory vocal-tract kinematic trajectories plus continuous pitch and loudness (SPARC), enabling co-articulated speech synthesis without discrete VQ clipping.",
+          "exact_gap": "Uses Euclidean physical EMA/kinematic coordinates rather than Lorentz hyperbolic geometry or frozen text-LLM probes."
+        },
+        {
+          "authors": "Kentaro Onda, Hayato Futami, Yosuke Kashiwagi, Emiru Tsunoo, Shinji Watanabe",
+          "year": 2026,
+          "title": "Phonological Tokenizer: Prosody-Aware Phonetic Token via Multi-Objective Fine-Tuning with Differentiable K-Means",
+          "venue": "ICASSP 2026 (arXiv:2601.19781)",
+          "url_or_doi": "https://arxiv.org/abs/2601.19781",
+          "verified_live": true,
+          "exact_overlap": "Explicitly builds a prosody-aware 'Phonological Tokenizer' separating linguistic/prosodic information from speaker acoustics via differentiable quantization.",
+          "exact_gap": "Operates on audio SSL features with Euclidean differentiable k-means rather than FP64 Lorentz geometry."
+        },
+        {
+          "authors": "Hangrui Hu, Xinfa Zhu, Ting He, Dake Guo, Bin Zhang, Xiong Wang et al.",
+          "year": 2026,
+          "title": "Qwen3-TTS Technical Report",
+          "venue": "arXiv preprint (arXiv:2601.15621)",
+          "url_or_doi": "https://arxiv.org/abs/2601.15621",
+          "verified_live": true,
+          "exact_overlap": "Directly addresses streaming prosody preservation via dual-track tokenization (25Hz semantic vs 12.5Hz 16-layer multi-codebook Qwen-TTS-Tokenizer-12Hz).",
+          "exact_gap": "Uses Euclidean multi-codebook RVQ rather than hyperbolic manifolds."
+        },
+        {
+          "authors": "Orchid Chetia Phukan, Girish, Mohd Mujtaba Akhtar, Swarup Ranjan Behera, Pailla Balakrishna Reddy, Arun Balaji Buduru, Rajesh Sharma",
+          "year": 2025,
+          "title": "HYFuse: Aligning Heterogeneous Speech Pre-Trained Representations in Hyperbolic Space for Speech Emotion Recognition",
+          "venue": "Interspeech 2025 (arXiv:2506.03403)",
+          "url_or_doi": "https://arxiv.org/abs/2506.03403",
+          "verified_live": true,
+          "exact_overlap": "Already fuses neural audio codec features (EnCodec pitch/timbre) with SSL prosodic/semantic representations (WavLM) specifically inside hyperbolic space.",
+          "exact_gap": "Targets speech emotion classification rather than generative prosody tokenization or cross-family PanPhon coding."
+        }
+      ]
+    }
+  },
+  "recommended_linguistics_venue_fit": {
+    "primary_fit_for_current_text_ipa_llm_evidence": [
+      "SIGMORPHON (ACL Special Interest Group on Computational Morphology and Phonology) — best immediate fit if reframed strictly around cross-family PanPhon Lorentz quantization, preregistered negative semantic-fusion falsification, and frozen-LLM phonological neuron probing (after adding Euclidean PanPhon ablation and grapheme de-confounding).",
+      "Findings of ACL / EMNLP (Computational Phonology & Multilingual Interpretability tracks) — strong fit if reframed around negative-result tokenization capacity dilution + compact SwiGLU cross-layer pullback, dropping unverified audio/prosody claims."
+    ],
+    "conditional_higher_tier_fit": [
+      "TACL / Computational Linguistics — ONLY viable after (a) running an equal-bit 31D Euclidean PanPhon VQ ablation, (b) de-confounding L19 PanPhon neurons from Latin grapheme identity across non-Latin scripts, (c) testing >1 frozen LLM architecture and sentence-contextualized inputs, and (d) scaling beyond N=800 isolated WOLD lexemes."
+    ],
+    "poor_fit_do_not_submit_without_real_speech_experiments": [
+      "Phonology / Language — poor fit for an engineering codebook + frozen-LLM SwiGLU probe paper lacking phonological-grammar theory or human linguistic data.",
+      "Journal of Phonetics / Interspeech / ICASSP / Speech Prosody — NOT A FIT until actual acoustic/speech waveforms, F0 pitch, duration, and speech-codec baselines (EnCodec, Mimi, SpeechTokenizer, SPARC, MELLE) are empirically benchmarked."
+    ]
+  },
+  "mandatory_citations_for_paper": [
+    {
+      "category": "PanPhon_Typology_and_Galton_Control",
+      "authors": "David R. Mortensen, Patrick Littell, Akash Bharadwaj, Kartik Goyal, Chris Dyer, Lori Levin",
+      "year": 2016,
+      "title": "PanPhon: A Resource for Mapping IPA Segments to Articulatory Feature Vectors",
+      "venue": "COLING 2016",
+      "url_or_doi": "https://aclanthology.org/C16-1328/",
+      "verified_live": true
+    },
+    {
+      "category": "PanPhon_Typology_and_Galton_Control",
+      "authors": "Akash Bharadwaj, David Mortensen, Chris Dyer, Jaime Carbonell",
+      "year": 2016,
+      "title": "Phonologically Aware Neural Model for Named Entity Recognition in Low Resource Transfer Settings",
+      "venue": "EMNLP 2016",
+      "url_or_doi": "https://doi.org/10.18653/v1/D16-1153",
+      "verified_live": true
+    },
+    {
+      "category": "PanPhon_Typology_and_Galton_Control",
+      "authors": "Rico Sennrich, Barry Haddow, Alexandra Birch",
+      "year": 2016,
+      "title": "Neural Machine Translation of Rare Words with Subword Units",
+      "venue": "ACL 2016",
+      "url_or_doi": "https://doi.org/10.18653/v1/P16-1162",
+      "verified_live": true
+    },
+    {
+      "category": "PanPhon_Typology_and_Galton_Control",
+      "authors": "Edoardo Maria Ponti, Helen O'Horan, Yevgeni Berzak, Ivan Vulić, Roi Reichart, Thierry Poibeau, Ekaterina Shutova, Anna Korhonen",
+      "year": 2019,
+      "title": "Modeling Language Variation and Universals: A Survey on Typological Linguistics for Natural Language Processing",
+      "venue": "Computational Linguistics, Vol. 45(3)",
+      "url_or_doi": "https://doi.org/10.1162/coli_a_00357",
+      "verified_live": true
+    },
+    {
+      "category": "PanPhon_Typology_and_Galton_Control",
+      "authors": "Matías Guzmán Naranjo, Laura Becker",
+      "year": 2021,
+      "title": "Statistical bias control in typology",
+      "venue": "Linguistic Typology",
+      "url_or_doi": "https://doi.org/10.1515/lingty-2021-0002",
+      "verified_live": true
+    },
+    {
+      "category": "PanPhon_Typology_and_Galton_Control",
+      "authors": "Vilém Zouhar, Kalvin Chang, Chenxuan Cui, Nathaniel Carlson, Nathaniel Robinson et al.",
+      "year": 2024,
+      "title": "PWESuite: Phonetic Word Embeddings and Tasks They Facilitate",
+      "venue": "LREC-COLING 2024",
+      "url_or_doi": "https://arxiv.org/abs/2304.02541",
+      "verified_live": true
+    },
+    {
+      "category": "PanPhon_Typology_and_Galton_Control",
+      "authors": "Linting Xue, Aditya Barua, Noah Constant, Rami Al-Rfou, Sharan Narang, Mihir Kale, Adam Roberts, Colin Raffel",
+      "year": 2022,
+      "title": "ByT5: Towards a Token-Free Future with Pre-trained Byte-to-Byte Models",
+      "venue": "TACL, Vol. 10",
+      "url_or_doi": "https://aclanthology.org/2022.tacl-1.17/",
+      "verified_live": true
+    },
+    {
+      "category": "Phonology_Arbitrariness_and_Articulatory_Foundations",
+      "authors": "Catherine P. Browman, Louis Goldstein",
+      "year": 1992,
+      "title": "Articulatory Phonology: An Overview",
+      "venue": "Phonetica",
+      "url_or_doi": "https://doi.org/10.1159/000261913",
+      "verified_live": true
+    },
+    {
+      "category": "Phonology_Arbitrariness_and_Articulatory_Foundations",
+      "authors": "Jeff Mielke",
+      "year": 2012,
+      "title": "A phonetically based metric of sound similarity",
+      "venue": "Lingua, Vol. 122(2), pp. 145-163",
+      "url_or_doi": "https://doi.org/10.1016/j.lingua.2011.04.006",
+      "verified_live": true
+    },
+    {
+      "category": "Phonology_Arbitrariness_and_Articulatory_Foundations",
+      "authors": "Mark Dingemanse, Damián E. Blasi, Gary Lupyan, Morten H. Christiansen, Padraic Monaghan",
+      "year": 2015,
+      "title": "Arbitrariness, Iconicity, and Systematicity in Language",
+      "venue": "Trends in Cognitive Sciences, Vol. 19(10), pp. 603-615",
+      "url_or_doi": "https://doi.org/10.1016/j.tics.2015.07.013",
+      "verified_live": true
+    },
+    {
+      "category": "Phonology_Arbitrariness_and_Articulatory_Foundations",
+      "authors": "Damián E. Blasi, Søren Wichmann, Harald Hammarström, Peter F. Stadler, Morten H. Christiansen",
+      "year": 2016,
+      "title": "Sound–meaning association biases evidenced across thousands of languages",
+      "venue": "PNAS",
+      "url_or_doi": "https://doi.org/10.1073/pnas.1605782113",
+      "verified_live": true
+    },
+    {
+      "category": "Phonology_Arbitrariness_and_Articulatory_Foundations",
+      "authors": "Tiago Pimentel, Brian Roark, Søren Wichmann, Ryan Cotterell, Damián Blasi",
+      "year": 2021,
+      "title": "Finding Concept-specific Biases in Form–Meaning Associations",
+      "venue": "NAACL-HLT 2021",
+      "url_or_doi": "https://doi.org/10.18653/v1/2021.naacl-main.349",
+      "verified_live": true
+    },
+    {
+      "category": "Hyperbolic_Geometry_VQ_and_2D_Distortion",
+      "authors": "Maximilian Nickel, Douwe Kiela",
+      "year": 2017,
+      "title": "Poincaré Embeddings for Learning Hierarchical Representations",
+      "venue": "NeurIPS 2017",
+      "url_or_doi": "https://arxiv.org/abs/1705.08039",
+      "verified_live": true
+    },
+    {
+      "category": "Hyperbolic_Geometry_VQ_and_2D_Distortion",
+      "authors": "Maximilian Nickel, Douwe Kiela",
+      "year": 2018,
+      "title": "Learning Continuous Hierarchies in the Lorentz Model of Hyperbolic Geometry",
+      "venue": "ICML 2018",
+      "url_or_doi": "https://arxiv.org/abs/1806.03417",
+      "verified_live": true
+    },
+    {
+      "category": "Hyperbolic_Geometry_VQ_and_2D_Distortion",
+      "authors": "Christopher De Sa, Albert Gu, Christopher Ré, Frederic Sala",
+      "year": 2018,
+      "title": "Representation Tradeoffs for Hyperbolic Embeddings",
+      "venue": "ICML 2018",
+      "url_or_doi": "https://arxiv.org/abs/1804.03329",
+      "verified_live": true
+    },
+    {
+      "category": "Hyperbolic_Geometry_VQ_and_2D_Distortion",
+      "authors": "Alexandru Tifrea, Gary Bécigneul, Octavian-Eugen Ganea",
+      "year": 2019,
+      "title": "Poincaré GloVe: Hyperbolic Word Embeddings",
+      "venue": "ICLR 2019",
+      "url_or_doi": "https://arxiv.org/abs/1810.06546",
+      "verified_live": true
+    },
+    {
+      "category": "Hyperbolic_Geometry_VQ_and_2D_Distortion",
+      "authors": "Michael Moor, Max Horn, Bastian Rieck, Karsten Borgwardt",
+      "year": 2020,
+      "title": "Topological Autoencoders",
+      "venue": "ICML 2020",
+      "url_or_doi": "https://arxiv.org/abs/1906.00722",
+      "verified_live": true
+    },
+    {
+      "category": "Hyperbolic_Geometry_VQ_and_2D_Distortion",
+      "authors": "Mateus Espadoto, Rafael M. Martins, Andreas Kerren, Nina S. T. Hirata, Alexandru C. Telea",
+      "year": 2021,
+      "title": "Toward a Quantitative Survey of Dimension Reduction Techniques",
+      "venue": "IEEE TVCG",
+      "url_or_doi": "https://doi.org/10.1109/TVCG.2019.2944182",
+      "verified_live": true
+    },
+    {
+      "category": "Hyperbolic_Geometry_VQ_and_2D_Distortion",
+      "authors": "Gal Mishne, Zhengchao Wan, Yusu Wang, Sheng Yang",
+      "year": 2023,
+      "title": "The Numerical Stability of Hyperbolic Representation Learning",
+      "venue": "ICML 2023",
+      "url_or_doi": "https://arxiv.org/abs/2211.00181",
+      "verified_live": true
+    },
+    {
+      "category": "Hyperbolic_Geometry_VQ_and_2D_Distortion",
+      "authors": "Tara Chari, Lior Pachter",
+      "year": 2023,
+      "title": "The specious art of single-cell genomics",
+      "venue": "PLOS Computational Biology",
+      "url_or_doi": "https://doi.org/10.1371/journal.pcbi.1011288",
+      "verified_live": true
+    },
+    {
+      "category": "Hyperbolic_Geometry_VQ_and_2D_Distortion",
+      "authors": "Nabarun Goswami, Yusuke Mukuta, Tatsuya Harada",
+      "year": 2024,
+      "title": "HyperVQ: MLR-based Vector Quantization in Hyperbolic Space",
+      "venue": "arXiv preprint",
+      "url_or_doi": "https://arxiv.org/abs/2403.13015",
+      "verified_live": true
+    },
+    {
+      "category": "Hyperbolic_Geometry_VQ_and_2D_Distortion",
+      "authors": "Alessio Colombo, Melika Ayoughi",
+      "year": 2026,
+      "title": "Geometry-Aware Hyperbolic Residual-Quantized Variational Autoencoders",
+      "venue": "Beyond Euclidean Workshop, ECCV 2026 (Oral)",
+      "url_or_doi": "https://arxiv.org/abs/2609.26342",
+      "verified_live": true
+    },
+    {
+      "category": "LLM_Phonological_Probing_and_Cross_Layer_Mechanisms",
+      "authors": "Ashima Suvarna, Harshita Khandelwal, Nanyun Peng",
+      "year": 2024,
+      "title": "PhonologyBench: Evaluating Phonological Skills of Large Language Models",
+      "venue": "arXiv preprint",
+      "url_or_doi": "https://arxiv.org/abs/2404.02456",
+      "verified_live": true
+    },
+    {
+      "category": "LLM_Phonological_Probing_and_Cross_Layer_Mechanisms",
+      "authors": "Chris Wendler, Veniamin Veselovsky, Giovanni Monea, Robert West",
+      "year": 2024,
+      "title": "Do Llamas Work in English? On the Latent Language of Multilingual Transformers",
+      "venue": "ACL 2024",
+      "url_or_doi": "https://doi.org/10.18653/v1/2024.acl-long.820",
+      "verified_live": true
+    },
+    {
+      "category": "LLM_Phonological_Probing_and_Cross_Layer_Mechanisms",
+      "authors": "Tianyi Tang, Wenyang Luo, Haoyang Huang, Dongdong Zhang, Xiaolei Wang, Wayne Xin Zhao, Furu Wei, Ji-Rong Wen",
+      "year": 2024,
+      "title": "Language-Specific Neurons: The Key to Multilingual Capabilities in Large Language Models",
+      "venue": "ACL 2024",
+      "url_or_doi": "https://doi.org/10.18653/v1/2024.acl-long.309",
+      "verified_live": true
+    },
+    {
+      "category": "LLM_Phonological_Probing_and_Cross_Layer_Mechanisms",
+      "authors": "Alexander Yom Din, Taelin Karidi, Leshem Choshen, Mor Geva",
+      "year": 2024,
+      "title": "Jump to Conclusions: Short-Cutting Transformers With Linear Transformations",
+      "venue": "LREC-COLING 2024",
+      "url_or_doi": "https://arxiv.org/abs/2303.09435",
+      "verified_live": true
+    },
+    {
+      "category": "LLM_Phonological_Probing_and_Cross_Layer_Mechanisms",
+      "authors": "Jacob Dunefsky, Philippe Chlenski, Neel Nanda",
+      "year": 2024,
+      "title": "Transcoders Find Interpretable LLM Feature Circuits",
+      "venue": "NeurIPS 2024",
+      "url_or_doi": "https://arxiv.org/abs/2406.11944",
+      "verified_live": true
+    },
+    {
+      "category": "LLM_Phonological_Probing_and_Cross_Layer_Mechanisms",
+      "authors": "Michael T. Pearce, Thomas Dooms, Alice Rigg, Jose M. Oramas, Lee Sharkey",
+      "year": 2025,
+      "title": "Bilinear MLPs enable weight-based mechanistic interpretability",
+      "venue": "ICLR 2025",
+      "url_or_doi": "https://arxiv.org/abs/2410.08417",
+      "verified_live": true
+    },
+    {
+      "category": "LLM_Phonological_Probing_and_Cross_Layer_Mechanisms",
+      "authors": "Gal Astrach, Yuval Pinter",
+      "year": 2025,
+      "title": "Probing Subphonemes in Morphology Models",
+      "venue": "Findings of ACL 2025",
+      "url_or_doi": "https://arxiv.org/abs/2505.11297",
+      "verified_live": true
+    },
+    {
+      "category": "LLM_Phonological_Probing_and_Cross_Layer_Mechanisms",
+      "authors": "Abir Harrasse, Florent Draye, Punya Syon Pandey, Zhijing Jin, Bernhard Schölkopf",
+      "year": 2025,
+      "title": "Tracing Multilingual Representations in LLMs with Cross-Layer Transcoders",
+      "venue": "arXiv preprint",
+      "url_or_doi": "https://arxiv.org/abs/2511.10840",
+      "verified_live": true
+    },
+    {
+      "category": "LLM_Phonological_Probing_and_Cross_Layer_Mechanisms",
+      "authors": "Disen Liao, Freda Shi",
+      "year": 2026,
+      "title": "How Tokenization Limits Phonological Knowledge Representation in Language Models and How to Improve Them",
+      "venue": "ACL 2026",
+      "url_or_doi": "https://arxiv.org/abs/2604.17105",
+      "verified_live": true
+    },
+    {
+      "category": "LLM_Phonological_Probing_and_Cross_Layer_Mechanisms",
+      "authors": "Lennart Keller, Goran Glavaš",
+      "year": 2026,
+      "title": "mPhonBench: Evaluating LLMs On Multilingual Phonology",
+      "venue": "EMNLP 2026",
+      "url_or_doi": "https://doi.org/10.18653/2026.emnlp-main.2456",
+      "verified_live": true
+    },
+    {
+      "category": "LLM_Phonological_Probing_and_Cross_Layer_Mechanisms",
+      "authors": "Qi Li, Peida Miao, Tao Ji, Tao Gui, Qi Zhang, Xipeng Qiu et al.",
+      "year": 2026,
+      "title": "Cross-Lingual Equity in LLM Phonological Competence: G2P and IPA Comprehension",
+      "venue": "arXiv preprint",
+      "url_or_doi": "https://arxiv.org/abs/2612.22457",
+      "verified_live": true
+    },
+    {
+      "category": "Speech_Tokenization_Prosody_Clipping_and_Continuous_Manifolds",
+      "authors": "Wei-Ning Hsu, Benjamin Bolte, Yao-Hung Hubert Tsai, Kushal Lakhotia, Ruslan Salakhutdinov, Abdelrahman Mohamed",
+      "year": 2021,
+      "title": "HuBERT: Self-Supervised Speech Representation Learning by Masked Prediction of Hidden Units",
+      "venue": "IEEE/ACM TASLP",
+      "url_or_doi": "https://doi.org/10.1109/TASLP.2021.3122291",
+      "verified_live": true
+    },
+    {
+      "category": "Speech_Tokenization_Prosody_Clipping_and_Continuous_Manifolds",
+      "authors": "Adam Polyak, Yossi Adi, Jade Copet, Eugene Kharitonov, Kushal Lakhotia et al.",
+      "year": 2021,
+      "title": "Speech Resynthesis from Discrete Disentangled Self-Supervised Representations",
+      "venue": "Interspeech 2021",
+      "url_or_doi": "https://arxiv.org/abs/2104.00355",
+      "verified_live": true
+    },
+    {
+      "category": "Speech_Tokenization_Prosody_Clipping_and_Continuous_Manifolds",
+      "authors": "Neil Zeghidour, Alejandro Luebs, Ahmed Omran, Jan Skoglund, Marco Tagliasacchi",
+      "year": 2022,
+      "title": "SoundStream: An End-to-End Neural Audio Codec",
+      "venue": "IEEE/ACM TASLP",
+      "url_or_doi": "https://doi.org/10.1109/TASLP.2021.3129994",
+      "verified_live": true
+    },
+    {
+      "category": "Speech_Tokenization_Prosody_Clipping_and_Continuous_Manifolds",
+      "authors": "Sanyuan Chen, Chengyi Wang, Zhengyang Chen, Yu Wu, Shujie Liu, Zhuo Chen",
+      "year": 2022,
+      "title": "WavLM: Large-Scale Self-Supervised Pre-Training for Full Stack Speech Processing",
+      "venue": "IEEE JSTSP",
+      "url_or_doi": "https://doi.org/10.1109/JSTSP.2022.3188113",
+      "verified_live": true
+    },
+    {
+      "category": "Speech_Tokenization_Prosody_Clipping_and_Continuous_Manifolds",
+      "authors": "Eugene Kharitonov, Ann Lee, Adam Polyak, Yossi Adi, Jade Copet, Kushal Lakhotia, Tu Anh Nguyen, Morgane Riviere, Abdelrahman Mohamed, Emmanuel Dupoux, Wei-Ning Hsu",
+      "year": 2022,
+      "title": "Text-Free Prosody-Aware Generative Spoken Language Modeling",
+      "venue": "ACL 2022",
+      "url_or_doi": "https://aclanthology.org/2022.acl-long.593/",
+      "verified_live": true
+    },
+    {
+      "category": "Speech_Tokenization_Prosody_Clipping_and_Continuous_Manifolds",
+      "authors": "Alexandre Défossez, Jade Copet, Gabriel Synnaeve, Yossi Adi",
+      "year": 2022,
+      "title": "High Fidelity Neural Audio Compression",
+      "venue": "arXiv preprint (EnCodec)",
+      "url_or_doi": "https://arxiv.org/abs/2210.13438",
+      "verified_live": true
+    },
+    {
+      "category": "Speech_Tokenization_Prosody_Clipping_and_Continuous_Manifolds",
+      "authors": "Darius Petermann, Gordon Wichern, Aswin Subramanian, Jonathan Le Roux",
+      "year": 2023,
+      "title": "Hyperbolic Audio Source Separation",
+      "venue": "ICASSP 2023",
+      "url_or_doi": "https://arxiv.org/abs/2212.05008",
+      "verified_live": true
+    },
+    {
+      "category": "Speech_Tokenization_Prosody_Clipping_and_Continuous_Manifolds",
+      "authors": "Xin Zhang, Dong Zhang, Shimin Li, Yaqian Zhou, Xipeng Qiu",
+      "year": 2024,
+      "title": "SpeechTokenizer: Unified Speech Tokenizer for Speech Large Language Models",
+      "venue": "ICLR 2024",
+      "url_or_doi": "https://arxiv.org/abs/2308.16692",
+      "verified_live": true
+    },
+    {
+      "category": "Speech_Tokenization_Prosody_Clipping_and_Continuous_Manifolds",
+      "authors": "Zeqian Ju, Yuancheng Wang, Kai Shen, Xu Tan, Detai Xin et al.",
+      "year": 2024,
+      "title": "NaturalSpeech 3: Zero-Shot Speech Synthesis with Factorized Codec and Diffusion Models",
+      "venue": "ICML 2024",
+      "url_or_doi": "https://arxiv.org/abs/2403.03100",
+      "verified_live": true
+    },
+    {
+      "category": "Speech_Tokenization_Prosody_Clipping_and_Continuous_Manifolds",
+      "authors": "Cheol Jun Cho, Peter Wu, Tejas S. Prabhune, Dhruv Agarwal, Gopala K. Anumanchipalli",
+      "year": 2024,
+      "title": "Coding Speech through Vocal Tract Kinematics",
+      "venue": "IEEE JSTSP, Vol. 18(8), pp. 1427-1440",
+      "url_or_doi": "https://arxiv.org/abs/2406.12998",
+      "verified_live": true
+    },
+    {
+      "category": "Speech_Tokenization_Prosody_Clipping_and_Continuous_Manifolds",
+      "authors": "Alexandre Défossez, Laurent Mazaré, Manu Orsini, Amélie Royer, Patrick Pérez et al.",
+      "year": 2024,
+      "title": "Moshi: a speech-text foundation model for real-time dialogue",
+      "venue": "arXiv preprint (Mimi codec)",
+      "url_or_doi": "https://arxiv.org/abs/2410.00037",
+      "verified_live": true
+    },
+    {
+      "category": "Speech_Tokenization_Prosody_Clipping_and_Continuous_Manifolds",
+      "authors": "Zhihao Du, Yuxuan Wang, Qian Chen, Xian Shi, Xiang Lv et al.",
+      "year": 2024,
+      "title": "CosyVoice 2: Scalable Streaming Speech Synthesis with Large Language Models",
+      "venue": "arXiv preprint",
+      "url_or_doi": "https://arxiv.org/abs/2412.10117",
+      "verified_live": true
+    },
+    {
+      "category": "Speech_Tokenization_Prosody_Clipping_and_Continuous_Manifolds",
+      "authors": "Lingwei Meng, Long Zhou, Shujie Liu, Sanyuan Chen, Bing Han et al.",
+      "year": 2025,
+      "title": "Autoregressive Speech Synthesis without Vector Quantization",
+      "venue": "ACL 2025 Main (MELLE)",
+      "url_or_doi": "https://arxiv.org/abs/2407.08551",
+      "verified_live": true
+    },
+    {
+      "category": "Speech_Tokenization_Prosody_Clipping_and_Continuous_Manifolds",
+      "authors": "Jiaqi Li, Xiaolong Lin, Zhekai Li, Shixi Huang, Yuancheng Wang, Chaoren Wang, Zhenpeng Zhan, Zhizheng Wu",
+      "year": 2025,
+      "title": "DualCodec: A Low-Frame-Rate, Semantically-Enhanced Neural Audio Codec for Speech Generation",
+      "venue": "Interspeech 2025",
+      "url_or_doi": "https://arxiv.org/abs/2505.13000",
+      "verified_live": true
+    },
+    {
+      "category": "Speech_Tokenization_Prosody_Clipping_and_Continuous_Manifolds",
+      "authors": "Orchid Chetia Phukan, Girish, Mohd Mujtaba Akhtar, Swarup Ranjan Behera, Pailla Balakrishna Reddy, Arun Balaji Buduru, Rajesh Sharma",
+      "year": 2025,
+      "title": "HYFuse: Aligning Heterogeneous Speech Pre-Trained Representations in Hyperbolic Space for Speech Emotion Recognition",
+      "venue": "Interspeech 2025",
+      "url_or_doi": "https://arxiv.org/abs/2506.03403",
+      "verified_live": true
+    },
+    {
+      "category": "Speech_Tokenization_Prosody_Clipping_and_Continuous_Manifolds",
+      "authors": "Hangrui Hu, Xinfa Zhu, Ting He, Dake Guo, Bin Zhang, Xiong Wang et al.",
+      "year": 2026,
+      "title": "Qwen3-TTS Technical Report",
+      "venue": "arXiv preprint (Qwen-TTS-Tokenizer-12Hz / 25Hz)",
+      "url_or_doi": "https://arxiv.org/abs/2601.15621",
+      "verified_live": true
+    },
+    {
+      "category": "Speech_Tokenization_Prosody_Clipping_and_Continuous_Manifolds",
+      "authors": "Kentaro Onda, Hayato Futami, Yosuke Kashiwagi, Emiru Tsunoo, Shinji Watanabe",
+      "year": 2026,
+      "title": "Phonological Tokenizer: Prosody-Aware Phonetic Token via Multi-Objective Fine-Tuning with Differentiable K-Means",
+      "venue": "ICASSP 2026",
+      "url_or_doi": "https://arxiv.org/abs/2601.19781",
+      "verified_live": true
+    },
+    {
+      "category": "Speech_Tokenization_Prosody_Clipping_and_Continuous_Manifolds",
+      "authors": "Juan Pablo Vigneaux, Jennifer Cole",
+      "year": 2026,
+      "title": "Probing neural audio codecs for distinctions among English nuclear tunes",
+      "venue": "Speech Prosody 2026",
+      "url_or_doi": "https://arxiv.org/abs/2603.14035",
+      "verified_live": true
+    },
+    {
+      "category": "Speech_Tokenization_Prosody_Clipping_and_Continuous_Manifolds",
+      "authors": "Opeyemi Osakuade, Simon King",
+      "year": 2026,
+      "title": "Lexical Tone is Hard to Quantize: Probing Discrete Speech Units in Mandarin and Yorùbá",
+      "venue": "Proc. Speech Prosody 2026, pp. 38-42",
+      "url_or_doi": "https://arxiv.org/abs/2604.07467",
+      "verified_live": true
+    },
+    {
+      "category": "Speech_Tokenization_Prosody_Clipping_and_Continuous_Manifolds",
+      "authors": "Jesuraj Bandekar, Shinji Watanabe, Prasanta Kumar Ghosh",
+      "year": 2026,
+      "title": "Articulatory Source-Filter TTS: Physically Grounded Control through Vocal Tract Kinematics",
+      "venue": "arXiv preprint",
+      "url_or_doi": "https://arxiv.org/abs/2610.00735",
+      "verified_live": true
+    }
+  ],
+  "red_lines_do_not_overclaim": [
+    "DO NOT claim any empirical result on voice, audio waveforms, F0 pitch contours, duration, co-articulation, or continuous prosodic manifold gliding: the sealed dossier (blind_qmd_rosetta_tokenizer_toy_20261215) contains ZERO speech/audio/prosody experiments.",
+    "DO NOT claim that +31.13 pp (0.7588 vs 0.4475 flat BPE) proves Lorentz hyperbolic geometry beats Euclidean geometry: ARM_2 uses PanPhon articulatory inputs while ARM_1 uses surface BPE subwords, and no equal-bit 31D Euclidean PanPhon Voronoi baseline was evaluated.",
+    "DO NOT claim 2D projection Recall@10 collapse (>= 68.98%) is a novel discovery or explains prosody clipping in neural speech codecs: 2D neighborhood/Betti-0 collapse is established prior art (De Sa et al. 2018; Moor et al. 2020; Espadoto et al. 2021; Chari & Pachter 2023), and modern speech codecs quantize high-dimensional latents rather than 2D flat maps.",
+    "DO NOT claim L19 0.7912 PanPhon macro-AUROC proves script-independent articulatory neurons in Qwen3.5-4B without first de-confounding grapheme identity: 625/800 OOD test lexemes use Latin script (explicitly flagged in L3).",
+    "DO NOT claim bare-word cross-family semantic collapse (0.2663 vs 0.25) is a novel linguistic finding (it reconfirms Saussurean arbitrariness; Dingemanse et al. 2015; Blasi et al. 2016; Pimentel et al. 2021) or that shared-codebook semantic-phonological capacity conflict is novel generally (SpeechTokenizer 2024; FACodec 2024; Mimi 2024; DualCodec 2025).",
+    "DO NOT claim hyperbolic vector quantization/codebooks or FP64 Lorentz numerical precision are novel (HyperVQ Goswami et al. 2024; Colombo & Ayoughi 2026; De Sa et al. 2018; Mishne et al. 2023).",
+    "DO NOT claim discrete speech-token prosody/tone loss or continuous articulatory/latent speech modeling are unstated in speech science (Kharitonov et al. 2022; Cho et al. 2024 SPARC; Meng et al. 2025 MELLE; Onda et al. 2026; Vigneaux & Cole 2026; Osakuade & King 2026).",
+    "DO NOT imply any quantum physics in 'QMD' pullback (classical dual-weight / Procrustes cross-layer pullback only), and DO NOT extrapolate single-model (Qwen3.5-4B), single-seed, isolated-word results to sentence context, LM perplexity, or family-level confirmatory significance (strict global-multiplicity exited 2 with 3/8 cells passed and 10-family clustered FRM ratchet downgraded to EXPLORATORY_CLUSTERED_UNITS)."
+  ]
+}

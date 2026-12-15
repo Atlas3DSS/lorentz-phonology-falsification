@@ -1,0 +1,6 @@
+geometry,dim,recall_at_10,recall_at_20,recall10_loss,geodesic_spearman_r,rank_loss,gromov_2delta_over_diam,betti0_l1_distortion,used_for_tokenizer_math
+Native_FP64_Lorentz24D,31,1.0,1.0,0.0,1.0,0.0,0.212694,0,True
+2D_PCA,2,0.089,0.131875,0.911,0.515009,0.484991,0.169773,61,False
+2D_Classical_MDS,2,0.31025,0.403813,0.68975,0.895227,0.104773,0.312087,111,False
+2D_Isomap,2,0.2775,0.376625,0.7225,0.557158,0.442842,0.313326,26,False
+2D_Spectral,2,0.114125,0.164875,0.885875,0.608899,0.391101,0.094369,48,False

@@ -1,0 +1,113 @@
+{
+  "schema": "pvft_preregistration/v1",
+  "study_id": "PVFT-QMD-ROSETTA-TOKENIZER-01",
+  "revision_id": "R1",
+  "supersedes_historical_prereg": "PREREGISTRATION_QMD_ROSETTA_TOKENIZER_01.json",
+  "title": "Quantum Monkey Dot / Single-Neuron Rosetta-Stone Minimal Viable Topological Tokenizer Toy on Live Blackwell Silicon (Remediation #1)",
+  "preregistered_utc": "2026-12-15T09:16:00Z",
+  "seed": 20261215,
+  "audit1_closures": [
+    "MOD-1: Exact integer-difference tied-rank Wilcoxon signed-rank permutation (2^m exact enumeration + SciPy auto cross-check).",
+    "MOD-2: 1:1 frm_experiment_gate.py Russo-Zou magnitude vs direction separation + strict default global-multiplicity CLI receipt.",
+    "MOD-3: Full C(8,2)=28 all-pairs |r_ij|<0.50 Rosetta-8 enforcement on FIT with full correlation telemetry.",
+    "MOD-4: Zero 2D PCA in tokenizer coordinates; true native FP64 Lorentz H^27 (exp_0 map on PanPhon-24D + MDL-3D) + discrete SO+(2,1) tree H^2 with AST/runtime verification.",
+    "MOD-5: Strictly FIT-only MDL morpheme vocabulary trained exclusively on the 800 FIT lexemes (0 held-out family rows, 0 test surface overlap).",
+    "MOD-6: Real executed deterministic null-toggle invariance checks on live Blackwell GPU (64 OOD lexemes) and per-arm codebook pathways.",
+    "MIN-1: Non-null executive_summary_count and layer_summary_count from frm_review_budget report['summary'] under both 3/2/1 and 5/4/3.",
+    "MIN-2: Exact FP16 weight (10,240 B) + FP32 bias (8 B) = 10,248 B/neuron (80.0625 KB Rosetta-8, 640.5 KB Top-64) accounting.",
+    "MIN-3: Single frozen R1 plotter pinned in FREEZE_PRELAUNCH_QMD_ROSETTA_TOY_R1.json and plot_manifest.json with exact SHA-256."
+  ],
+  "model": {
+    "model_id": "Qwen3.5-4B",
+    "local_model_dir": "Qwen/Qwen3.5-4B (local offline cache)",
+    "dtype": "bfloat16",
+    "zero_downloads": true,
+    "zero_weight_update": true,
+    "prompt_prefix": "Word: ",
+    "depths_extracted": [
+      "W_E",
+      "L07_EARLY",
+      "L15_ZONE2A",
+      "L19_ZONE2B",
+      "L31_MOUTH"
+    ],
+    "primary_zone2_layer": "L15_ZONE2A",
+    "pullback_source_layer": "L07_EARLY",
+    "model_index_sha256": "cf3f798ee02ba45f9622aa8892a47369ab667d0afbf154ee7c2212de42e6302d"
+  },
+  "dataset_split": {
+    "source_sqlite": "results/multilingual_topology_toy_poc_20261214/multilingual_topology_toy.sqlite",
+    "source_sqlite_sha256": "69183558a163ba11fd2e556849e9a6e9d85e12e17596da55e2fdb93ef77eee45",
+    "source_corpus_filter": "WOLD v4.2 CC-BY-4.0, is_loan=0, panphon_hit_rate>=0.75, segment_count>0",
+    "mdl_vocab_training_scope": "strictly_800_fit_lexemes_only_zero_test_family_rows",
+    "semantic_fields": [
+      "The body",
+      "Animals",
+      "Kinship",
+      "The physical world"
+    ],
+    "per_family_per_field": 20,
+    "n_fit": 800,
+    "n_test_ood": 800,
+    "n_total": 1600,
+    "fit_families": [
+      "indo1319",
+      "afro1255",
+      "maya1287",
+      "nakh1245",
+      "japo1237",
+      "utoa1244",
+      "turk1311",
+      "tung1282",
+      "atla1278",
+      "cari1283"
+    ],
+    "test_families_ood": [
+      "aust1307",
+      "otom1299",
+      "taik1256",
+      "sino1245",
+      "ural1272",
+      "yeni1252",
+      "saha1256",
+      "arau1255",
+      "mata1289",
+      "nada1235"
+    ],
+    "family_overlap_required": 0,
+    "surface_and_token_overlap_required": 0
+  },
+  "arms_equal_budget": {
+    "codebook_k": 64,
+    "codebook_bits": 6.0,
+    "fit_only_calibration": true,
+    "ARM_0_RANDOM8_LEN": "Matched Random-8 L15 SwiGLU neurons (canonical seed 0 + 16-seed distribution) + [utf8_byte_len, char_len, bpe_token_count, bytes_per_token] confound control (H_P1 saturation guard <= 0.72).",
+    "ARM_1_FLAT_BPE": "Frozen Qwen3.5-4B native BPE W_E input token embeddings (2560D L2-normalized, lossless flat tokenizer baseline).",
+    "ARM_2_CT08_LORENTZ": "Pure CT-08 factorized curved topology: full-27D native FP64 Lorentz hyperboloid H^27 (exact exp_0 map on PanPhon-24D + FIT-only MDL-3D, 28D ambient) + discrete FIT-only SO+(2,1) tree-leaf Lorentz H^2 (3D) = 31D (residual < 1e-12; zero 2D PCA; zero neural activations).",
+    "ARM_3_QMD_ROSETTA_TOPO": "Minimal viable discrete topological codebook fusing CT-08 native Lorentz (31D) with equal-variance 50/50 block balance to FIT-only matched k=8 sparse Zone 2 (L15) SwiGLU QMD Rosetta neurons (2 per semantic domain, full all-28-pairs |r_ij|<0.50).",
+    "ablations_auxiliary": [
+      "ARM_3B_QMD_ROSETTA8_ONLY (pure matched k=8 Rosetta SwiGLU neurons, zero CT-08)",
+      "ARM_3C_QMD_PULLBACK_TOPO (CT-08 + FP16 dual-weight SwiGLU QMD pullback silu(h_L07 @ g_tilde + b_g) * (h_L07 @ u_tilde + b_u), 10,248 B/neuron = 80.0625 KB sensor, zero L15 MLP weights)"
+    ]
+  },
+  "evaluation_tasks": {
+    "TASK_1_SEMANTIC_OOD": "4-way held-out Glottolog-family semantic domain accuracy from 6-bit codebook (chance 0.25) + macro OvR AUROC.",
+    "TASK_2_PHONOLOGICAL_OOD": "Binary PanPhon-24D articulatory cosine preservation above FIT global median threshold (chance ~0.50) + mean cosine.",
+    "TASK_3_MORPHOLOGY_OOD": "Length-normalized FIT-only CT-08 MDL bits/char above FIT median (chance ~0.50) + AUROC.",
+    "TASK_4_JOINT_ROSETTA_OOD": "Simultaneous semantic + phonological hit inside the same 6-bit codebook cell (TASK_1 AND TASK_2)."
+  },
+  "statistical_protocol": {
+    "planned_paired_cells": 8,
+    "alpha": 0.05,
+    "exact_test": "Exact two-sided rational McNemar + global step-down Holm-Bonferroni + Russo-Zou magnitude floor (sigma=0.5) separated from direction_passed; strict default frm_experiment_gate.py global-multiplicity CLI.",
+    "galton_control": "Exact integer-difference tied-rank Wilcoxon signed-rank permutation across the 10 independent unseen OOD Glottolog families + frm_ratchet.py v0.2 unit and clustered_exploratory bundles."
+  },
+  "hard_kill_gates": {
+    "KILL_1_CONFOUND_OR_H_P1_SATURATION": "Fires if ARM_0_RANDOM8_LEN beats or ties ARM_3 under Holm + RZ on TASK_1 or TASK_4, or if median Zone 2 Random-8 AUROC > 0.72.",
+    "KILL_2_GLOTTOLOG_FAMILY_OOD_COLLAPSE": "Fires if ARM_3 OOD TASK_1 accuracy <= 0.30, codebook macro AUROC < 0.60, or positive TASK_4 delta on < 7/10 unseen Glottolog families vs ARM_0.",
+    "KILL_3_FLAT_BPE_DOMINANCE": "Fires if ARM_1_FLAT_BPE beats or ties ARM_3 on TASK_4 under Holm + RZ, or beats/ties ARM_3 on both TASK_1 and TASK_4 at equal 6-bit budget.",
+    "KILL_4_2D_PROJECTION_DISTORTION_TRAP": "Hard design kill if programmatic AST/runtime contract detects any 2D projection in tokenizer math or native FP64 Lorentz hyperboloid residual >= 1e-12; audits 2D PCA/MDS/Isomap/Spectral Recall@10 and geodesic Spearman r loss.",
+    "KILL_5_UTF8_OR_WEIGHT_DRIFT_INTEGRITY": "Fires if any lexeme (<100% of 1,600) fails lossless UTF-8 round-trip under any arm, if Qwen3.5-4B pre/post weight SHA-256 differs (weight_drift != false), or if executed GPU/codebook null_toggle_diff > 0.0."
+  },
+  "certifies_zero_unknowns": false
+}

@@ -1,0 +1,1600 @@
+{
+  "arm3_feature_witness": {
+    "file": "audio_demos/arm3_blackwell_feature_witness.json",
+    "fit_comparator": "audio_demos/fit_only_cell_prototypes.json (published Blackwell replay witness; sealed per_lexeme_ood_predictions.csv contains 0 FIT rows)",
+    "model_weight_digest_sha256": "84b23c72dac20b2f9bf393509071e597802061dc4e86207b9f32e1f1eadb0f5d",
+    "ood_comparator": "data/r1_evidence/per_lexeme_ood_predictions.csv (strictly 800 held-out OOD lexemes)",
+    "blackwell_replay_nearest_centroid_fit_match_800": 800,
+    "blackwell_replay_nearest_centroid_ood_match_800": 800,
+    "replay_scope": "Blackwell_sm_120_replay_witness",
+    "rosetta8_indices": [
+      1150,
+      7196,
+      6321,
+      1658,
+      1745,
+      136,
+      6044,
+      1177
+    ],
+    "sha256": "d9e77c7debb34b8edd9884614acd1e8bcfdcda17b1492b4ba2e84f78eb468a26"
+  },
+  "certifies_zero_unknowns": false,
+  "demos": [
+    {
+      "demo_id": "demo0",
+      "evidence_class": "SPOKEN_SUMMARY_OF_SEALED_RESULTS_AND_PRIOR_ART",
+      "full_track": {
+        "bits_per_sample": 16,
+        "channels": 1,
+        "duration_s": 155.007,
+        "file": "demo0_tell_executive_briefing.wav",
+        "num_frames": 3417906,
+        "peak_dbfs": -1.412,
+        "rel_path": "audio_demos/demo0_tell_executive_briefing.wav",
+        "rms_dbfs": -20.044,
+        "sample_rate": 22050,
+        "sha256": "f399caf1b758f7b7ed7975aef5e9639a7e6eb73efc600986646f9abba860ad80"
+      },
+      "lexemes": [],
+      "narrator_transcript": "All sealed Blackwell silicon measurements cover sixteen hundred written World Loanword Database lexemes, split into eight hundred fit lexemes across ten Glottolog families and eight hundred held-out test lexemes across ten disjoint families, paired with 24-dimensional PanPhon articulatory vectors and frozen Qwen 3.5 four-billion text activations. Zero recorded speech waveforms or speech-codec benchmarks were evaluated in the sealed run. Two independent prior-art audits converged on a narrow novel intersection only, and ruled continuous versus discrete speech prosody established prior art, crediting Polyak, Kharitonov, SPARC, MELLE, Onda, Osakuade, and Vigneaux. On live silicon, the pre-registered bare-word semantic hypothesis was falsified at 0.2663 accuracy versus 0.25 chance, global multiplicity exited 2 with 3 of 8 cells passing, and ten-family clustered ratchets downgraded to exploratory clustered units. Codebook capacity is 64 cells, giving a six-bit maximum index width, while lossless UTF-8 recovery uses an 11.6013-byte mean reversible fallback packet, not a six-bit compression or audio bitrate. Under this 50-50 fusion recipe on one model, split, and seed, adding near-chance semantic neurons lowered unseen-family Task 2 accuracy by 18.13 percentage points, while the observed plus 2.50 percentage-point Task 1 shift from 193 of 800 to 213 of 800 failed the pre-registered statistical gate at exact McNemar p equals 0.256139 and Holm p equals 1.0. Across all ten families there were 150 gains and 130 losses. Six families improved. On Task 4 joint cell C6, Arm 3 trailed Arm 2 by 4.13 percentage points with family-level exact Wilcoxon p equals 9 over 512, or 0.017578125, alongside non-passing global Holm-adjusted McNemar p equals 0.1153144944. Four follow-ups remain required: an equal-bit 31-dimensional Euclidean PanPhon baseline, non-Latin script controls for layer 19, multi-model sentence-context and random-block fusion replication, and our proposed recorded-speech benchmark. Demos one and two sonify sealed WOLD fit-split cell prototypes, Demo three sonifies a held-out anchor and its actual held-out neighbors under registered R1 geometry, and Demo four is an explicitly labeled acoustic mechanism illustration.",
+      "show_only_track": null,
+      "title": "Executive Spoken Briefing",
+      "transcript_cues": [
+        {
+          "end_s": 155.007,
+          "role": "Narrator Briefing",
+          "start_s": 0.0,
+          "text": "All sealed Blackwell silicon measurements cover sixteen hundred written World Loanword Database lexemes, split into eight hundred fit lexemes across ten Glottolog families and eight hundred held-out test lexemes across ten disjoint families, paired with 24-dimensional PanPhon articulatory vectors and frozen Qwen 3.5 four-billion text activations. Zero recorded speech waveforms or speech-codec benchmarks were evaluated in the sealed run. Two independent prior-art audits converged on a narrow novel intersection only, and ruled continuous versus discrete speech prosody established prior art, crediting Polyak, Kharitonov, SPARC, MELLE, Onda, Osakuade, and Vigneaux. On live silicon, the pre-registered bare-word semantic hypothesis was falsified at 0.2663 accuracy versus 0.25 chance, global multiplicity exited 2 with 3 of 8 cells passing, and ten-family clustered ratchets downgraded to exploratory clustered units. Codebook capacity is 64 cells, giving a six-bit maximum index width, while lossless UTF-8 recovery uses an 11.6013-byte mean reversible fallback packet, not a six-bit compression or audio bitrate. Under this 50-50 fusion recipe on one model, split, and seed, adding near-chance semantic neurons lowered unseen-family Task 2 accuracy by 18.13 percentage points, while the observed plus 2.50 percentage-point Task 1 shift from 193 of 800 to 213 of 800 failed the pre-registered statistical gate at exact McNemar p equals 0.256139 and Holm p equals 1.0. Across all ten families there were 150 gains and 130 losses. Six families improved. On Task 4 joint cell C6, Arm 3 trailed Arm 2 by 4.13 percentage points with family-level exact Wilcoxon p equals 9 over 512, or 0.017578125, alongside non-passing global Holm-adjusted McNemar p equals 0.1153144944. Four follow-ups remain required: an equal-bit 31-dimensional Euclidean PanPhon baseline, non-Latin script controls for layer 19, multi-model sentence-context and random-block fusion replication, and our proposed recorded-speech benchmark. Demos one and two sonify sealed WOLD fit-split cell prototypes, Demo three sonifies a held-out anchor and its actual held-out neighbors under registered R1 geometry, and Demo four is an explicitly labeled acoustic mechanism illustration."
+        }
+      ]
+    },
+    {
+      "demo_id": "demo1",
+      "evidence_class": "SONIFICATION_OF_SEALED_WOLD_CSV",
+      "full_track": {
+        "bits_per_sample": 16,
+        "channels": 1,
+        "duration_s": 125.245,
+        "file": "demo1_show_and_tell_unseen_family_lorentz_vs_bpe.wav",
+        "num_frames": 2761643,
+        "peak_dbfs": -1.412,
+        "rel_path": "audio_demos/demo1_show_and_tell_unseen_family_lorentz_vs_bpe.wav",
+        "rms_dbfs": -19.52,
+        "sample_rate": 22050,
+        "sha256": "69934c343085dc599b303afe227f1abc26e3ef5c8ad413fb4a1066f543411ca7"
+      },
+      "lexemes": [
+        {
+          "arm1_code": 43,
+          "arm1_fit_cell_member_count": 55,
+          "arm1_fit_cell_member_lex_ids": [
+            403579,
+            452104,
+            399518,
+            400075,
+            399417,
+            393859,
+            391015,
+            391293,
+            392671,
+            393742,
+            392444,
+            392520,
+            406753,
+            399948,
+            399130,
+            394522,
+            396610,
+            394189,
+            407300,
+            400533,
+            393888,
+            453408,
+            392239,
+            392846,
+            393414,
+            392377,
+            392844,
+            397323,
+            398130,
+            395456,
+            395509,
+            393721,
+            407545,
+            452442,
+            406306,
+            398858,
+            397843,
+            400301,
+            395963,
+            396215,
+            397138,
+            393941,
+            393119,
+            391920,
+            391660,
+            391821,
+            452089,
+            395460,
+            401302,
+            453333,
+            392197,
+            402820,
+            403358,
+            406747,
+            395834
+          ],
+          "arm1_t2": 0,
+          "arm2_code": 15,
+          "arm2_fit_cell_member_count": 10,
+          "arm2_fit_cell_member_lex_ids": [
+            397910,
+            392846,
+            452231,
+            391349,
+            401302,
+            407223,
+            394660,
+            394337,
+            393846,
+            391926
+          ],
+          "arm2_t2": 1,
+          "cos_target_arm1_fit_cell": 0.8436,
+          "cos_target_arm2_fit_cell": 0.948,
+          "family_id": "aust1307",
+          "family_name": "Austronesian",
+          "gloss": "CHEST",
+          "glottocode": "hawa1245",
+          "language_name": "Hawaiian",
+          "lex_id": 404358,
+          "segments_ipa": "u m a u m a",
+          "semantic_field": "The body",
+          "surface_utf8": "umauma",
+          "vocal_tract_arm1_fit": {
+            "f0_hz": 148.56,
+            "f1_hz": 557.04,
+            "f2_hz": 1545.09,
+            "f3_hz": 2496.22,
+            "f4_hz": 3550.0,
+            "frication_mix": 0.1009,
+            "nasal_mix": 0.347,
+            "voicing_mix": 0.7512
+          },
+          "vocal_tract_arm2_fit": {
+            "f0_hz": 142.06,
+            "f1_hz": 491.34,
+            "f2_hz": 1079.29,
+            "f3_hz": 2142.72,
+            "f4_hz": 3550.0,
+            "frication_mix": 0.02,
+            "nasal_mix": 0.88,
+            "voicing_mix": 0.98
+          },
+          "vocal_tract_target": {
+            "f0_hz": 141.01,
+            "f1_hz": 621.79,
+            "f2_hz": 720.0,
+            "f3_hz": 1950.0,
+            "f4_hz": 3550.0,
+            "frication_mix": 0.02,
+            "nasal_mix": 0.7843,
+            "voicing_mix": 0.98
+          }
+        },
+        {
+          "arm1_code": 50,
+          "arm1_fit_cell_member_count": 39,
+          "arm1_fit_cell_member_lex_ids": [
+            406031,
+            406424,
+            397578,
+            395721,
+            395043,
+            396002,
+            396581,
+            395504,
+            392063,
+            407818,
+            400317,
+            400223,
+            394396,
+            406361,
+            402342,
+            399797,
+            394327,
+            395553,
+            394155,
+            407425,
+            407288,
+            398643,
+            400042,
+            396591,
+            391025,
+            399473,
+            393646,
+            452429,
+            396116,
+            397005,
+            390698,
+            392355,
+            390850,
+            393107,
+            400266,
+            400958,
+            399178,
+            400141,
+            400952
+          ],
+          "arm1_t2": 0,
+          "arm2_code": 25,
+          "arm2_fit_cell_member_count": 8,
+          "arm2_fit_cell_member_lex_ids": [
+            400640,
+            393860,
+            422102,
+            398821,
+            396312,
+            395251,
+            395882,
+            391668
+          ],
+          "arm2_t2": 1,
+          "cos_target_arm1_fit_cell": 0.7816,
+          "cos_target_arm2_fit_cell": 0.9278,
+          "family_id": "otom1299",
+          "family_name": "Otomanguean",
+          "gloss": "SAND",
+          "glottocode": "mezq1235",
+          "language_name": "Mezquital Otomi",
+          "lex_id": 390917,
+          "segments_ipa": "ˀb o m u",
+          "semantic_field": "The physical world",
+          "surface_utf8": "'bomu",
+          "vocal_tract_arm1_fit": {
+            "f0_hz": 156.56,
+            "f1_hz": 512.14,
+            "f2_hz": 1696.62,
+            "f3_hz": 2645.21,
+            "f4_hz": 3550.0,
+            "frication_mix": 0.2419,
+            "nasal_mix": 0.2566,
+            "voicing_mix": 0.5991
+          },
+          "vocal_tract_arm2_fit": {
+            "f0_hz": 151.36,
+            "f1_hz": 384.03,
+            "f2_hz": 877.78,
+            "f3_hz": 2076.56,
+            "f4_hz": 3550.0,
+            "frication_mix": 0.02,
+            "nasal_mix": 0.6391,
+            "voicing_mix": 0.9208
+          },
+          "vocal_tract_target": {
+            "f0_hz": 137.15,
+            "f1_hz": 368.83,
+            "f2_hz": 720.0,
+            "f3_hz": 1950.0,
+            "f4_hz": 3550.0,
+            "frication_mix": 0.02,
+            "nasal_mix": 0.623,
+            "voicing_mix": 0.971
+          }
+        },
+        {
+          "arm1_code": 57,
+          "arm1_fit_cell_member_count": 12,
+          "arm1_fit_cell_member_lex_ids": [
+            405689,
+            403183,
+            406955,
+            402621,
+            398387,
+            398421,
+            400869,
+            396399,
+            395253,
+            394397,
+            392996,
+            393518
+          ],
+          "arm1_t2": 0,
+          "arm2_code": 38,
+          "arm2_fit_cell_member_count": 13,
+          "arm2_fit_cell_member_lex_ids": [
+            407923,
+            398026,
+            393119,
+            401682,
+            392311,
+            393038,
+            392993,
+            391644,
+            406233,
+            406131,
+            393991,
+            390992,
+            393652
+          ],
+          "arm2_t2": 1,
+          "cos_target_arm1_fit_cell": 0.722,
+          "cos_target_arm2_fit_cell": 0.979,
+          "family_id": "saha1256",
+          "family_name": "Saharan",
+          "gloss": "CHICKEN",
+          "glottocode": "cent2050",
+          "language_name": "Central Kanuri",
+          "lex_id": 398504,
+          "segments_ipa": "k ù/u w ú/u ì/i",
+          "semantic_field": "Animals",
+          "surface_utf8": "kùwúì",
+          "vocal_tract_arm1_fit": {
+            "f0_hz": 141.13,
+            "f1_hz": 793.0,
+            "f2_hz": 1502.93,
+            "f3_hz": 2647.63,
+            "f4_hz": 3550.0,
+            "frication_mix": 0.02,
+            "nasal_mix": 0.2609,
+            "voicing_mix": 0.98
+          },
+          "vocal_tract_arm2_fit": {
+            "f0_hz": 169.63,
+            "f1_hz": 260.0,
+            "f2_hz": 720.0,
+            "f3_hz": 2218.54,
+            "f4_hz": 3550.0,
+            "frication_mix": 0.02,
+            "nasal_mix": 0.1688,
+            "voicing_mix": 0.98
+          },
+          "vocal_tract_target": {
+            "f0_hz": 177.63,
+            "f1_hz": 260.0,
+            "f2_hz": 720.0,
+            "f3_hz": 2022.92,
+            "f4_hz": 3550.0,
+            "frication_mix": 0.02,
+            "nasal_mix": 0.139,
+            "voicing_mix": 0.98
+          }
+        },
+        {
+          "arm1_code": 13,
+          "arm1_fit_cell_member_count": 22,
+          "arm1_fit_cell_member_lex_ids": [
+            451944,
+            393516,
+            399345,
+            405889,
+            403722,
+            402839,
+            405841,
+            398005,
+            398838,
+            394206,
+            396286,
+            396199,
+            394538,
+            394357,
+            392632,
+            400946,
+            395423,
+            394075,
+            395527,
+            401727,
+            400866,
+            390766
+          ],
+          "arm1_t2": 0,
+          "arm2_code": 15,
+          "arm2_fit_cell_member_count": 10,
+          "arm2_fit_cell_member_lex_ids": [
+            397910,
+            392846,
+            452231,
+            391349,
+            401302,
+            407223,
+            394660,
+            394337,
+            393846,
+            391926
+          ],
+          "arm2_t2": 1,
+          "cos_target_arm1_fit_cell": 0.835,
+          "cos_target_arm2_fit_cell": 0.9689,
+          "family_id": "sino1245",
+          "family_name": "Sino-Tibetan",
+          "gloss": "WOMAN",
+          "glottocode": "mana1288",
+          "language_name": "Manange",
+          "lex_id": 393919,
+          "segments_ipa": "mʷ o + m i",
+          "semantic_field": "Kinship",
+          "surface_utf8": "3mʷo_mi)",
+          "vocal_tract_arm1_fit": {
+            "f0_hz": 149.87,
+            "f1_hz": 460.29,
+            "f2_hz": 1160.52,
+            "f3_hz": 2366.58,
+            "f4_hz": 3550.0,
+            "frication_mix": 0.0387,
+            "nasal_mix": 0.2646,
+            "voicing_mix": 0.7751
+          },
+          "vocal_tract_arm2_fit": {
+            "f0_hz": 142.06,
+            "f1_hz": 491.34,
+            "f2_hz": 1079.29,
+            "f3_hz": 2142.72,
+            "f4_hz": 3550.0,
+            "frication_mix": 0.02,
+            "nasal_mix": 0.88,
+            "voicing_mix": 0.98
+          },
+          "vocal_tract_target": {
+            "f0_hz": 148.74,
+            "f1_hz": 260.0,
+            "f2_hz": 720.0,
+            "f3_hz": 2021.53,
+            "f4_hz": 3550.0,
+            "frication_mix": 0.02,
+            "nasal_mix": 0.88,
+            "voicing_mix": 0.98
+          }
+        }
+      ],
+      "narrator_transcript": "Demo one: sonification of four held-out lexemes from four unseen Glottolog families using strictly fit-split cell prototypes with zero held-out overlap. Across eight hundred unseen lexemes at K equals 64 cells, six-bit maximum index width and 11.6013-byte mean lossless packet, the 31-dimensional FP64 Lorentz PanPhon codebook scored 75.88 percent on Task 2 versus 44.75 percent for flat BPE, positive on all ten unseen families under exploratory clustered evaluation. For each lexeme, hear three vocal-tract realizations: target articulatory profile, then Arm 2 fit-split cell prototype, then Arm 1 flat BPE fit-split cell prototype. Example 1: Austronesian family, Hawaiian, Glottocode hawa1245, gloss chest. Target, then Arm 2 fit-split cell 15, then Arm 1 flat BPE fit-split cell 43. Example 2: Otomanguean family, Mezquital Otomi, Glottocode mezq1235, gloss sand. Target, then Arm 2 fit-split cell 25, then Arm 1 flat BPE fit-split cell 50. Example 3: Saharan family, Central Kanuri, Glottocode cent2050, gloss chicken. Target, then Arm 2 fit-split cell 38, then Arm 1 flat BPE fit-split cell 57. Example 4: Sino-Tibetan family, Manange, Glottocode mana1288, gloss woman. Target, then Arm 2 fit-split cell 15, then Arm 1 flat BPE fit-split cell 13. Arm 2 fit-split prototypes track target formant height, backness, and nasality closely, whereas flat BPE assigns unseen-family words to mismatched cells. An equal-bit 31-dimensional Euclidean PanPhon Voronoi baseline remains required to separate hyperbolic curvature from PanPhon supervision.",
+      "prototype_split": "FIT_ONLY_ZERO_HELD_OUT_OVERLAP",
+      "show_only_track": {
+        "bits_per_sample": 16,
+        "channels": 1,
+        "duration_s": 13.54,
+        "file": "demo1_show_only.wav",
+        "num_frames": 298552,
+        "peak_dbfs": -4.043,
+        "rel_path": "audio_demos/demo1_show_only.wav",
+        "rms_dbfs": -18.858,
+        "sample_rate": 22050,
+        "sha256": "ed3bce9aa06f9c6a69f6f822bbef1570497e49d98c9c3b108f8f1e6bd00eb32f"
+      },
+      "title": "Unseen-Family Phonological Preservation: Native 31D Lorentz (ARM_2) vs Flat BPE (ARM_1) [FIT-Only Prototypes]",
+      "transcript_cues": [
+        {
+          "end_s": 43.636,
+          "role": "Intro",
+          "start_s": 0.0,
+          "text": "Demo one: sonification of four held-out lexemes from four unseen Glottolog families using strictly fit-split cell prototypes with zero held-out overlap. Across eight hundred unseen lexemes at K equals 64 cells, six-bit maximum index width and 11.6013-byte mean lossless packet, the 31-dimensional FP64 Lorentz PanPhon codebook scored 75.88 percent on Task 2 versus 44.75 percent for flat BPE, positive on all ten unseen families under exploratory clustered evaluation. For each lexeme, hear three vocal-tract realizations: target articulatory profile, then Arm 2 fit-split cell prototype, then Arm 1 flat BPE fit-split cell prototype."
+        },
+        {
+          "end_s": 56.283,
+          "role": "Example 1",
+          "start_s": 44.036,
+          "text": "Example 1: Austronesian family, Hawaiian, Glottocode hawa1245, gloss chest. Target, then Arm 2 fit-split cell 15, then Arm 1 flat BPE fit-split cell 43."
+        },
+        {
+          "end_s": 72.51,
+          "role": "Example 2",
+          "start_s": 59.847,
+          "text": "Example 2: Otomanguean family, Mezquital Otomi, Glottocode mezq1235, gloss sand. Target, then Arm 2 fit-split cell 25, then Arm 1 flat BPE fit-split cell 50."
+        },
+        {
+          "end_s": 88.115,
+          "role": "Example 3",
+          "start_s": 76.075,
+          "text": "Example 3: Saharan family, Central Kanuri, Glottocode cent2050, gloss chicken. Target, then Arm 2 fit-split cell 38, then Arm 1 flat BPE fit-split cell 57."
+        },
+        {
+          "end_s": 103.915,
+          "role": "Example 4",
+          "start_s": 91.68,
+          "text": "Example 4: Sino-Tibetan family, Manange, Glottocode mana1288, gloss woman. Target, then Arm 2 fit-split cell 15, then Arm 1 flat BPE fit-split cell 13."
+        },
+        {
+          "end_s": 125.245,
+          "role": "Outro",
+          "start_s": 107.48,
+          "text": "Arm 2 fit-split prototypes track target formant height, backness, and nasality closely, whereas flat BPE assigns unseen-family words to mismatched cells. An equal-bit 31-dimensional Euclidean PanPhon Voronoi baseline remains required to separate hyperbolic curvature from PanPhon supervision."
+        }
+      ]
+    },
+    {
+      "demo_id": "demo2",
+      "evidence_class": "SONIFICATION_OF_SEALED_WOLD_CSV",
+      "full_track": {
+        "bits_per_sample": 16,
+        "channels": 1,
+        "duration_s": 167.836,
+        "file": "demo2_show_and_tell_capacity_dilution_tax.wav",
+        "num_frames": 3700776,
+        "peak_dbfs": -1.412,
+        "rel_path": "audio_demos/demo2_show_and_tell_capacity_dilution_tax.wav",
+        "rms_dbfs": -19.768,
+        "sample_rate": 22050,
+        "sha256": "8610a65bd0ea3cc5e50dc75fa0eb2328c59d78836b9a635c6ef4d85418431caf"
+      },
+      "lexemes": [
+        {
+          "arm2_code": 25,
+          "arm2_fit_cell_member_count": 8,
+          "arm2_fit_cell_member_lex_ids": [
+            400640,
+            393860,
+            422102,
+            398821,
+            396312,
+            395251,
+            395882,
+            391668
+          ],
+          "arm2_t2": 1,
+          "arm3_code": 7,
+          "arm3_fit_cell_member_count": 26,
+          "arm3_fit_cell_member_lex_ids": [
+            395790,
+            403546,
+            400734,
+            407477,
+            405558,
+            407150,
+            396161,
+            390648,
+            401249,
+            403358,
+            404001,
+            401838,
+            403175,
+            452760,
+            397303,
+            403834,
+            399508,
+            396817,
+            396522,
+            395575,
+            453373,
+            395204,
+            396179,
+            391326,
+            391689,
+            392090
+          ],
+          "arm3_t2": 0,
+          "cos_target_arm2_fit_cell": 0.9624,
+          "cos_target_arm3_fit_cell": 0.8957,
+          "family_id": "aust1307",
+          "family_name": "Austronesian",
+          "gloss": "FREEZE",
+          "glottocode": "indo1316",
+          "language_name": "Standard Indonesian",
+          "lex_id": 454309,
+          "segments_ipa": "m e m b e k u",
+          "semantic_field": "The physical world",
+          "surface_utf8": "membeku",
+          "vocal_tract_arm2_fit": {
+            "f0_hz": 151.36,
+            "f1_hz": 384.03,
+            "f2_hz": 877.78,
+            "f3_hz": 2076.56,
+            "f4_hz": 3550.0,
+            "frication_mix": 0.02,
+            "nasal_mix": 0.6391,
+            "voicing_mix": 0.9208
+          },
+          "vocal_tract_arm3_fit": {
+            "f0_hz": 147.7,
+            "f1_hz": 530.2,
+            "f2_hz": 1493.17,
+            "f3_hz": 2568.56,
+            "f4_hz": 3550.0,
+            "frication_mix": 0.02,
+            "nasal_mix": 0.4259,
+            "voicing_mix": 0.9177
+          },
+          "vocal_tract_target": {
+            "f0_hz": 145.0,
+            "f1_hz": 420.36,
+            "f2_hz": 1284.94,
+            "f3_hz": 2182.56,
+            "f4_hz": 3550.0,
+            "frication_mix": 0.02,
+            "nasal_mix": 0.6921,
+            "voicing_mix": 0.7847
+          }
+        },
+        {
+          "arm2_code": 1,
+          "arm2_fit_cell_member_count": 24,
+          "arm2_fit_cell_member_lex_ids": [
+            392961,
+            394189,
+            397038,
+            392239,
+            407930,
+            403546,
+            394357,
+            390790,
+            390895,
+            395056,
+            394631,
+            402903,
+            402753,
+            403201,
+            422079,
+            390648,
+            400844,
+            452573,
+            406747,
+            397303,
+            395834,
+            396522,
+            395486,
+            390766
+          ],
+          "arm2_t2": 1,
+          "arm3_code": 11,
+          "arm3_fit_cell_member_count": 18,
+          "arm3_fit_cell_member_lex_ids": [
+            407818,
+            399853,
+            391833,
+            452230,
+            402462,
+            402239,
+            403682,
+            395460,
+            396666,
+            406372,
+            405968,
+            401253,
+            453148,
+            394088,
+            454284,
+            422054,
+            395834,
+            394982
+          ],
+          "arm3_t2": 0,
+          "cos_target_arm2_fit_cell": 0.9622,
+          "cos_target_arm3_fit_cell": 0.89,
+          "family_id": "otom1299",
+          "family_name": "Otomanguean",
+          "gloss": "RAM",
+          "glottocode": "mezq1235",
+          "language_name": "Mezquital Otomi",
+          "lex_id": 397846,
+          "segments_ipa": "n d ɐ n i",
+          "semantic_field": "Animals",
+          "surface_utf8": "ndäni",
+          "vocal_tract_arm2_fit": {
+            "f0_hz": 143.39,
+            "f1_hz": 510.41,
+            "f2_hz": 1492.75,
+            "f3_hz": 2490.18,
+            "f4_hz": 3550.0,
+            "frication_mix": 0.0413,
+            "nasal_mix": 0.6627,
+            "voicing_mix": 0.8368
+          },
+          "vocal_tract_arm3_fit": {
+            "f0_hz": 145.11,
+            "f1_hz": 572.31,
+            "f2_hz": 1400.32,
+            "f3_hz": 2574.04,
+            "f4_hz": 3550.0,
+            "frication_mix": 0.0545,
+            "nasal_mix": 0.4358,
+            "voicing_mix": 0.9096
+          },
+          "vocal_tract_target": {
+            "f0_hz": 134.84,
+            "f1_hz": 496.57,
+            "f2_hz": 2282.64,
+            "f3_hz": 2843.33,
+            "f4_hz": 3550.0,
+            "frication_mix": 0.02,
+            "nasal_mix": 0.88,
+            "voicing_mix": 0.918
+          }
+        },
+        {
+          "arm2_code": 37,
+          "arm2_fit_cell_member_count": 1,
+          "arm2_fit_cell_member_lex_ids": [
+            406793
+          ],
+          "arm2_t2": 1,
+          "arm3_code": 21,
+          "arm3_fit_cell_member_count": 7,
+          "arm3_fit_cell_member_lex_ids": [
+            405213,
+            399890,
+            452057,
+            397807,
+            399285,
+            399259,
+            393200
+          ],
+          "arm3_t2": 0,
+          "cos_target_arm2_fit_cell": 0.979,
+          "cos_target_arm3_fit_cell": 0.8959,
+          "family_id": "sino1245",
+          "family_name": "Sino-Tibetan",
+          "gloss": "SWAMP",
+          "glottocode": "mana1288",
+          "language_name": "Manange",
+          "lex_id": 392015,
+          "segments_ipa": "tsʰ o",
+          "semantic_field": "The physical world",
+          "surface_utf8": "1tsʰo",
+          "vocal_tract_arm2_fit": {
+            "f0_hz": 159.01,
+            "f1_hz": 567.79,
+            "f2_hz": 1976.65,
+            "f3_hz": 2572.55,
+            "f4_hz": 3550.0,
+            "frication_mix": 0.65,
+            "nasal_mix": 0.139,
+            "voicing_mix": 0.22
+          },
+          "vocal_tract_arm3_fit": {
+            "f0_hz": 160.98,
+            "f1_hz": 516.85,
+            "f2_hz": 1705.94,
+            "f3_hz": 2510.55,
+            "f4_hz": 3550.0,
+            "frication_mix": 0.2785,
+            "nasal_mix": 0.2865,
+            "voicing_mix": 0.3372
+          },
+          "vocal_tract_target": {
+            "f0_hz": 154.47,
+            "f1_hz": 541.14,
+            "f2_hz": 1633.81,
+            "f3_hz": 2450.72,
+            "f4_hz": 3550.0,
+            "frication_mix": 0.65,
+            "nasal_mix": 0.139,
+            "voicing_mix": 0.22
+          }
+        },
+        {
+          "arm2_code": 46,
+          "arm2_fit_cell_member_count": 11,
+          "arm2_fit_cell_member_lex_ids": [
+            393854,
+            396493,
+            393481,
+            428743,
+            397052,
+            396949,
+            406039,
+            453433,
+            394684,
+            393726,
+            395492
+          ],
+          "arm2_t2": 1,
+          "arm3_code": 45,
+          "arm3_fit_cell_member_count": 19,
+          "arm3_fit_cell_member_lex_ids": [
+            407331,
+            402891,
+            399787,
+            400339,
+            398478,
+            400422,
+            451960,
+            399675,
+            395006,
+            453356,
+            453434,
+            396591,
+            396752,
+            395056,
+            395410,
+            394686,
+            394631,
+            393872,
+            396550
+          ],
+          "arm3_t2": 0,
+          "cos_target_arm2_fit_cell": 0.9497,
+          "cos_target_arm3_fit_cell": 0.8182,
+          "family_id": "taik1256",
+          "family_name": "Tai-Kadai",
+          "gloss": "HE",
+          "glottocode": "thai1261",
+          "language_name": "Thai",
+          "lex_id": 453399,
+          "segments_ipa": "m a n",
+          "semantic_field": "Kinship",
+          "surface_utf8": "มัน",
+          "vocal_tract_arm2_fit": {
+            "f0_hz": 130.56,
+            "f1_hz": 569.07,
+            "f2_hz": 1718.08,
+            "f3_hz": 2475.83,
+            "f4_hz": 3550.0,
+            "frication_mix": 0.0222,
+            "nasal_mix": 0.88,
+            "voicing_mix": 0.9276
+          },
+          "vocal_tract_arm3_fit": {
+            "f0_hz": 151.01,
+            "f1_hz": 496.97,
+            "f2_hz": 1396.42,
+            "f3_hz": 2536.34,
+            "f4_hz": 3550.0,
+            "frication_mix": 0.1058,
+            "nasal_mix": 0.4322,
+            "voicing_mix": 0.769
+          },
+          "vocal_tract_target": {
+            "f0_hz": 125.57,
+            "f1_hz": 860.0,
+            "f2_hz": 1562.85,
+            "f3_hz": 2423.99,
+            "f4_hz": 3550.0,
+            "frication_mix": 0.02,
+            "nasal_mix": 0.88,
+            "voicing_mix": 0.9761
+          }
+        }
+      ],
+      "narrator_transcript": "Demo two: the negative capacity-dilution result using strictly fit-split cell prototypes. Under this 50-50 variance fusion recipe on one frozen model, one Glottolog split, and one main seed, combining near-chance layer 15 bare-word semantic neurons with the 64-cell Lorentz codebook left semantic accuracy at 26.63 percent while lowering unseen-family Task 2 accuracy by 18.13 percentage points, from 75.88 percent in Arm 2 to 57.75 percent in Arm 3 across all ten unseen families. Listen to four held-out lexemes where Arm 2 passes and fused Arm 3 fails: Target, then Arm 2 fit-split prototype, then Arm 3 fit-split prototype. Example 1: Austronesian family, Standard Indonesian, Glottocode indo1316, gloss freeze. Target, then Arm 2 fit-split cell 25, then diluted Arm 3 fit-split cell 7. Example 2: Otomanguean family, Mezquital Otomi, Glottocode mezq1235, gloss ram. Target, then Arm 2 fit-split cell 1, then diluted Arm 3 fit-split cell 11. Example 3: Sino-Tibetan family, Manange, Glottocode mana1288, gloss swamp. Target, then Arm 2 fit-split cell 37, then diluted Arm 3 fit-split cell 21. Example 4: Tai-Kadai family, Thai, Glottocode thai1261, gloss he. Target, then Arm 2 fit-split cell 46, then diluted Arm 3 fit-split cell 45. Under this equal-variance 64-cell recipe, mixing near-chance bare-word semantic neurons cut unseen-family Task 2 accuracy by 18.13 percentage points, while the observed plus 2.50 percentage-point Task 1 shift from 193 of 800 to 213 of 800 failed the pre-registered statistical gate with exact McNemar p equals 0.256139 and Holm p equals 1.0. Across all ten families there were 150 gains and 130 losses. Six families improved. On Task 4 joint cell C6, Arm 3 trailed Arm 2 by 4.13 percentage points with family-level exact Wilcoxon p equals 9 over 512, or 0.017578125, alongside non-passing global Holm-adjusted McNemar p equals 0.1153144944. Matched random-block fusion, bit-rate sweeps, sentence-contextualized prompts, and multi-model replication remain required.",
+      "prototype_split": "FIT_ONLY_ZERO_HELD_OUT_OVERLAP",
+      "show_only_track": {
+        "bits_per_sample": 16,
+        "channels": 1,
+        "duration_s": 13.54,
+        "file": "demo2_show_only.wav",
+        "num_frames": 298552,
+        "peak_dbfs": -1.514,
+        "rel_path": "audio_demos/demo2_show_only.wav",
+        "rms_dbfs": -18.958,
+        "sample_rate": 22050,
+        "sha256": "ab2fd4cd3b0cbf14257d1bb5779b283224a3ea33940ca7e4fc8ddd95c44b3c88"
+      },
+      "title": "Capacity-Dilution Delta (-18.13 pp): Native 31D Lorentz (ARM_2) vs 50/50 Semantic-Fused (ARM_3) [FIT-Only Prototypes]",
+      "transcript_cues": [
+        {
+          "end_s": 43.261,
+          "role": "Intro",
+          "start_s": 0.0,
+          "text": "Demo two: the negative capacity-dilution result using strictly fit-split cell prototypes. Under this 50-50 variance fusion recipe on one frozen model, one Glottolog split, and one main seed, combining near-chance layer 15 bare-word semantic neurons with the 64-cell Lorentz codebook left semantic accuracy at 26.63 percent while lowering unseen-family Task 2 accuracy by 18.13 percentage points, from 75.88 percent in Arm 2 to 57.75 percent in Arm 3 across all ten unseen families. Listen to four held-out lexemes where Arm 2 passes and fused Arm 3 fails: Target, then Arm 2 fit-split prototype, then Arm 3 fit-split prototype."
+        },
+        {
+          "end_s": 56.768,
+          "role": "Example 1",
+          "start_s": 43.661,
+          "text": "Example 1: Austronesian family, Standard Indonesian, Glottocode indo1316, gloss freeze. Target, then Arm 2 fit-split cell 25, then diluted Arm 3 fit-split cell 7."
+        },
+        {
+          "end_s": 72.399,
+          "role": "Example 2",
+          "start_s": 60.333,
+          "text": "Example 2: Otomanguean family, Mezquital Otomi, Glottocode mezq1235, gloss ram. Target, then Arm 2 fit-split cell 1, then diluted Arm 3 fit-split cell 11."
+        },
+        {
+          "end_s": 87.938,
+          "role": "Example 3",
+          "start_s": 75.964,
+          "text": "Example 3: Sino-Tibetan family, Manange, Glottocode mana1288, gloss swamp. Target, then Arm 2 fit-split cell 37, then diluted Arm 3 fit-split cell 21."
+        },
+        {
+          "end_s": 103.387,
+          "role": "Example 4",
+          "start_s": 91.503,
+          "text": "Example 4: Tai-Kadai family, Thai, Glottocode thai1261, gloss he. Target, then Arm 2 fit-split cell 46, then diluted Arm 3 fit-split cell 45."
+        },
+        {
+          "end_s": 167.836,
+          "role": "Outro",
+          "start_s": 106.952,
+          "text": "Under this equal-variance 64-cell recipe, mixing near-chance bare-word semantic neurons cut unseen-family Task 2 accuracy by 18.13 percentage points, while the observed plus 2.50 percentage-point Task 1 shift from 193 of 800 to 213 of 800 failed the pre-registered statistical gate with exact McNemar p equals 0.256139 and Holm p equals 1.0. Across all ten families there were 150 gains and 130 losses. Six families improved. On Task 4 joint cell C6, Arm 3 trailed Arm 2 by 4.13 percentage points with family-level exact Wilcoxon p equals 9 over 512, or 0.017578125, alongside non-passing global Holm-adjusted McNemar p equals 0.1153144944. Matched random-block fusion, bit-rate sweeps, sentence-contextualized prompts, and multi-model replication remain required."
+        }
+      ]
+    },
+    {
+      "anchor_lex_id": 396925,
+      "anchor_selection_rule": "Contrast-selected Latin-script held-out anchor maximizing (native_31d_mean_panphon_cos - pca_2d_mean_panphon_cos) subject to disjoint 5-nearest-neighbor sets.",
+      "demo_id": "demo3",
+      "evidence_class": "SONIFICATION_OF_SEALED_WOLD_CSV",
+      "full_track": {
+        "bits_per_sample": 16,
+        "channels": 1,
+        "duration_s": 85.124,
+        "file": "demo3_show_and_tell_2d_flat_distortion.wav",
+        "num_frames": 1876982,
+        "peak_dbfs": -1.412,
+        "rel_path": "audio_demos/demo3_show_and_tell_2d_flat_distortion.wav",
+        "rms_dbfs": -19.71,
+        "sample_rate": 22050,
+        "sha256": "b1dcdbced5481d4adbfba80f63a14803de895398ccec0e735348af263c87ae50"
+      },
+      "lexemes": [
+        {
+          "cos_to_anchor": 1.0,
+          "family_name": "Naduhup",
+          "glottocode": "hupd1244",
+          "language_name": "Hup",
+          "lex_id": 396925,
+          "segments_ipa": "ʔ ã h",
+          "surface_utf8": "ʔãh",
+          "vocal_tract": {
+            "f0_hz": 154.47,
+            "f1_hz": 860.0,
+            "f2_hz": 2169.15,
+            "f3_hz": 2755.3,
+            "f4_hz": 3550.0,
+            "frication_mix": 0.02,
+            "nasal_mix": 0.139,
+            "voicing_mix": 0.7402
+          }
+        },
+        {
+          "cos_to_anchor": 0.9424,
+          "family_name": "Naduhup",
+          "glottocode": "hupd1244",
+          "language_name": "Hup",
+          "lex_id": 397396,
+          "segments_ipa": "t ã ʔ á/a j",
+          "surface_utf8": "tãʔáy",
+          "vocal_tract": {
+            "f0_hz": 152.18,
+            "f1_hz": 815.74,
+            "f2_hz": 2010.73,
+            "f3_hz": 2843.33,
+            "f4_hz": 3550.0,
+            "frication_mix": 0.02,
+            "nasal_mix": 0.139,
+            "voicing_mix": 0.9385
+          }
+        },
+        {
+          "cos_to_anchor": 0.9413,
+          "family_name": "Naduhup",
+          "glottocode": "hupd1244",
+          "language_name": "Hup",
+          "lex_id": 391753,
+          "segments_ipa": "ʔ a ʔ á/a b",
+          "surface_utf8": "ʔaʔáb",
+          "vocal_tract": {
+            "f0_hz": 142.91,
+            "f1_hz": 860.0,
+            "f2_hz": 1728.29,
+            "f3_hz": 2556.52,
+            "f4_hz": 3550.0,
+            "frication_mix": 0.02,
+            "nasal_mix": 0.139,
+            "voicing_mix": 0.9385
+          }
+        },
+        {
+          "cos_to_anchor": 0.9321,
+          "family_name": "Naduhup",
+          "glottocode": "hupd1244",
+          "language_name": "Hup",
+          "lex_id": 399293,
+          "segments_ipa": "c a ʔ m á/a j",
+          "surface_utf8": "caʔmáy",
+          "vocal_tract": {
+            "f0_hz": 155.47,
+            "f1_hz": 688.42,
+            "f2_hz": 1899.9,
+            "f3_hz": 2736.36,
+            "f4_hz": 3550.0,
+            "frication_mix": 0.02,
+            "nasal_mix": 0.4617,
+            "voicing_mix": 0.8997
+          }
+        },
+        {
+          "cos_to_anchor": 0.9351,
+          "family_name": "Naduhup",
+          "glottocode": "hupd1244",
+          "language_name": "Hup",
+          "lex_id": 395835,
+          "segments_ipa": "ʔ i n h ã´/ã ç",
+          "surface_utf8": "ʔinhã´ç",
+          "vocal_tract": {
+            "f0_hz": 162.69,
+            "f1_hz": 555.43,
+            "f2_hz": 2429.65,
+            "f3_hz": 2902.02,
+            "f4_hz": 3550.0,
+            "frication_mix": 0.02,
+            "nasal_mix": 0.4617,
+            "voicing_mix": 0.6383
+          }
+        },
+        {
+          "cos_to_anchor": 0.9165,
+          "family_name": "Naduhup",
+          "glottocode": "hupd1244",
+          "language_name": "Hup",
+          "lex_id": 452788,
+          "segments_ipa": "j a ʔ á/a m",
+          "surface_utf8": "yaʔám",
+          "vocal_tract": {
+            "f0_hz": 143.51,
+            "f1_hz": 815.74,
+            "f2_hz": 1728.29,
+            "f3_hz": 2644.55,
+            "f4_hz": 3550.0,
+            "frication_mix": 0.02,
+            "nasal_mix": 0.5262,
+            "voicing_mix": 0.98
+          }
+        },
+        {
+          "cos_to_anchor": 0.6818,
+          "family_name": "Otomanguean",
+          "glottocode": "mezq1235",
+          "language_name": "Mezquital Otomi",
+          "lex_id": 401472,
+          "segments_ipa": "x i n g u",
+          "surface_utf8": "xingu",
+          "vocal_tract": {
+            "f0_hz": 171.31,
+            "f1_hz": 260.0,
+            "f2_hz": 1271.13,
+            "f3_hz": 2725.88,
+            "f4_hz": 3550.0,
+            "frication_mix": 0.02,
+            "nasal_mix": 0.5262,
+            "voicing_mix": 0.6542
+          }
+        },
+        {
+          "cos_to_anchor": 0.6538,
+          "family_name": "Otomanguean",
+          "glottocode": "mezq1235",
+          "language_name": "Mezquital Otomi",
+          "lex_id": 397567,
+          "segments_ipa": "n g uː ˀɲ o",
+          "surface_utf8": "nguu'ño",
+          "vocal_tract": {
+            "f0_hz": 153.37,
+            "f1_hz": 260.0,
+            "f2_hz": 1031.27,
+            "f3_hz": 2455.1,
+            "f4_hz": 3550.0,
+            "frication_mix": 0.02,
+            "nasal_mix": 0.88,
+            "voicing_mix": 0.918
+          }
+        },
+        {
+          "cos_to_anchor": 0.7304,
+          "family_name": "Otomanguean",
+          "glottocode": "mezq1235",
+          "language_name": "Mezquital Otomi",
+          "lex_id": 403268,
+          "segments_ipa": "d o x ˀj u̲/u g ɔ",
+          "surface_utf8": "dox'yu̲ga̲",
+          "vocal_tract": {
+            "f0_hz": 158.24,
+            "f1_hz": 260.0,
+            "f2_hz": 848.61,
+            "f3_hz": 2473.22,
+            "f4_hz": 3550.0,
+            "frication_mix": 0.02,
+            "nasal_mix": 0.139,
+            "voicing_mix": 0.8204
+          }
+        },
+        {
+          "cos_to_anchor": 0.505,
+          "family_name": "Tai-Kadai",
+          "glottocode": "thai1261",
+          "language_name": "Thai",
+          "lex_id": 396900,
+          "segments_ipa": "t uː",
+          "surface_utf8": "ตู",
+          "vocal_tract": {
+            "f0_hz": 170.41,
+            "f1_hz": 260.0,
+            "f2_hz": 807.25,
+            "f3_hz": 2021.53,
+            "f4_hz": 3550.0,
+            "frication_mix": 0.0566,
+            "nasal_mix": 0.139,
+            "voicing_mix": 0.4516
+          }
+        },
+        {
+          "cos_to_anchor": 0.6131,
+          "family_name": "Naduhup",
+          "glottocode": "hupd1244",
+          "language_name": "Hup",
+          "lex_id": 400312,
+          "segments_ipa": "b o b ó/o b",
+          "surface_utf8": "bobób",
+          "vocal_tract": {
+            "f0_hz": 125.57,
+            "f1_hz": 527.82,
+            "f2_hz": 720.0,
+            "f3_hz": 1950.0,
+            "f4_hz": 3550.0,
+            "frication_mix": 0.1386,
+            "nasal_mix": 0.139,
+            "voicing_mix": 0.6939
+          }
+        }
+      ],
+      "narrator_transcript": "Demo three: dataset-specific two-dimensional flattening distortion from Kill Gate four, using the exact registered segment-count Lorentz geometry where 2D PCA loses 91.10 percent of ten-nearest neighbors and Classical MDS loses 68.98 percent on the eight hundred held-out WOLD vectors. Using a contrast-selected Latin-script anchor, lexeme 396925 in Hup, Naduhup family, first hear its six-step native 31-dimensional Lorentz neighborhood, with mean PanPhon cosine 0.93. Now hear the same anchor followed by its five nearest neighbors after 2D PCA flattening, where mean PanPhon cosine drops to 0.64 and unrelated articulatory profiles collide. Two-dimensional maps remain diagnostic visualizations only; the CT-08 Lorentz phonological block and the native geometry used for the projection diagnostic stayed in 31-dimensional FP64 ambient Lorentz coordinates. Prior to Euclidean k-means codebook assignment, Arm 1 clusters 2,560-dimensional embedding vectors, Arm 2 clusters 31-dimensional Lorentz vectors, and Arm 3 clusters 39-dimensional fused vectors combining 31-dimensional Lorentz and 8-dimensional layer 15 features, with zero two-dimensional projection entering any code assignment.",
+      "native_31d_chain": [
+        {
+          "cos_to_anchor": 1.0,
+          "family_name": "Naduhup",
+          "glottocode": "hupd1244",
+          "language_name": "Hup",
+          "lex_id": 396925,
+          "segments_ipa": "ʔ ã h",
+          "surface_utf8": "ʔãh",
+          "vocal_tract": {
+            "f0_hz": 154.47,
+            "f1_hz": 860.0,
+            "f2_hz": 2169.15,
+            "f3_hz": 2755.3,
+            "f4_hz": 3550.0,
+            "frication_mix": 0.02,
+            "nasal_mix": 0.139,
+            "voicing_mix": 0.7402
+          }
+        },
+        {
+          "cos_to_anchor": 0.9424,
+          "family_name": "Naduhup",
+          "glottocode": "hupd1244",
+          "language_name": "Hup",
+          "lex_id": 397396,
+          "segments_ipa": "t ã ʔ á/a j",
+          "surface_utf8": "tãʔáy",
+          "vocal_tract": {
+            "f0_hz": 152.18,
+            "f1_hz": 815.74,
+            "f2_hz": 2010.73,
+            "f3_hz": 2843.33,
+            "f4_hz": 3550.0,
+            "frication_mix": 0.02,
+            "nasal_mix": 0.139,
+            "voicing_mix": 0.9385
+          }
+        },
+        {
+          "cos_to_anchor": 0.9413,
+          "family_name": "Naduhup",
+          "glottocode": "hupd1244",
+          "language_name": "Hup",
+          "lex_id": 391753,
+          "segments_ipa": "ʔ a ʔ á/a b",
+          "surface_utf8": "ʔaʔáb",
+          "vocal_tract": {
+            "f0_hz": 142.91,
+            "f1_hz": 860.0,
+            "f2_hz": 1728.29,
+            "f3_hz": 2556.52,
+            "f4_hz": 3550.0,
+            "frication_mix": 0.02,
+            "nasal_mix": 0.139,
+            "voicing_mix": 0.9385
+          }
+        },
+        {
+          "cos_to_anchor": 0.9321,
+          "family_name": "Naduhup",
+          "glottocode": "hupd1244",
+          "language_name": "Hup",
+          "lex_id": 399293,
+          "segments_ipa": "c a ʔ m á/a j",
+          "surface_utf8": "caʔmáy",
+          "vocal_tract": {
+            "f0_hz": 155.47,
+            "f1_hz": 688.42,
+            "f2_hz": 1899.9,
+            "f3_hz": 2736.36,
+            "f4_hz": 3550.0,
+            "frication_mix": 0.02,
+            "nasal_mix": 0.4617,
+            "voicing_mix": 0.8997
+          }
+        },
+        {
+          "cos_to_anchor": 0.9351,
+          "family_name": "Naduhup",
+          "glottocode": "hupd1244",
+          "language_name": "Hup",
+          "lex_id": 395835,
+          "segments_ipa": "ʔ i n h ã´/ã ç",
+          "surface_utf8": "ʔinhã´ç",
+          "vocal_tract": {
+            "f0_hz": 162.69,
+            "f1_hz": 555.43,
+            "f2_hz": 2429.65,
+            "f3_hz": 2902.02,
+            "f4_hz": 3550.0,
+            "frication_mix": 0.02,
+            "nasal_mix": 0.4617,
+            "voicing_mix": 0.6383
+          }
+        },
+        {
+          "cos_to_anchor": 0.9165,
+          "family_name": "Naduhup",
+          "glottocode": "hupd1244",
+          "language_name": "Hup",
+          "lex_id": 452788,
+          "segments_ipa": "j a ʔ á/a m",
+          "surface_utf8": "yaʔám",
+          "vocal_tract": {
+            "f0_hz": 143.51,
+            "f1_hz": 815.74,
+            "f2_hz": 1728.29,
+            "f3_hz": 2644.55,
+            "f4_hz": 3550.0,
+            "frication_mix": 0.02,
+            "nasal_mix": 0.5262,
+            "voicing_mix": 0.98
+          }
+        }
+      ],
+      "native_31d_mean_panphon_cos": 0.9335,
+      "pca_2d_chain": [
+        {
+          "cos_to_anchor": 1.0,
+          "family_name": "Naduhup",
+          "glottocode": "hupd1244",
+          "language_name": "Hup",
+          "lex_id": 396925,
+          "segments_ipa": "ʔ ã h",
+          "surface_utf8": "ʔãh",
+          "vocal_tract": {
+            "f0_hz": 154.47,
+            "f1_hz": 860.0,
+            "f2_hz": 2169.15,
+            "f3_hz": 2755.3,
+            "f4_hz": 3550.0,
+            "frication_mix": 0.02,
+            "nasal_mix": 0.139,
+            "voicing_mix": 0.7402
+          }
+        },
+        {
+          "cos_to_anchor": 0.6818,
+          "family_name": "Otomanguean",
+          "glottocode": "mezq1235",
+          "language_name": "Mezquital Otomi",
+          "lex_id": 401472,
+          "segments_ipa": "x i n g u",
+          "surface_utf8": "xingu",
+          "vocal_tract": {
+            "f0_hz": 171.31,
+            "f1_hz": 260.0,
+            "f2_hz": 1271.13,
+            "f3_hz": 2725.88,
+            "f4_hz": 3550.0,
+            "frication_mix": 0.02,
+            "nasal_mix": 0.5262,
+            "voicing_mix": 0.6542
+          }
+        },
+        {
+          "cos_to_anchor": 0.6538,
+          "family_name": "Otomanguean",
+          "glottocode": "mezq1235",
+          "language_name": "Mezquital Otomi",
+          "lex_id": 397567,
+          "segments_ipa": "n g uː ˀɲ o",
+          "surface_utf8": "nguu'ño",
+          "vocal_tract": {
+            "f0_hz": 153.37,
+            "f1_hz": 260.0,
+            "f2_hz": 1031.27,
+            "f3_hz": 2455.1,
+            "f4_hz": 3550.0,
+            "frication_mix": 0.02,
+            "nasal_mix": 0.88,
+            "voicing_mix": 0.918
+          }
+        },
+        {
+          "cos_to_anchor": 0.7304,
+          "family_name": "Otomanguean",
+          "glottocode": "mezq1235",
+          "language_name": "Mezquital Otomi",
+          "lex_id": 403268,
+          "segments_ipa": "d o x ˀj u̲/u g ɔ",
+          "surface_utf8": "dox'yu̲ga̲",
+          "vocal_tract": {
+            "f0_hz": 158.24,
+            "f1_hz": 260.0,
+            "f2_hz": 848.61,
+            "f3_hz": 2473.22,
+            "f4_hz": 3550.0,
+            "frication_mix": 0.02,
+            "nasal_mix": 0.139,
+            "voicing_mix": 0.8204
+          }
+        },
+        {
+          "cos_to_anchor": 0.505,
+          "family_name": "Tai-Kadai",
+          "glottocode": "thai1261",
+          "language_name": "Thai",
+          "lex_id": 396900,
+          "segments_ipa": "t uː",
+          "surface_utf8": "ตู",
+          "vocal_tract": {
+            "f0_hz": 170.41,
+            "f1_hz": 260.0,
+            "f2_hz": 807.25,
+            "f3_hz": 2021.53,
+            "f4_hz": 3550.0,
+            "frication_mix": 0.0566,
+            "nasal_mix": 0.139,
+            "voicing_mix": 0.4516
+          }
+        },
+        {
+          "cos_to_anchor": 0.6131,
+          "family_name": "Naduhup",
+          "glottocode": "hupd1244",
+          "language_name": "Hup",
+          "lex_id": 400312,
+          "segments_ipa": "b o b ó/o b",
+          "surface_utf8": "bobób",
+          "vocal_tract": {
+            "f0_hz": 125.57,
+            "f1_hz": 527.82,
+            "f2_hz": 720.0,
+            "f3_hz": 1950.0,
+            "f4_hz": 3550.0,
+            "frication_mix": 0.1386,
+            "nasal_mix": 0.139,
+            "voicing_mix": 0.6939
+          }
+        }
+      ],
+      "pca_2d_mean_panphon_cos": 0.6368,
+      "registered_features": [
+        "panphon_24d",
+        "n_morphemes",
+        "mdl_bits_per_char",
+        "segment_count"
+      ],
+      "show_only_track": {
+        "bits_per_sample": 16,
+        "channels": 1,
+        "duration_s": 7.02,
+        "file": "demo3_show_only.wav",
+        "num_frames": 154790,
+        "peak_dbfs": -3.678,
+        "rel_path": "audio_demos/demo3_show_only.wav",
+        "rms_dbfs": -18.019,
+        "sample_rate": 22050,
+        "sha256": "a902064300fe5a3bdd23acc64c4a1aaef02a73c8231bc19873a33cd675b0d802"
+      },
+      "title": "2D Flattening Distortion (KILL-4): Native 31D Lorentz vs 2D PCA Aliased Neighbors [Exact R1 segment_count Geometry]",
+      "transcript_cues": [
+        {
+          "end_s": 32.76,
+          "role": "Intro",
+          "start_s": 0.0,
+          "text": "Demo three: dataset-specific two-dimensional flattening distortion from Kill Gate four, using the exact registered segment-count Lorentz geometry where 2D PCA loses 91.10 percent of ten-nearest neighbors and Classical MDS loses 68.98 percent on the eight hundred held-out WOLD vectors. Using a contrast-selected Latin-script anchor, lexeme 396925 in Hup, Naduhup family, first hear its six-step native 31-dimensional Lorentz neighborhood, with mean PanPhon cosine 0.93."
+        },
+        {
+          "end_s": 47.253,
+          "role": "2D PCA Transition",
+          "start_s": 36.695,
+          "text": "Now hear the same anchor followed by its five nearest neighbors after 2D PCA flattening, where mean PanPhon cosine drops to 0.64 and unrelated articulatory profiles collide."
+        },
+        {
+          "end_s": 85.124,
+          "role": "Outro",
+          "start_s": 51.138,
+          "text": "Two-dimensional maps remain diagnostic visualizations only; the CT-08 Lorentz phonological block and the native geometry used for the projection diagnostic stayed in 31-dimensional FP64 ambient Lorentz coordinates. Prior to Euclidean k-means codebook assignment, Arm 1 clusters 2,560-dimensional embedding vectors, Arm 2 clusters 31-dimensional Lorentz vectors, and Arm 3 clusters 39-dimensional fused vectors combining 31-dimensional Lorentz and 8-dimensional layer 15 features, with zero two-dimensional projection entering any code assignment."
+        }
+      ],
+      "verified_pca_2d_recall_at_10": 0.089
+    },
+    {
+      "demo_id": "demo4",
+      "disclosure": "Synthetic Klatt glide + TD-PSOLA 4-level staircase resynthesis of a declarative Piper English utterance; NOT measured on recorded speech in blind_qmd_rosetta_tokenizer_toy_20261215.",
+      "evidence_class": "ACOUSTIC_MECHANISM_ILLUSTRATION",
+      "f0_verification": {
+        "autocorr_verification": {
+          "original": {
+            "median_cents_err": 88.93,
+            "voiced_frames": 282,
+            "within_50_cents": 79,
+            "within_50_cents_pct": 28.01
+          },
+          "quantized": {
+            "median_cents_err": 7.0,
+            "voiced_frames": 271,
+            "within_50_cents": 263,
+            "within_50_cents_pct": 97.05
+          }
+        },
+        "yin_verification": {
+          "original": {
+            "median_cents_err": 93.49,
+            "voiced_frames": 271,
+            "within_50_cents": 78,
+            "within_50_cents_pct": 28.78
+          },
+          "quantized": {
+            "median_cents_err": 6.61,
+            "voiced_frames": 265,
+            "within_50_cents": 258,
+            "within_50_cents_pct": 97.36
+          }
+        }
+      },
+      "full_track": {
+        "bits_per_sample": 16,
+        "channels": 1,
+        "duration_s": 76.693,
+        "file": "demo4_show_and_tell_voice_prosody_gliding_vs_stepping.wav",
+        "num_frames": 1691090,
+        "peak_dbfs": -1.412,
+        "rel_path": "audio_demos/demo4_show_and_tell_voice_prosody_gliding_vs_stepping.wav",
+        "rms_dbfs": -19.147,
+        "sample_rate": 22050,
+        "sha256": "07b0f7a4e0249a697e06e13ef33f1bec6bb9a2c71567744d90fc9ccfe17e569d"
+      },
+      "lexemes": [],
+      "narrator_transcript": "Demo four: explicit acoustic mechanism illustration of continuous prosody gliding versus coarse four-level staircase quantization. This demonstration is not an empirical measurement from our sealed text and IPA dataset. Discrete speech-token prosody loss and continuous articulatory or latent alternatives are established prior art, including Polyak, Kharitonov, SPARC, MELLE, Onda, Osakuade, and Vigneaux. First, hear a synthetic Klatt vocal-tract vowel glide with a smooth rising-falling pitch contour, followed by the same contour quantized onto four flat pitch shelves. Second, hear a declarative spoken English phrase with natural continuous intonation, followed immediately by the same voice resynthesized via pitch-synchronous overlap-add onto four flat pitch shelves on a 240-millisecond grid. The rising contour glides smoothly across the syllable, before falling gently to a steady cadence. The rising contour glides smoothly across the syllable, before falling gently to a steady cadence. This acoustic illustration motivates our proposed recorded-speech benchmark comparing F0 root-mean-square error, voicing boundaries, and phone duration against SPARC, MELLE, Mimi, EnCodec, and Phonological Tokenizer.",
+      "show_only_track": {
+        "bits_per_sample": 16,
+        "channels": 1,
+        "duration_s": 16.415,
+        "file": "demo4_show_only.wav",
+        "num_frames": 361950,
+        "peak_dbfs": -1.412,
+        "rel_path": "audio_demos/demo4_show_only.wav",
+        "rms_dbfs": -18.664,
+        "sample_rate": 22050,
+        "sha256": "fe001a5546ae131a7c355fd2a52b08ae58dd4ac1a1d3a4560eccdc002d0353c7"
+      },
+      "staircase_block_ms": 240.0,
+      "staircase_grid_hz": [
+        140.52,
+        191.76,
+        227.99,
+        264.59
+      ],
+      "staircase_method": "TD-PSOLA_4_level_staircase",
+      "title": "Acoustic Mechanism Illustration: Continuous Prosody Glide vs 4-Level Staircase Quantization",
+      "transcript_cues": [
+        {
+          "end_s": 33.537,
+          "role": "Intro",
+          "start_s": 0.0,
+          "text": "Demo four: explicit acoustic mechanism illustration of continuous prosody gliding versus coarse four-level staircase quantization. This demonstration is not an empirical measurement from our sealed text and IPA dataset. Discrete speech-token prosody loss and continuous articulatory or latent alternatives are established prior art, including Polyak, Kharitonov, SPARC, MELLE, Onda, Osakuade, and Vigneaux. First, hear a synthetic Klatt vocal-tract vowel glide with a smooth rising-falling pitch contour, followed by the same contour quantized onto four flat pitch shelves."
+        },
+        {
+          "end_s": 52.086,
+          "role": "Pair B Intro",
+          "start_s": 39.237,
+          "text": "Second, hear a declarative spoken English phrase with natural continuous intonation, followed immediately by the same voice resynthesized via pitch-synchronous overlap-add onto four flat pitch shelves on a 240-millisecond grid."
+        },
+        {
+          "end_s": 57.653,
+          "role": "Pair B Natural Speech Stimulus",
+          "start_s": 52.5,
+          "text": "The rising contour glides smoothly across the syllable, before falling gently to a steady cadence."
+        },
+        {
+          "end_s": 63.291,
+          "role": "Pair B 4-Level Quantized Speech Stimulus",
+          "start_s": 58.138,
+          "text": "The rising contour glides smoothly across the syllable, before falling gently to a steady cadence."
+        },
+        {
+          "end_s": 76.693,
+          "role": "Outro",
+          "start_s": 63.64,
+          "text": "This acoustic illustration motivates our proposed recorded-speech benchmark comparing F0 root-mean-square error, voicing boundaries, and phone duration against SPARC, MELLE, Mimi, EnCodec, and Phonological Tokenizer."
+        }
+      ],
+      "voice_phrase": "The rising contour glides smoothly across the syllable, before falling gently to a steady cadence."
+    }
+  ],
+  "figures": [
+    {
+      "file": "figures/fig1_rosetta_arms_depth_resonance.png",
+      "metadata_note": "Byte-identical sealed R1 PNG; zero textual metadata chunks; 300-DPI rendering documented by sealed plot_manifest.json.",
+      "sha256": "3a07a57b7b081d9bc114036a83fd1dc82f31e823ba5f8d19f16ac8b36ab94893",
+      "source": "sealed_copy"
+    },
+    {
+      "file": "figures/fig2_lorentz24d_vs_2d_distortion_pullback.png",
+      "metadata_note": "Byte-identical sealed R1 PNG; zero textual metadata chunks; 300-DPI rendering documented by sealed plot_manifest.json.",
+      "sha256": "c7ac3770e5c7edc410c9bbe0ca2c02e82a4d6b6c23ec53bcc38e4f083d4e41b0",
+      "source": "sealed_copy"
+    },
+    {
+      "file": "figures/fig3_audio_demos_spectrograms_and_f0.png",
+      "metadata_note": "300 DPI via pHYs chunk (11811 px/m); zero textual metadata chunks (tEXt/iTXt/zTXt).",
+      "sha256": "4604beda6b45b452fcae7130e7b009878e105cef76fe7ad7cdb4eee398afc9c5",
+      "source": "generated_300dpi"
+    },
+    {
+      "file": "figures/fig4_prosody_continuous_vs_staircase_f0.png",
+      "metadata_note": "300 DPI via pHYs chunk (11811 px/m); zero textual metadata chunks (tEXt/iTXt/zTXt).",
+      "sha256": "3fd1998fbdc1480b4ddbc298aee258cf90185c9547b70f8c8d60935e54735efd",
+      "source": "generated_300dpi"
+    }
+  ],
+  "fit_prototype_provenance": {
+    "file": "audio_demos/fit_only_cell_prototypes.json",
+    "fit_comparator_scope": "Published Blackwell sm_120 replay witnesses (audio_demos/fit_only_cell_prototypes.json and audio_demos/arm3_blackwell_feature_witness.json): 800/800 FIT code parity and 192/192 FIT-only prototype parity across ARM_1, ARM_2, and ARM_3.",
+    "fit_panphon_cos_threshold": 0.9174318653046645,
+    "fit_test_family_overlap_count": 0,
+    "fit_test_lex_id_overlap_count": 0,
+    "ood_code_and_t2_parity": {
+      "ARM_1_FLAT_BPE": "800/800",
+      "ARM_2_CT08_LORENTZ": "800/800",
+      "ARM_3_QMD_ROSETTA_TOPO": "800/800"
+    },
+    "ood_comparator_scope": "Public R1 evidence data/r1_evidence/per_lexeme_ood_predictions.csv (strictly 800 held-out OOD lexemes; 0 FIT rows): 800/800 OOD code parity and 2,400/2,400 OOD Task 2 flag parity across ARM_1, ARM_2, and ARM_3.",
+    "sha256": "ecbe126bab4a751738635a25931fbc41b6f91c2a34f67cd137635f1735a91e3d"
+  },
+  "generated_utc": "2026-12-15T13:18:43Z",
+  "sample_rate_hz": 22050,
+  "schema_version": "2.0",
+  "sealed_source_provenance": {
+    "demo3_registered_mdl_features": [
+      "n_morphemes",
+      "mdl_bits_per_char",
+      "segment_count"
+    ],
+    "native_lorentz_test_max_residual": 3.552713678800501e-15,
+    "per_lexeme_csv": "data/r1_evidence/per_lexeme_ood_predictions.csv",
+    "per_lexeme_csv_row_scope": "800 held-out OOD lexemes only (0 FIT rows)",
+    "per_lexeme_csv_sha256": "9c08ec540af51cb39e84270bb2c31a81676946c78a79bd45774f0f97a7fd544b",
+    "results_json": "data/r1_evidence/qmd_rosetta_results.json",
+    "results_json_sha256": "3d74106c9cf2c4af325bfa8ff989b9d863f92ef54ded272f696033fdbf6fb0af"
+  },
+  "seed": 20261215,
+  "standalone_disclosures": {
+    "claim5_prior_art_credits": [
+      "Polyak et al. (2021)",
+      "Kharitonov et al. (2022)",
+      "Cho et al. (2024, SPARC)",
+      "Meng et al. (2025, MELLE)",
+      "Onda et al. (2026a, 2026b)",
+      "Osakuade & King (2026)",
+      "Vigneaux & Cole (2026)"
+    ],
+    "dataset_scope": "1,600 written WOLD lexemes (800 FIT across 10 Glottolog families + 800 held-out OOD test across 10 disjoint Glottolog families); zero recorded speech waveforms or speech-codec benchmarks in blind_qmd_rosetta_tokenizer_toy_20261215.",
+    "rate_accounting": "K = 64 codebook cells corresponds to 6.0-bit maximum index width only; lossless UTF-8 recovery uses a 11.6013 B mean reversible packet (3-byte header + exact raw UTF-8 fallback payload), not a 6-bit word compression rate or acoustic bitrate.",
+    "required_followups": [
+      "Equal-bit 31D Euclidean PanPhon Voronoi ablation (separate curvature from PanPhon supervision)",
+      "Non-Latin script and grapheme de-confounding for L19 (625/800 OOD items are Latin script)",
+      "Multi-LLM, sentence-context, bit-rate sweep, and matched random-block fusion replication",
+      "Proposed recorded-speech prosody benchmark against SPARC, MELLE, Mimi, EnCodec, and Phonological Tokenizer"
+    ],
+    "task1_c3_arm3_vs_arm2": "Observed +2.50 pp Task 1 shift (193/800 = 0.2413 -> 213/800 = 0.2663; 150 gains vs 130 losses across all 10 families, 6/10 families improved) failed the pre-registered statistical gate (exact McNemar p = 0.256139, Holm p = 1.0).",
+    "task4_c6_arm3_vs_arm2": "ARM_3 trailed ARM_2 by -4.13 pp on Task 4 joint cell C6 (0.1838 -> 0.1425, 1/10 families positive): family-level exact Wilcoxon p = 9/512 = 0.017578125 (W = 4.5) alongside non-passing global Holm-adjusted McNemar p = 0.1153144944.",
+    "verdicts": {
+      "clustered_10_family_ratchet": "EXPLORATORY_CLUSTERED_UNITS",
+      "global_multiplicity": "exit_2 (3/8 cells passed: C4, C5, C7)",
+      "novelty_codex_and_gemini": "NARROW_NOVEL_INTERSECTION_ONLY (both agree on overall and Claim 5 = SCOOPED_DO_NOT_CLAIM_NOVEL; differ on Claim 2: Codex PARTIALLY_PRIOR_ART_REFRAME vs Gemini SCOOPED_DO_NOT_CLAIM_NOVEL)",
+      "overall_pre_reg": "FALSIFIED_OR_KILLED"
+    }
+  },
+  "tts_engine": {
+    "binary": "piper",
+    "name": "Piper Local Offline Neural TTS",
+    "offline_cpu_only": true,
+    "voice_model": "en_US-lessac-medium.onnx",
+    "voice_sha256": "5efe09e69902187827af646e1a6e9d269dee769f9877d17b16b1b46eeaaf019f"
+  }
+}
