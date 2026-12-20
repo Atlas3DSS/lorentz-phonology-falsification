@@ -1,25 +1,26 @@
 #!/usr/bin/env python3
-"""Standalone offline verification suite for Atlas3DSS/lorentz-phonology-falsification.
+"""Offline verification suite for lorentz-phonology-falsification.
 
-Verifies without external network access, GPU hardware, or non-standard libraries
-(Python 3.10+ stdlib + NumPy only):
+Verifies without external network access, GPU hardware, or non-standard
+libraries (Python 3.10+ stdlib + NumPy only):
   1. Apache-2.0 LICENSE byte-identity and required repository layout.
   2. Strict RFC 8259 JSON parsing across all JSON artifacts.
   3. Generic offline security scan across every text file (including dotfiles
-     and LICENSE) AND full Git history (`git log --all -p --format=fuller`),
+     and LICENSE) and full Git history (`git log --all -p --format=fuller`),
      with in-memory unit self-tests verifying detection of user home paths,
      mount/temp host paths, private RFC-1918/loopback IPv4 addresses, PEM
      private-key headers, secret-token prefixes, hardware/job/attestation IDs,
-     and unauthorized blind vault identifiers (zero private names
-     embedded in source or bytecode).
+     and unauthorized blind vault identifiers (zero private names embedded in
+     source or bytecode).
   4. Row-aligned, cell-by-cell reconciliation of R1 empirical tables from
-     `data/r1_evidence/` CSVs & JSON into `README.md`,
+     `data/r1_evidence/` CSVs and JSON into `README.md`,
      `PAPER_UNIFIED_LINGUISTICS_MVP.md`, `TOP_PAGE_SUMMARY.md`, `index.html`,
-     and `audio_demos/index.html`, with in-memory swapped-cell negative controls.
-  5. All 9/9 WAV files (22.05 kHz 16-bit PCM mono, frame counts, exact durations,
-     non-silent, non-clipping, SHA-256 parity with manifest).
-  6. All 5/5 PNG files (4 figures + logo: CRC32, IEND, zero tEXt/iTXt/zTXt chunks,
-     300-DPI pHYs on Figs 3-4, SHA-256 parity).
+     and `audio_demos/index.html`, with in-memory swapped-cell negative
+     controls.
+  5. All 9/9 WAV files (22.05 kHz 16-bit PCM mono, frame counts, exact
+     durations, non-silent, non-clipping, SHA-256 parity with manifest).
+  6. All 5/5 PNG files (4 figures + logo: CRC32, IEND, zero tEXt/iTXt/zTXt
+     chunks, 300-DPI pHYs on Figs 3-4, SHA-256 parity).
   7. All relative links in Markdown files and both root `index.html` and
      `audio_demos/index.html` resolve on disk with zero 404s and zero external
      CDN links in offline HTML.
@@ -28,11 +29,12 @@ Verifies without external network access, GPU hardware, or non-standard librarie
      completeness.
   9. Pure-CPU FIT-only prototype isolation (0 held-out overlap, 192/192 cells),
      exact 64/64 FIT `ARM_3` centroid Rosetta-8 slice reconstruction (< 1e-12),
-     and independent 800/800 OOD Rosetta-8 slice distance/rank/centroid-alignment
-     recomputation against `per_lexeme_ood_predictions.csv` (with zeroed-vector
-     and row-reversal negative controls; full 39D re-assignment requires the
-     external 31D Lorentz WOLD inputs not bundled here).
- 10. Direct on-disk Demo 4B F0 verification via pure-NumPy autocorrelation & YIN.
+     and independent 800/800 OOD Rosetta-8 slice distance/rank/centroid
+     alignment recomputation against `per_lexeme_ood_predictions.csv` (with
+     zeroed-vector and row-reversal negative controls; full 39D re-assignment
+     requires external 31D Lorentz WOLD inputs not bundled here).
+ 10. Direct on-disk Demo 4B F0 verification via pure-NumPy autocorrelation and
+     YIN.
  11. Top-Page Summary <= 400-word cap (all counters) and house-style checks.
  12. `SHA256SUMS.txt` integrity (when present).
 """
@@ -63,26 +65,37 @@ FIG_DIR = REPO_ROOT / "figures"
 DATA_DIR = REPO_ROOT / "data" / "r1_evidence"
 AUDITS_DIR = REPO_ROOT / "audits"
 
-APACHE_2_0_SHA256 = "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
-OOD_RO8_LEXEME_BINDING_SHA256 = "fd055669483d48c0dcc4f1632f1b04d6bee7c9b681a5664e4c9f7682167c074c"
+APACHE_2_0_SHA256 = (
+    "d8828ca49a3521849730f67aba7d5db3597fa46be204c1f5f3b3d6ae8e3140ac"
+)
+OOD_RO8_LEXEME_BINDING_SHA256 = (
+    "fd055669483d48c0dcc4f1632f1b04d6bee7c9b681a5664e4c9f7682167c074c"
+)
 
-# Pure generic security regex patterns ONLY (zero private identifiers embedded).
+# Pure generic security regex patterns ONLY (zero private identifiers).
 GENERIC_SECURITY_PATTERNS: list[tuple[str, str, int]] = [
-    ("unix_macos_home_path", r"(?<![A-Za-z0-9_])/(?:home|Users)/[A-Za-z0-9_.-]+(?:/|\b)", re.I),
+    (
+        "unix_macos_home_path",
+        r"(?<![A-Za-z0-9_])/(?:home|Users)/[A-Za-z0-9_.-]+(?:/|\b)",
+        re.I,
+    ),
     ("windows_user_path", r"[A-Za-z]:\\Users\\", re.I),
     ("mount_host_path", r"(?<![A-Za-z0-9_])/mnt/[A-Za-z0-9_.-]+", re.I),
     ("tmp_host_path", r"(?<![A-Za-z0-9_])/tmp/[A-Za-z0-9_.-]+", re.I),
     (
         "private_or_loopback_ipv4",
-        r"\b(?:10\.\d{1,3}\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3}"
-        r"|172\.(?:1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3}|127\.\d{1,3}\.\d{1,3}\.\d{1,3})\b",
+        r"\b(?:10\.\d{1,3}\.\d{1,3}\.\d{1,3}"
+        r"|192\.168\.\d{1,3}\.\d{1,3}"
+        r"|172\.(?:1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3}"
+        r"|127\.\d{1,3}\.\d{1,3}\.\d{1,3})\b",
         0,
     ),
     ("pem_private_key", r"-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----", 0),
     (
         "secret_token_prefix",
         r"\b(?:ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}"
-        r"|sk-(?:proj-|live-|test-)?[A-Za-z0-9_-]{20,}|hf_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16})\b",
+        r"|sk-(?:proj-|live-|test-)?[A-Za-z0-9_-]{20,}"
+        r"|hf_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16})\b",
         0,
     ),
     ("gpu_uuid", r"\bGPU-[0-9a-fA-F]{6,}\b", 0),
@@ -102,7 +115,8 @@ ALLOWED_VAULT_IDS = frozenset(
 )
 
 VAULT_TOKEN_RE = re.compile(
-    r"(?<![A-Za-z0-9_-])(?:blind[-_][a-z0-9_-]+|[a-z0-9_-]+[-_]blind(?:[-_][a-z0-9_-]+)?)(?![A-Za-z0-9_-])",
+    r"(?<![A-Za-z0-9_-])(?:blind[-_][a-z0-9_-]+"
+    r"|[a-z0-9_-]+[-_]blind(?:[-_][a-z0-9_-]+)?)(?![A-Za-z0-9_-])",
     re.I,
 )
 
@@ -120,10 +134,30 @@ BANNED_STYLE_PATTERNS = [
     r"pre-registered speech benchmark",
 ]
 
-BINARY_SUFFIXES = {".wav", ".png", ".jpg", ".jpeg", ".gif", ".pdf", ".zip", ".gz"}
+BINARY_SUFFIXES = {
+    ".wav",
+    ".png",
+    ".jpg",
+    ".jpeg",
+    ".gif",
+    ".pdf",
+    ".zip",
+    ".gz",
+}
 
 
 def sha256_file(path: Path) -> str:
+    """Compute the lowercase hexadecimal SHA-256 digest of a file.
+
+    Args:
+        path: Filesystem path to the file to hash.
+
+    Returns:
+        64-character lowercase SHA-256 hex digest string.
+
+    Raises:
+        OSError: If the file cannot be opened or read.
+    """
     h = hashlib.sha256()
     with path.open("rb") as fh:
         for chunk in iter(lambda: fh.read(1 << 20), b""):
@@ -132,18 +166,45 @@ def sha256_file(path: Path) -> str:
 
 
 def fmt_dec(val: str | float | Decimal, places: int = 4) -> str:
-    q = Decimal("1") if places == 0 else Decimal("0." + "0" * (places - 1) + "1")
+    """Format a numeric value using half-up decimal rounding.
+
+    Args:
+        val: Numeric value or numeric string to format.
+        places: Number of decimal places to retain.
+
+    Returns:
+        Fixed-point decimal string rounded with ``ROUND_HALF_UP``.
+    """
+    q = (
+        Decimal("1")
+        if places == 0
+        else Decimal("0." + "0" * (places - 1) + "1")
+    )
     return str(Decimal(str(val)).quantize(q, rounding=ROUND_HALF_UP))
 
 
 def load_external_denylist_terms() -> list[str]:
-    """Optionally load operator-supplied local denylist terms from outside the public repo."""
+    """Load optional operator-supplied denylist terms from disk.
+
+    Reads the newline-delimited file referenced by the
+    ``EXTRA_PRIVATE_DENYLIST_FILE`` environment variable, ignoring blank
+    lines and ``#`` comments.
+
+    Returns:
+        List of stripped denylist terms, or an empty list if unset.
+
+    Raises:
+        AssertionError: If ``EXTRA_PRIVATE_DENYLIST_FILE`` points to a
+            missing file.
+    """
     env_path = os.environ.get("EXTRA_PRIVATE_DENYLIST_FILE", "").strip()
     if not env_path:
         return []
     p = Path(env_path)
     if not p.is_file():
-        raise AssertionError(f"EXTRA_PRIVATE_DENYLIST_FILE does not exist: {env_path}")
+        raise AssertionError(
+            f"EXTRA_PRIVATE_DENYLIST_FILE does not exist: {env_path}"
+        )
     terms: list[str] = []
     for ln in p.read_text(encoding="utf-8").splitlines():
         s = ln.strip()
@@ -153,7 +214,15 @@ def load_external_denylist_terms() -> list[str]:
 
 
 def _iter_code_string_constants(code_obj) -> list[str]:
-    """Recursively extract all string and decoded byte constants from compiled Python code objects."""
+    """Extract string and byte constants recursively from a code object.
+
+    Args:
+        code_obj: Compiled Python ``types.CodeType`` object.
+
+    Returns:
+        All ``str`` constants and Latin-1 decoded ``bytes`` constants found
+        across nested code objects, tuples, and frozensets.
+    """
     found: list[str] = []
     stack = [code_obj]
     while stack:
@@ -181,11 +250,29 @@ def scan_python_bytecode_consts(
     source_label: str,
     extra_terms: list[str] | None = None,
 ) -> list[str]:
-    """Compile Python source in memory and scan all recursive co_consts (catches literal folding)."""
+    """Compile Python source in memory and scan recursive ``co_consts``.
+
+    Compiling detects compile-time literal folding that could evade plain
+    text regex scans.
+
+    Args:
+        source_text: Python source code to compile.
+        source_label: Human-readable label included in match reports.
+        extra_terms: Optional additional denylist terms to scan for.
+
+    Returns:
+        List of formatted security leak hit descriptions.
+    """
     code_obj = compile(source_text, source_label, "exec")
     hits: list[str] = []
     for const_s in _iter_code_string_constants(code_obj):
-        hits.extend(scan_text_for_security_leaks(const_s, f"{source_label}:co_consts", extra_terms=extra_terms))
+        hits.extend(
+            scan_text_for_security_leaks(
+                const_s,
+                f"{source_label}:co_consts",
+                extra_terms=extra_terms,
+            )
+        )
     return hits
 
 
@@ -194,25 +281,56 @@ def scan_text_for_security_leaks(
     source_label: str,
     extra_terms: list[str] | None = None,
 ) -> list[str]:
-    """Scan text against generic security leak regexes, vault tokens, and optional external denylist."""
+    """Scan text for generic secret, path, network, or vault leaks.
+
+    Args:
+        text: Input string to scan.
+        source_label: Label identifying the text source in reports.
+        extra_terms: Optional operator-supplied denylist terms.
+
+    Returns:
+        List of formatted violation messages; empty when clean.
+    """
     hits: list[str] = []
     for rule_name, pat, flags in GENERIC_SECURITY_PATTERNS:
         m = re.search(pat, text, flags)
         if m is not None:
-            hits.append(f"[{rule_name}] matched {m.group(0)!r} in {source_label}")
+            hits.append(
+                f"[{rule_name}] matched {m.group(0)!r} in {source_label}"
+            )
     for m in VAULT_TOKEN_RE.finditer(text):
         tok = m.group(0)
         if tok.lower() not in ALLOWED_VAULT_IDS:
-            hits.append(f"[unauthorized_vault_token] matched {tok!r} in {source_label}")
+            hits.append(
+                f"[unauthorized_vault_token] matched {tok!r} in "
+                f"{source_label}"
+            )
     if extra_terms:
         for term in extra_terms:
-            if re.search(r"(?<![A-Za-z0-9_])" + re.escape(term) + r"(?![A-Za-z0-9_])", text, re.I):
-                hits.append(f"[external_denylist_term] matched {term!r} in {source_label}")
+            pattern = (
+                r"(?<![A-Za-z0-9_])"
+                + re.escape(term)
+                + r"(?![A-Za-z0-9_])"
+            )
+            if re.search(pattern, text, re.I):
+                hits.append(
+                    f"[external_denylist_term] matched {term!r} in "
+                    f"{source_label}"
+                )
     return hits
 
 
 def parse_markdown_tables(md_text: str) -> list[list[list[str]]]:
-    """Extract Markdown pipe tables as lists of rows (excluding separator rows)."""
+    """Extract Markdown pipe tables as lists of rows.
+
+    Header separator rows (e.g. ``|---|---:|``) are excluded.
+
+    Args:
+        md_text: Raw Markdown document text.
+
+    Returns:
+        List of tables, where each table is a list of cell-string rows.
+    """
     tables: list[list[list[str]]] = []
     current: list[list[str]] = []
     for line in md_text.splitlines():
@@ -232,6 +350,14 @@ def parse_markdown_tables(md_text: str) -> list[list[list[str]]]:
 
 
 def _clean_cell(cell: str) -> str:
+    """Strip Markdown bold and inline-code formatting from a table cell.
+
+    Args:
+        cell: Raw cell string from a Markdown table.
+
+    Returns:
+        Trimmed cell text with ``**`` and backticks removed.
+    """
     return cell.replace("**", "").replace("`", "").strip()
 
 
@@ -240,22 +366,46 @@ def reconcile_six_arm_markdown_table(
     arm_rows: dict[str, dict[str, str]],
     doc_name: str,
 ) -> None:
-    """Verify every cell of the 6-arm Markdown summary table row-by-row against arm_summary_table.csv."""
+    """Reconcile a 6-arm Markdown summary table against sealed CSV rows.
+
+    Args:
+        md_text: Markdown document text containing the six-arm table.
+        arm_rows: Mapping from ``arm_id`` to CSV row dicts from
+            ``arm_summary_table.csv``.
+        doc_name: Document name for assertion error context.
+
+    Raises:
+        AssertionError: If the table is missing, malformed, missing arms,
+            or has any cell value inconsistent with ``arm_rows``.
+    """
     target_table: list[list[str]] | None = None
     for tbl in parse_markdown_tables(md_text):
         if len(tbl) < 7:
             continue
         first_col_joined = " ".join(row[0] for row in tbl[1:])
-        if "ARM_0_RANDOM8_LEN" in first_col_joined and "ARM_3C_QMD_PULLBACK_TOPO" in first_col_joined:
+        if (
+            "ARM_0_RANDOM8_LEN" in first_col_joined
+            and "ARM_3C_QMD_PULLBACK_TOPO" in first_col_joined
+        ):
             target_table = tbl
             break
     if target_table is None:
-        raise AssertionError(f"Could not locate 6-arm summary table in {doc_name}")
+        raise AssertionError(
+            f"Could not locate 6-arm summary table in {doc_name}"
+        )
 
     headers = [_clean_cell(h) for h in target_table[0]]
     col_idx = {h: i for i, h in enumerate(headers)}
 
     def _find_col(prefix: str) -> int | None:
+        """Return the column index whose header starts with ``prefix``.
+
+        Args:
+            prefix: Expected header prefix.
+
+        Returns:
+            Zero-based column index, or ``None`` if absent.
+        """
         for h, idx in col_idx.items():
             if h.startswith(prefix):
                 return idx
@@ -271,75 +421,139 @@ def reconcile_six_arm_markdown_table(
     idx_utf8 = _find_col("UTF-8 Round-Trip")
 
     if None in (idx_used, idx_t1, idx_t2, idx_t3, idx_t4):
-        raise AssertionError(f"Missing expected columns in {doc_name} 6-arm table: {headers}")
+        raise AssertionError(
+            f"Missing expected columns in {doc_name} 6-arm table: {headers}"
+        )
 
     seen_arms: set[str] = set()
     for row in target_table[1:]:
         if len(row) != len(headers):
-            raise AssertionError(f"Column count mismatch in {doc_name} row {row!r}")
+            raise AssertionError(
+                f"Column count mismatch in {doc_name} row {row!r}"
+            )
         arm_cell = _clean_cell(row[0])
-        matched_arm = next((aid for aid in arm_rows if arm_cell.startswith(aid)), None)
+        matched_arm = next(
+            (aid for aid in arm_rows if arm_cell.startswith(aid)), None
+        )
         if matched_arm is None:
-            raise AssertionError(f"Unrecognized arm row {row[0]!r} in {doc_name}")
+            raise AssertionError(
+                f"Unrecognized arm row {row[0]!r} in {doc_name}"
+            )
         if matched_arm in seen_arms:
-            raise AssertionError(f"Duplicate arm row {matched_arm!r} in {doc_name}")
+            raise AssertionError(
+                f"Duplicate arm row {matched_arm!r} in {doc_name}"
+            )
         seen_arms.add(matched_arm)
         r = arm_rows[matched_arm]
 
         # Used Cells (Entropy)
         used_txt = _clean_cell(row[idx_used])  # type: ignore[index]
-        exp_used = f"{int(r['used_cells_test'])} ({fmt_dec(r['entropy_bits_test'], 3)})"
+        exp_used = (
+            f"{int(r['used_cells_test'])} "
+            f"({fmt_dec(r['entropy_bits_test'], 3)})"
+        )
         if used_txt != exp_used:
-            raise AssertionError(f"{doc_name} {matched_arm} Used Cells: got {used_txt!r}, expected {exp_used!r}")
+            raise AssertionError(
+                f"{doc_name} {matched_arm} Used Cells: "
+                f"got {used_txt!r}, expected {exp_used!r}"
+            )
 
         # Task 1 Sem Acc
         t1_txt = _clean_cell(row[idx_t1])  # type: ignore[index]
         exp_t1 = fmt_dec(r["task1_sem_acc"], 4)
         if t1_txt != exp_t1:
-            raise AssertionError(f"{doc_name} {matched_arm} Task 1 Sem Acc: got {t1_txt!r}, expected {exp_t1!r}")
+            raise AssertionError(
+                f"{doc_name} {matched_arm} Task 1 Sem Acc: "
+                f"got {t1_txt!r}, expected {exp_t1!r}"
+            )
 
         if idx_t1_cb is not None:
             cb_txt = _clean_cell(row[idx_t1_cb])
             exp_cb = fmt_dec(r["task1_codebook_macro_auroc"], 4)
             if cb_txt != exp_cb:
-                raise AssertionError(f"{doc_name} {matched_arm} Task 1 CB AUROC: got {cb_txt!r}, expected {exp_cb!r}")
+                raise AssertionError(
+                    f"{doc_name} {matched_arm} Task 1 CB AUROC: "
+                    f"got {cb_txt!r}, expected {exp_cb!r}"
+                )
 
         if idx_t1_cont is not None:
             cont_txt = _clean_cell(row[idx_t1_cont])
             exp_cont = fmt_dec(r["task1_cont_macro_auroc"], 4)
             if cont_txt != exp_cont:
-                raise AssertionError(f"{doc_name} {matched_arm} Task 1 Cont AUROC: got {cont_txt!r}, expected {exp_cont!r}")
+                raise AssertionError(
+                    f"{doc_name} {matched_arm} Task 1 Cont AUROC: "
+                    f"got {cont_txt!r}, expected {exp_cont!r}"
+                )
 
         # Task 2 Phon Acc (Cos)
         t2_txt = _clean_cell(row[idx_t2])  # type: ignore[index]
-        exp_t2 = f"{fmt_dec(r['task2_phon_acc'], 4)} ({fmt_dec(r['task2_phon_mean_cos'], 4)})"
+        exp_t2 = (
+            f"{fmt_dec(r['task2_phon_acc'], 4)} "
+            f"({fmt_dec(r['task2_phon_mean_cos'], 4)})"
+        )
         if t2_txt != exp_t2:
-            raise AssertionError(f"{doc_name} {matched_arm} Task 2 Phon: got {t2_txt!r}, expected {exp_t2!r}")
+            raise AssertionError(
+                f"{doc_name} {matched_arm} Task 2 Phon: "
+                f"got {t2_txt!r}, expected {exp_t2!r}"
+            )
 
         # Task 3 Morph Acc (AUROC)
         t3_txt = _clean_cell(row[idx_t3])  # type: ignore[index]
-        exp_t3 = f"{fmt_dec(r['task3_morph_acc'], 4)} ({fmt_dec(r['task3_morph_auroc'], 4)})"
+        exp_t3 = (
+            f"{fmt_dec(r['task3_morph_acc'], 4)} "
+            f"({fmt_dec(r['task3_morph_auroc'], 4)})"
+        )
         if t3_txt != exp_t3:
-            raise AssertionError(f"{doc_name} {matched_arm} Task 3 Morph: got {t3_txt!r}, expected {exp_t3!r}")
+            raise AssertionError(
+                f"{doc_name} {matched_arm} Task 3 Morph: "
+                f"got {t3_txt!r}, expected {exp_t3!r}"
+            )
 
         # Task 4 Joint Acc
         t4_txt = _clean_cell(row[idx_t4])  # type: ignore[index]
         exp_t4 = fmt_dec(r["task4_joint_acc"], 4)
         if t4_txt != exp_t4:
-            raise AssertionError(f"{doc_name} {matched_arm} Task 4 Joint: got {t4_txt!r}, expected {exp_t4!r}")
+            raise AssertionError(
+                f"{doc_name} {matched_arm} Task 4 Joint: "
+                f"got {t4_txt!r}, expected {exp_t4!r}"
+            )
 
         if idx_utf8 is not None:
             utf8_txt = _clean_cell(row[idx_utf8])
-            exp_utf8 = "100.0%" if r["utf8_roundtrip_100pct"] == "True" else r["utf8_roundtrip_100pct"]
+            exp_utf8 = (
+                "100.0%"
+                if r["utf8_roundtrip_100pct"] == "True"
+                else r["utf8_roundtrip_100pct"]
+            )
             if utf8_txt != exp_utf8:
-                raise AssertionError(f"{doc_name} {matched_arm} UTF-8: got {utf8_txt!r}, expected {exp_utf8!r}")
+                raise AssertionError(
+                    f"{doc_name} {matched_arm} UTF-8: "
+                    f"got {utf8_txt!r}, expected {exp_utf8!r}"
+                )
 
     if seen_arms != set(arm_rows.keys()):
-        raise AssertionError(f"{doc_name} missing arms: {set(arm_rows.keys()) - seen_arms}")
+        raise AssertionError(
+            f"{doc_name} missing arms: {set(arm_rows.keys()) - seen_arms}"
+        )
 
 
-def reconcile_readme_method_comparison_table(readme_text: str, arm_rows: dict[str, dict]) -> None:
-    """Reconcile internal WOLD rows (ARM_2, ARM_3, ARM_3C, ARM_1) in README method-comparison table."""
+def reconcile_readme_method_comparison_table(
+    readme_text: str,
+    arm_rows: dict[str, dict],
+) -> None:
+    """Reconcile internal arm rows in the README method-comparison table.
+
+    Checks ``ARM_2``, ``ARM_3``, ``ARM_3C``, and ``ARM_1`` metrics against
+    ``arm_summary_table.csv``.
+
+    Args:
+        readme_text: Full ``README.md`` text.
+        arm_rows: Mapping from ``arm_id`` to CSV row dicts.
+
+    Raises:
+        AssertionError: If the comparison table is missing, omits internal
+            arm rows, or reports inconsistent metrics.
+    """
     tables = parse_markdown_tables(readme_text)
     comp_tbl = None
     for t in tables:
@@ -347,28 +561,42 @@ def reconcile_readme_method_comparison_table(readme_text: str, arm_rows: dict[st
             comp_tbl = t
             break
     if comp_tbl is None:
-        raise AssertionError("README.md missing Method / Lineage comparison table")
+        raise AssertionError(
+            "README.md missing Method / Lineage comparison table"
+        )
     checks = {
-        "ARM_2": ("ARM_2_CT08_LORENTZ", [
-            ("Task 2 Phon", "task2_phon_acc"),
-            ("Task 4 Joint", "task4_joint_acc"),
-            ("Task 1 Sem", "task1_sem_acc"),
-        ]),
-        "ARM_3": ("ARM_3_QMD_ROSETTA_TOPO", [
-            ("Task 2 Phon", "task2_phon_acc"),
-            ("Task 4 Joint", "task4_joint_acc"),
-            ("Task 1 Sem", "task1_sem_acc"),
-        ]),
-        "ARM_3C": ("ARM_3C_QMD_PULLBACK_TOPO", [
-            ("Task 2 Phon", "task2_phon_acc"),
-            ("Task 4 Joint", "task4_joint_acc"),
-            ("Task 1 Sem", "task1_sem_acc"),
-        ]),
-        "ARM_1": ("ARM_1_FLAT_BPE", [
-            ("OOD PanPhon acc", "task2_phon_acc"),
-            ("Task 4 joint", "task4_joint_acc"),
-            ("Task 1 semantics", "task1_sem_acc"),
-        ]),
+        "ARM_2": (
+            "ARM_2_CT08_LORENTZ",
+            [
+                ("Task 2 Phon", "task2_phon_acc"),
+                ("Task 4 Joint", "task4_joint_acc"),
+                ("Task 1 Sem", "task1_sem_acc"),
+            ],
+        ),
+        "ARM_3": (
+            "ARM_3_QMD_ROSETTA_TOPO",
+            [
+                ("Task 2 Phon", "task2_phon_acc"),
+                ("Task 4 Joint", "task4_joint_acc"),
+                ("Task 1 Sem", "task1_sem_acc"),
+            ],
+        ),
+        "ARM_3C": (
+            "ARM_3C_QMD_PULLBACK_TOPO",
+            [
+                ("Task 2 Phon", "task2_phon_acc"),
+                ("Task 4 Joint", "task4_joint_acc"),
+                ("Task 1 Sem", "task1_sem_acc"),
+            ],
+        ),
+        "ARM_1": (
+            "ARM_1_FLAT_BPE",
+            [
+                ("OOD PanPhon acc", "task2_phon_acc"),
+                ("Task 4 joint", "task4_joint_acc"),
+                ("Task 1 semantics", "task1_sem_acc"),
+            ],
+        ),
     }
     found: set[str] = set()
     for row in comp_tbl[1:]:
@@ -380,16 +608,24 @@ def reconcile_readme_method_comparison_table(readme_text: str, arm_rows: dict[st
                 r = arm_rows[arm_key]
                 for phrase, col in expected_pairs:
                     exp = fmt_dec(r[col], 4)
-                    if phrase in ("OOD PanPhon acc", "Task 4 joint", "Task 1 semantics"):
+                    if phrase in (
+                        "OOD PanPhon acc",
+                        "Task 4 joint",
+                        "Task 1 semantics",
+                    ):
                         pat = rf"\b{re.escape(exp)}\s+{re.escape(phrase)}"
                     else:
                         pat = rf"{re.escape(phrase)}\s+{re.escape(exp)}\b"
                     if not re.search(pat, metric_cell):
                         raise AssertionError(
-                            f"README comparison row {tag} failed {phrase}={exp!r}: cell={metric_cell!r}"
+                            f"README comparison row {tag} failed "
+                            f"{phrase}={exp!r}: cell={metric_cell!r}"
                         )
     if found != set(checks.keys()):
-        raise AssertionError(f"README comparison table missing internal arm rows: {set(checks.keys()) - found}")
+        missing = set(checks.keys()) - found
+        raise AssertionError(
+            f"README comparison table missing internal arm rows: {missing}"
+        )
 
 
 def reconcile_html_demo_tables(
@@ -398,17 +634,58 @@ def reconcile_html_demo_tables(
     lex_rows: dict[int, dict],
     manifest: dict,
 ) -> None:
-    """Reconcile ALL Demo 1, Demo 2, and Demo 3 HTML tables cell-by-cell (including PASS/FAIL and Demo 3 means)."""
+    """Reconcile Demo 1, Demo 2, and Demo 3 HTML tables cell-by-cell.
+
+    Verifies lexeme IDs, FIT cell IDs, member counts, PASS/FAIL badges,
+    cosine similarities, formant pairs, and ordered Demo 3 neighbor chains.
+
+    Args:
+        html_txt: Raw HTML document text.
+        html_name: HTML filename for assertion error messages.
+        lex_rows: Mapping from ``lex_id`` to sealed OOD prediction dicts.
+        manifest: Parsed ``audio_demos_manifest.json`` dictionary.
+
+    Raises:
+        AssertionError: If any HTML table row or cell deviates from the
+            sealed manifest or per-lexeme CSV.
+    """
     demos_by_id = {d["demo_id"]: d for d in manifest["demos"]}
     tr_blocks = re.findall(r"<tbody>(.*?)</tbody>", html_txt, re.S)
     if len(tr_blocks) < 3:
-        raise AssertionError(f"Expected >= 3 HTML table bodies (Demos 1–3) in {html_name}, got {len(tr_blocks)}")
+        raise AssertionError(
+            f"Expected >= 3 HTML table bodies (Demos 1-3) in {html_name}, "
+            f"got {len(tr_blocks)}"
+        )
 
-    # Demo 1 & Demo 2 tables (lexeme ID, FIT cell, member count, PASS/FAIL badge, cosine, AND exact formants)
-    for tbl_idx, demo_key, other_arm_col, other_t2_col, other_count_key, other_key, other_vt_key in (
-        (0, "demo1", "arm1_code", "arm1_t2", "arm1_fit_cell_member_count", "cos_target_arm1_fit_cell", "vocal_tract_arm1_fit"),
-        (1, "demo2", "arm3_code", "arm3_t2", "arm3_fit_cell_member_count", "cos_target_arm3_fit_cell", "vocal_tract_arm3_fit"),
-    ):
+    demo_specs = (
+        (
+            0,
+            "demo1",
+            "arm1_code",
+            "arm1_t2",
+            "arm1_fit_cell_member_count",
+            "cos_target_arm1_fit_cell",
+            "vocal_tract_arm1_fit",
+        ),
+        (
+            1,
+            "demo2",
+            "arm3_code",
+            "arm3_t2",
+            "arm3_fit_cell_member_count",
+            "cos_target_arm3_fit_cell",
+            "vocal_tract_arm3_fit",
+        ),
+    )
+    for (
+        tbl_idx,
+        demo_key,
+        other_arm_col,
+        other_t2_col,
+        other_count_key,
+        other_key,
+        other_vt_key,
+    ) in demo_specs:
         rows_html = re.findall(r"<tr>(.*?)</tr>", tr_blocks[tbl_idx], re.S)
         manifest_items = demos_by_id[demo_key]["lexemes"]
         if len(rows_html) != len(manifest_items):
@@ -421,23 +698,50 @@ def reconcile_html_demo_tables(
             lid = int(item["lex_id"])
             sr = lex_rows[lid]
             if tds[0] != str(lid):
-                raise AssertionError(f"{html_name} {demo_key} lex_id mismatch: {tds[0]} vs {lid}")
+                raise AssertionError(
+                    f"{html_name} {demo_key} lex_id mismatch: "
+                    f"{tds[0]} vs {lid}"
+                )
             exp_a2_status = "PASS" if int(sr["arm2_t2"]) == 1 else "FAIL"
             exp_ot_status = "PASS" if int(sr[other_t2_col]) == 1 else "FAIL"
             exp_a2_n = int(item["arm2_fit_cell_member_count"])
             exp_ot_n = int(item[other_count_key])
-            if f"FIT Cell {sr['arm2_code']} (n={exp_a2_n})" not in tds[3]:
-                raise AssertionError(f"{html_name} {demo_key} {lid} ARM_2 cell/count mismatch: {tds[3]!r}")
-            if exp_a2_status not in tds[3] or ("FAIL" if exp_a2_status == "PASS" else "PASS") in tds[3]:
-                raise AssertionError(f"{html_name} {demo_key} {lid} ARM_2 status badge mismatch: {tds[3]!r}")
-            if f"cos {item['cos_target_arm2_fit_cell']:.4f}" not in tds[3]:
-                raise AssertionError(f"{html_name} {demo_key} {lid} ARM_2 cos mismatch: {tds[3]!r}")
-            if f"FIT Cell {sr[other_arm_col]} (n={exp_ot_n})" not in tds[4]:
-                raise AssertionError(f"{html_name} {demo_key} {lid} other cell/count mismatch: {tds[4]!r}")
-            if exp_ot_status not in tds[4] or ("FAIL" if exp_ot_status == "PASS" else "PASS") in tds[4]:
-                raise AssertionError(f"{html_name} {demo_key} {lid} other status badge mismatch: {tds[4]!r}")
-            if f"cos {item[other_key]:.4f}" not in tds[4]:
-                raise AssertionError(f"{html_name} {demo_key} {lid} other cos mismatch: {tds[4]!r}")
+            a2_tag = f"FIT Cell {sr['arm2_code']} (n={exp_a2_n})"
+            if a2_tag not in tds[3]:
+                raise AssertionError(
+                    f"{html_name} {demo_key} {lid} ARM_2 cell/count mismatch: "
+                    f"{tds[3]!r}"
+                )
+            opp_a2 = "FAIL" if exp_a2_status == "PASS" else "PASS"
+            if exp_a2_status not in tds[3] or opp_a2 in tds[3]:
+                raise AssertionError(
+                    f"{html_name} {demo_key} {lid} ARM_2 status badge "
+                    f"mismatch: {tds[3]!r}"
+                )
+            a2_cos = f"cos {item['cos_target_arm2_fit_cell']:.4f}"
+            if a2_cos not in tds[3]:
+                raise AssertionError(
+                    f"{html_name} {demo_key} {lid} ARM_2 cos mismatch: "
+                    f"{tds[3]!r}"
+                )
+            ot_tag = f"FIT Cell {sr[other_arm_col]} (n={exp_ot_n})"
+            if ot_tag not in tds[4]:
+                raise AssertionError(
+                    f"{html_name} {demo_key} {lid} other cell/count mismatch: "
+                    f"{tds[4]!r}"
+                )
+            opp_ot = "FAIL" if exp_ot_status == "PASS" else "PASS"
+            if exp_ot_status not in tds[4] or opp_ot in tds[4]:
+                raise AssertionError(
+                    f"{html_name} {demo_key} {lid} other status badge "
+                    f"mismatch: {tds[4]!r}"
+                )
+            ot_cos = f"cos {item[other_key]:.4f}"
+            if ot_cos not in tds[4]:
+                raise AssertionError(
+                    f"{html_name} {demo_key} {lid} other cos mismatch: "
+                    f"{tds[4]!r}"
+                )
             vt_t = item["vocal_tract_target"]
             vt_a2 = item["vocal_tract_arm2_fit"]
             vt_ot = item[other_vt_key]
@@ -447,32 +751,53 @@ def reconcile_html_demo_tables(
                 f"{round(vt_ot['f1_hz'])}/{round(vt_ot['f2_hz'])} Hz"
             )
             if tds[5] != exp_fmt:
-                raise AssertionError(f"{html_name} {demo_key} {lid} formants mismatch: got {tds[5]!r}, expected {exp_fmt!r}")
+                raise AssertionError(
+                    f"{html_name} {demo_key} {lid} formants mismatch: "
+                    f"got {tds[5]!r}, expected {exp_fmt!r}"
+                )
 
-    # Demo 3 table (Native 31D FP64 Lorentz vs 2D PCA Flattened, incl. exact ORDERED 6-lexeme neighbor chain)
+    # Demo 3 table (Native 31D FP64 Lorentz vs 2D PCA Flattened)
     d3 = demos_by_id["demo3"]
     d3_rows = re.findall(r"<tr>(.*?)</tr>", tr_blocks[2], re.S)
     if len(d3_rows) != 2:
-        raise AssertionError(f"{html_name} Demo 3 expected 2 rows, got {len(d3_rows)}")
+        raise AssertionError(
+            f"{html_name} Demo 3 expected 2 rows, got {len(d3_rows)}"
+        )
     expected_d3 = [
-        ("Native 31D FP64 Lorentz", f"{d3['native_31d_mean_panphon_cos']:.4f}", d3["native_31d_chain"]),
-        ("2D PCA Flattened", f"{d3['pca_2d_mean_panphon_cos']:.4f}", d3["pca_2d_chain"]),
+        (
+            "Native 31D FP64 Lorentz",
+            f"{d3['native_31d_mean_panphon_cos']:.4f}",
+            d3["native_31d_chain"],
+        ),
+        (
+            "2D PCA Flattened",
+            f"{d3['pca_2d_mean_panphon_cos']:.4f}",
+            d3["pca_2d_chain"],
+        ),
     ]
-    for row_html, (exp_label, exp_mean, exp_chain) in zip(d3_rows, expected_d3):
+    for row_html, (exp_label, exp_mean, exp_chain) in zip(
+        d3_rows, expected_d3
+    ):
         tds = [
             re.sub(r"<[^>]+>", "", html.unescape(td)).strip()
             for td in re.findall(r"<td>(.*?)</td>", row_html, re.S)
         ]
         if exp_label not in tds[0]:
-            raise AssertionError(f"{html_name} Demo 3 label mismatch: {tds[0]!r} missing {exp_label!r}")
+            raise AssertionError(
+                f"{html_name} Demo 3 label mismatch: "
+                f"{tds[0]!r} missing {exp_label!r}"
+            )
         if tds[1] != exp_mean:
-            raise AssertionError(f"{html_name} Demo 3 mean cosine mismatch for {exp_label}: got {tds[1]!r}, expected {exp_mean!r}")
+            raise AssertionError(
+                f"{html_name} Demo 3 mean cosine mismatch for {exp_label}: "
+                f"got {tds[1]!r}, expected {exp_mean!r}"
+            )
         observed_ids = re.findall(r"\b\d{6}\b", tds[2])
         expected_ids = [str(step["lex_id"]) for step in exp_chain]
         if observed_ids != expected_ids:
             raise AssertionError(
-                f"{html_name} Demo 3 ordered neighbor chain mismatch for {exp_label}: "
-                f"got {observed_ids}, expected {expected_ids}"
+                f"{html_name} Demo 3 ordered neighbor chain mismatch for "
+                f"{exp_label}: got {observed_ids}, expected {expected_ids}"
             )
 
 
@@ -484,40 +809,67 @@ def verify_arm3_ood_rosetta8_slice(
     centroids: np.ndarray,
     arm3_codes: np.ndarray,
 ) -> dict[str, float]:
-    """Independently verify ID-keyed 800/800 OOD Rosetta-8 vectors against ARM_3 centroids and sealed codes.
+    """Verify ID-keyed 800/800 OOD Rosetta-8 vectors against ARM_3 centroids.
 
-    1. Binds every single ordered (lex_id, sealed arm3_code, 8D feature vector) row to
-       the canonical SHA-256 digest OOD_RO8_LEXEME_BINDING_SHA256 so permuting rows
-       within any cell or mutating any single vector fails immediately.
-    2. Computes the full 800 x 64 squared Euclidean distance matrix on the 8D
-       FIT-standardized Rosetta-8 slice (`centroids[:, 31:39]`) and verifies
-       non-degeneracy, distance separation, rank concentration, and per-cell OOD
-       centroid correlation against sealed `per_lexeme_ood_predictions.csv`
-       `arm3_code` assignments.
+    Binds every ordered ``(lex_id, arm3_code, 8D vector)`` row to
+    ``OOD_RO8_LEXEME_BINDING_SHA256``, then recomputes the full ``800 x 64``
+    squared Euclidean distance matrix on the FIT-standardized Rosetta-8
+    slice (``centroids[:, 31:39]``) and checks non-degeneracy, distance
+    separation, rank concentration, and per-cell OOD centroid correlation.
+
+    Args:
+        ood_lex_ids: Ordered list of 800 unique held-out lexeme IDs.
+        ro8_ood: Array of shape ``(800, 8)`` containing OOD Rosetta-8 values.
+        mu_b: FIT mean vector of shape ``(8,)``.
+        sd_b: FIT standard-deviation vector of shape ``(8,)``.
+        centroids: Array of shape ``(64, 39)`` of ``ARM_3`` k-means centroids.
+        arm3_codes: Integer array of shape ``(800,)`` of sealed ``arm3_code``
+            assignments.
+
+    Returns:
+        Dictionary of recomputed summary diagnostics (``mean_d2_assigned``,
+        ``d2_ratio``, ``median_rank``, ``mean_rank``, ``frac_top10``,
+        ``frac_top1``, ``cell_corr``).
+
+    Raises:
+        AssertionError: If shapes, finiteness, row binding digest, or any
+            distance/rank/correlation threshold fails.
     """
     if len(ood_lex_ids) != 800 or len(set(ood_lex_ids)) != 800:
         raise AssertionError("ood_lex_ids must contain 800 unique lexeme IDs")
     if ro8_ood.shape != (800, 8) or not np.all(np.isfinite(ro8_ood)):
         raise AssertionError("ro8_ood must be finite with shape (800, 8)")
     if len(np.unique(ro8_ood, axis=0)) != 800:
-        raise AssertionError("ro8_ood does not contain 800 distinct held-out rows")
+        raise AssertionError(
+            "ro8_ood does not contain 800 distinct held-out rows"
+        )
     h = hashlib.sha256()
-    for lid, c3, vec in zip(ood_lex_ids, arm3_codes.tolist(), ro8_ood.tolist()):
-        row_s = f"{int(lid)}:{int(c3)}:" + ",".join(repr(float(v)) for v in vec) + "\n"
+    for lid, c3, vec in zip(
+        ood_lex_ids, arm3_codes.tolist(), ro8_ood.tolist()
+    ):
+        row_s = (
+            f"{int(lid)}:{int(c3)}:"
+            + ",".join(repr(float(v)) for v in vec)
+            + "\n"
+        )
         h.update(row_s.encode("ascii"))
     row_binding_digest = h.hexdigest()
     if row_binding_digest != OOD_RO8_LEXEME_BINDING_SHA256:
         raise AssertionError(
-            f"Per-lexeme OOD Rosetta-8 binding mismatch: got {row_binding_digest}, "
-            f"expected {OOD_RO8_LEXEME_BINDING_SHA256}"
+            f"Per-lexeme OOD Rosetta-8 binding mismatch: got "
+            f"{row_binding_digest}, expected {OOD_RO8_LEXEME_BINDING_SHA256}"
         )
     col_stds = ro8_ood.std(axis=0)
     if float(np.min(col_stds)) <= 0.01:
-        raise AssertionError(f"Degenerate ro8_ood column std: min={float(np.min(col_stds))}")
+        raise AssertionError(
+            f"Degenerate ro8_ood column std: min={float(np.min(col_stds))}"
+        )
 
     z_ro8_ood = ((ro8_ood - mu_b[None, :]) / sd_b[None, :]) / math.sqrt(8.0)
     c_ro8 = centroids[:, 31:39]  # (64, 8)
-    d2_all = np.sum((z_ro8_ood[:, None, :] - c_ro8[None, :, :]) ** 2, axis=2)  # (800, 64)
+    d2_all = np.sum(
+        (z_ro8_ood[:, None, :] - c_ro8[None, :, :]) ** 2, axis=2
+    )  # (800, 64)
     d2_assigned = d2_all[np.arange(800), arm3_codes]
     ranks = np.sum(d2_all < d2_assigned[:, None], axis=1) + 1
 
@@ -537,7 +889,9 @@ def verify_arm3_ood_rosetta8_slice(
             ood_cell_means.append(z_ro8_ood[mask].mean(axis=0))
             cent_cell_means.append(c_ro8[c])
     if len(ood_cell_means) != 55:
-        raise AssertionError(f"Expected 55 used OOD ARM_3 cells, got {len(ood_cell_means)}")
+        raise AssertionError(
+            f"Expected 55 used OOD ARM_3 cells, got {len(ood_cell_means)}"
+        )
     ood_arr = np.asarray(ood_cell_means, dtype=np.float64)
     cent_arr = np.asarray(cent_cell_means, dtype=np.float64)
     if float(np.std(ood_arr)) < 0.05:
@@ -545,15 +899,29 @@ def verify_arm3_ood_rosetta8_slice(
     cell_corr = float(np.corrcoef(ood_arr.ravel(), cent_arr.ravel())[0, 1])
 
     if not (mean_d2_assigned < 0.65):
-        raise AssertionError(f"OOD assigned 8D squared distance too large: {mean_d2_assigned:.4f}")
+        raise AssertionError(
+            f"OOD assigned 8D squared distance too large: "
+            f"{mean_d2_assigned:.4f}"
+        )
     if not (d2_ratio < 0.35):
-        raise AssertionError(f"OOD assigned/all 8D distance ratio too large: {d2_ratio:.4f}")
+        raise AssertionError(
+            f"OOD assigned/all 8D distance ratio too large: {d2_ratio:.4f}"
+        )
     if not (median_rank <= 3.0 and mean_rank < 5.0):
-        raise AssertionError(f"OOD assigned centroid rank degraded: median={median_rank}, mean={mean_rank:.3f}")
+        raise AssertionError(
+            f"OOD assigned centroid rank degraded: "
+            f"median={median_rank}, mean={mean_rank:.3f}"
+        )
     if not (frac_top10 >= 0.90 and frac_top1 >= 0.30):
-        raise AssertionError(f"OOD top-k rank concentration failed: top10={frac_top10:.4f}, top1={frac_top1:.4f}")
+        raise AssertionError(
+            f"OOD top-k rank concentration failed: "
+            f"top10={frac_top10:.4f}, top1={frac_top1:.4f}"
+        )
     if not (math.isfinite(cell_corr) and cell_corr >= 0.78):
-        raise AssertionError(f"OOD per-cell Rosetta-8 mean correlation too low: r={cell_corr:.4f}")
+        raise AssertionError(
+            f"OOD per-cell Rosetta-8 mean correlation too low: "
+            f"r={cell_corr:.4f}"
+        )
 
     return {
         "mean_d2_assigned": mean_d2_assigned,
@@ -567,7 +935,32 @@ def verify_arm3_ood_rosetta8_slice(
 
 
 def parse_strict_json(path: Path) -> dict:
+    """Parse a JSON file under strict RFC 8259 rules.
+
+    Rejects duplicate object keys and non-finite numeric constants
+    (``NaN``, ``Infinity``, ``-Infinity``).
+
+    Args:
+        path: Path to the JSON file.
+
+    Returns:
+        Parsed top-level JSON dictionary.
+
+    Raises:
+        ValueError: On duplicate keys, non-finite constants, or invalid JSON.
+    """
     def _no_dups(pairs: list[tuple[str, object]]) -> dict:
+        """Build a dict from key-value pairs while rejecting duplicates.
+
+        Args:
+            pairs: Sequence of ``(key, value)`` pairs from ``json.loads``.
+
+        Returns:
+            Dictionary constructed from ``pairs``.
+
+        Raises:
+            ValueError: If any key appears more than once.
+        """
         out: dict = {}
         for k, v in pairs:
             if k in out:
@@ -576,6 +969,14 @@ def parse_strict_json(path: Path) -> dict:
         return out
 
     def _no_nonfinite(tok: str) -> None:
+        """Reject non-finite JSON numeric tokens.
+
+        Args:
+            tok: Token encountered by ``json.loads``.
+
+        Raises:
+            ValueError: Always raised for non-finite tokens.
+        """
         raise ValueError(f"Non-finite JSON constant {tok!r} in {path.name}")
 
     return json.loads(
@@ -585,7 +986,21 @@ def parse_strict_json(path: Path) -> dict:
     )
 
 
-def read_wav_pcm16_mono(path: Path) -> tuple[np.ndarray, int, int, int, int]:
+def read_wav_pcm16_mono(
+    path: Path,
+) -> tuple[np.ndarray, int, int, int, int]:
+    """Read a 16-bit PCM WAV file and normalize samples to ``[-1, 1)``.
+
+    Args:
+        path: Path to the WAV file.
+
+    Returns:
+        Tuple ``(samples, sample_rate, channels, bits_per_sample, nframes)``
+        with ``samples`` as a ``float64`` NumPy array.
+
+    Raises:
+        ValueError: If the WAV sample width is not 2 bytes (16-bit PCM).
+    """
     with wave.open(str(path), "rb") as wf:
         channels = wf.getnchannels()
         sampwidth = wf.getsampwidth()
@@ -593,14 +1008,32 @@ def read_wav_pcm16_mono(path: Path) -> tuple[np.ndarray, int, int, int, int]:
         nframes = wf.getnframes()
         raw = wf.readframes(nframes)
     if sampwidth != 2:
-        raise ValueError(f"Expected 16-bit PCM WAV, got sampwidth={sampwidth} in {path.name}")
+        raise ValueError(
+            f"Expected 16-bit PCM WAV, got sampwidth={sampwidth} "
+            f"in {path.name}"
+        )
     samples = np.frombuffer(raw, dtype="<i2").astype(np.float64) / 32768.0
     if channels > 1:
         samples = samples.reshape(-1, channels)
     return samples, sr, channels, sampwidth * 8, nframes
 
 
-def verify_png_chunks(path: Path) -> tuple[bool, list[str], tuple[int, int] | None]:
+def verify_png_chunks(
+    path: Path,
+) -> tuple[bool, list[str], tuple[int, int] | None]:
+    """Verify PNG signature, chunk CRCs, IEND termination, and metadata.
+
+    Rejects embedded textual chunks (``tEXt``, ``iTXt``, ``zTXt``) and
+    extracts metric ``pHYs`` pixels-per-meter density when present.
+
+    Args:
+        path: Path to the PNG image file.
+
+    Returns:
+        Tuple ``(is_valid, errors, phys_ppm)`` where ``phys_ppm`` is
+        ``(ppux, ppuy)`` in pixels per meter if a metric ``pHYs`` chunk is
+        present, otherwise ``None``.
+    """
     raw = path.read_bytes()
     if raw[:8] != b"\x89PNG\r\n\x1a\n":
         return False, ["bad PNG signature"], None
@@ -615,7 +1048,9 @@ def verify_png_chunks(path: Path) -> tuple[bool, list[str], tuple[int, int] | No
         length = struct.unpack(">I", raw[pos : pos + 4])[0]
         ctype = raw[pos + 4 : pos + 8]
         data = raw[pos + 8 : pos + 8 + length]
-        crc_expected = struct.unpack(">I", raw[pos + 8 + length : pos + 12 + length])[0]
+        crc_expected = struct.unpack(
+            ">I", raw[pos + 8 + length : pos + 12 + length]
+        )[0]
         crc_actual = zlib.crc32(ctype + data) & 0xFFFFFFFF
         if crc_actual != crc_expected:
             errs.append(f"CRC mismatch in chunk {ctype!r}")
@@ -644,7 +1079,20 @@ def estimate_f0_autocorr(
     lag_min: int = 55,
     lag_max: int = 301,
 ) -> np.ndarray:
-    """Normalized-autocorrelation F0 estimator (1024-sample window, 256 hop, lags 55..301)."""
+    """Estimate frame-level F0 via normalized autocorrelation.
+
+    Args:
+        wav: Mono waveform samples.
+        sr: Sample rate in Hz.
+        frame_length: Analysis window length in samples.
+        hop_length: Hop size between consecutive frames in samples.
+        lag_min: Minimum autocorrelation lag in samples.
+        lag_max: Maximum autocorrelation lag in samples.
+
+    Returns:
+        1D ``float64`` array of per-frame F0 estimates in Hz (``NaN`` for
+        unvoiced or below-energy frames).
+    """
     y = np.asarray(wav, dtype=np.float64)
     n = len(y)
     if n < frame_length:
@@ -670,7 +1118,11 @@ def estimate_f0_autocorr(
         thr = max(0.72, 0.92 * cmax)
         idx = None
         for k in range(1, len(corr) - 1):
-            if corr[k] >= thr and corr[k] >= corr[k - 1] and corr[k] >= corr[k + 1]:
+            if (
+                corr[k] >= thr
+                and corr[k] >= corr[k - 1]
+                and corr[k] >= corr[k + 1]
+            ):
                 idx = k
                 break
         if idx is None:
@@ -688,7 +1140,21 @@ def estimate_f0_yin(
     fmax: float = 360.0,
     threshold: float = 0.18,
 ) -> np.ndarray:
-    """Pure-NumPy YIN F0 estimator (CMNDF) with voicing gating."""
+    """Estimate frame-level F0 via pure-NumPy YIN (CMNDF) with voicing gate.
+
+    Args:
+        wav: Mono waveform samples.
+        sr: Sample rate in Hz.
+        frame_length: Analysis window length in samples.
+        hop_length: Hop size between consecutive frames in samples.
+        fmin: Minimum detectable F0 in Hz.
+        fmax: Maximum detectable F0 in Hz.
+        threshold: Cumulative mean normalized difference threshold.
+
+    Returns:
+        1D ``float64`` array of per-frame F0 estimates in Hz (``NaN`` for
+        unvoiced frames).
+    """
     y = np.asarray(wav, dtype=np.float64)
     n = len(y)
     if n < frame_length:
@@ -713,7 +1179,11 @@ def estimate_f0_yin(
         cmndf = np.ones(tau_max + 1, dtype=np.float64)
         running = np.cumsum(diff[1:])
         taus = np.arange(1, tau_max + 1, dtype=np.float64)
-        cmndf[1:] = np.where(running > 1e-12, diff[1:] * taus / np.maximum(running, 1e-12), 1.0)
+        cmndf[1:] = np.where(
+            running > 1e-12,
+            diff[1:] * taus / np.maximum(running, 1e-12),
+            1.0,
+        )
         sub = cmndf[tau_min : tau_max + 1]
         below = np.where(sub < threshold)[0]
         if len(below) > 0:
@@ -739,39 +1209,106 @@ def estimate_f0_yin(
 
 
 class TestPublicRepositoryIntegrity(unittest.TestCase):
+    """End-to-end offline integrity suite for the public repository.
+
+    Attributes:
+        readme_text: Contents of ``README.md``.
+        paper_text: Contents of ``PAPER_UNIFIED_LINGUISTICS_MVP.md``.
+        top_text: Contents of ``TOP_PAGE_SUMMARY.md``.
+        ack_text: Contents of ``ACKNOWLEDGEMENTS.md``.
+        rel_text: Contents of ``RELATED_RESEARCHERS.md``.
+        root_html: Contents of root ``index.html``.
+        audio_html: Contents of ``audio_demos/index.html``.
+        manifest: Parsed ``audio_demos/audio_demos_manifest.json``.
+        fit_protos: Parsed ``audio_demos/fit_only_cell_prototypes.json``.
+        arm3_witness: Parsed
+            ``audio_demos/arm3_blackwell_feature_witness.json``.
+        r1_results: Parsed ``data/r1_evidence/qmd_rosetta_results.json``.
+        r1_prereg: Parsed R1 pre-registration JSON from ``data/r1_evidence/``.
+        audit_codex: Parsed ``audits/novelty_audit_codex.json``.
+        audit_gemini: Parsed ``audits/novelty_audit_gemini.json``.
+        arm_rows: Mapping of ``arm_id`` to ``arm_summary_table.csv`` rows.
+        fam_rows: Mapping of ``family_id`` to ``family_ood_breakdown.csv``
+            rows.
+        depth_rows: Mapping of ``depth_key`` to
+            ``depth_resonance_and_pullback.csv`` rows.
+        proj_rows: Mapping of ``geometry`` to
+            ``projection_2d_distortion_audit.csv`` rows.
+        lex_rows: Mapping of ``lex_id`` to
+            ``per_lexeme_ood_predictions.csv`` rows.
+    """
+
     @classmethod
     def setUpClass(cls) -> None:
+        """Load all repository Markdown, HTML, JSON, and CSV artifacts once."""
         cls.readme_text = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
-        cls.paper_text = (REPO_ROOT / "PAPER_UNIFIED_LINGUISTICS_MVP.md").read_text(encoding="utf-8")
-        cls.top_text = (REPO_ROOT / "TOP_PAGE_SUMMARY.md").read_text(encoding="utf-8")
-        cls.ack_text = (REPO_ROOT / "ACKNOWLEDGEMENTS.md").read_text(encoding="utf-8")
-        cls.rel_text = (REPO_ROOT / "RELATED_RESEARCHERS.md").read_text(encoding="utf-8")
+        cls.paper_text = (
+            REPO_ROOT / "PAPER_UNIFIED_LINGUISTICS_MVP.md"
+        ).read_text(encoding="utf-8")
+        cls.top_text = (REPO_ROOT / "TOP_PAGE_SUMMARY.md").read_text(
+            encoding="utf-8"
+        )
+        cls.ack_text = (REPO_ROOT / "ACKNOWLEDGEMENTS.md").read_text(
+            encoding="utf-8"
+        )
+        cls.rel_text = (REPO_ROOT / "RELATED_RESEARCHERS.md").read_text(
+            encoding="utf-8"
+        )
         cls.root_html = (REPO_ROOT / "index.html").read_text(encoding="utf-8")
         cls.audio_html = (AUDIO_DIR / "index.html").read_text(encoding="utf-8")
 
-        cls.manifest = parse_strict_json(AUDIO_DIR / "audio_demos_manifest.json")
-        cls.fit_protos = parse_strict_json(AUDIO_DIR / "fit_only_cell_prototypes.json")
-        cls.arm3_witness = parse_strict_json(AUDIO_DIR / "arm3_blackwell_feature_witness.json")
-        cls.r1_results = parse_strict_json(DATA_DIR / "qmd_rosetta_results.json")
-        cls.r1_prereg = parse_strict_json(DATA_DIR / "PREREGISTRATION_QMD_ROSETTA_TOKENIZER_01_R1.json")
-        cls.audit_codex = parse_strict_json(AUDITS_DIR / "novelty_audit_codex.json")
-        cls.audit_gemini = parse_strict_json(AUDITS_DIR / "novelty_audit_gemini.json")
+        cls.manifest = parse_strict_json(
+            AUDIO_DIR / "audio_demos_manifest.json"
+        )
+        cls.fit_protos = parse_strict_json(
+            AUDIO_DIR / "fit_only_cell_prototypes.json"
+        )
+        cls.arm3_witness = parse_strict_json(
+            AUDIO_DIR / "arm3_blackwell_feature_witness.json"
+        )
+        cls.r1_results = parse_strict_json(
+            DATA_DIR / "qmd_rosetta_results.json"
+        )
+        cls.r1_prereg = parse_strict_json(
+            DATA_DIR / "PREREGISTRATION_QMD_ROSETTA_TOKENIZER_01_R1.json"
+        )
+        cls.audit_codex = parse_strict_json(
+            AUDITS_DIR / "novelty_audit_codex.json"
+        )
+        cls.audit_gemini = parse_strict_json(
+            AUDITS_DIR / "novelty_audit_gemini.json"
+        )
 
-        with (DATA_DIR / "arm_summary_table.csv").open("r", encoding="utf-8") as fh:
+        with (DATA_DIR / "arm_summary_table.csv").open(
+            "r", encoding="utf-8"
+        ) as fh:
             cls.arm_rows = {r["arm_id"]: r for r in csv.DictReader(fh)}
-        with (DATA_DIR / "family_ood_breakdown.csv").open("r", encoding="utf-8") as fh:
+        with (DATA_DIR / "family_ood_breakdown.csv").open(
+            "r", encoding="utf-8"
+        ) as fh:
             cls.fam_rows = {r["family_id"]: r for r in csv.DictReader(fh)}
-        with (DATA_DIR / "depth_resonance_and_pullback.csv").open("r", encoding="utf-8") as fh:
+        with (DATA_DIR / "depth_resonance_and_pullback.csv").open(
+            "r", encoding="utf-8"
+        ) as fh:
             cls.depth_rows = {r["depth_key"]: r for r in csv.DictReader(fh)}
-        with (DATA_DIR / "projection_2d_distortion_audit.csv").open("r", encoding="utf-8") as fh:
+        with (DATA_DIR / "projection_2d_distortion_audit.csv").open(
+            "r", encoding="utf-8"
+        ) as fh:
             cls.proj_rows = {r["geometry"]: r for r in csv.DictReader(fh)}
-        with (DATA_DIR / "per_lexeme_ood_predictions.csv").open("r", encoding="utf-8") as fh:
+        with (DATA_DIR / "per_lexeme_ood_predictions.csv").open(
+            "r", encoding="utf-8"
+        ) as fh:
             cls.lex_rows = {int(r["lex_id"]): r for r in csv.DictReader(fh)}
 
     def test_01_apache_license_and_required_layout(self) -> None:
+        """Verify byte-identical Apache-2.0 LICENSE and required repo files."""
         lic = REPO_ROOT / "LICENSE"
         self.assertTrue(lic.exists(), "Missing LICENSE")
-        self.assertEqual(sha256_file(lic), APACHE_2_0_SHA256, "LICENSE is not byte-identical Apache-2.0")
+        self.assertEqual(
+            sha256_file(lic),
+            APACHE_2_0_SHA256,
+            "LICENSE is not byte-identical Apache-2.0",
+        )
         lic_txt = lic.read_text(encoding="utf-8")
         self.assertIn("Apache License", lic_txt)
         self.assertIn("Version 2.0, January 2004", lic_txt)
@@ -800,29 +1337,60 @@ class TestPublicRepositoryIntegrity(unittest.TestCase):
             "data/r1_evidence/projection_2d_distortion_audit.csv",
             "data/r1_evidence/per_lexeme_ood_predictions.csv",
             "data/r1_evidence/qmd_rosetta_results.json",
-            "data/r1_evidence/PREREGISTRATION_QMD_ROSETTA_TOKENIZER_01_R1.json",
+            (
+                "data/r1_evidence/"
+                "PREREGISTRATION_QMD_ROSETTA_TOKENIZER_01_R1.json"
+            ),
             "audits/novelty_audit_codex.json",
             "audits/novelty_audit_gemini.json",
             "scripts/test_public_repo.py",
         ]
         for rel in required_files:
-            self.assertTrue((REPO_ROOT / rel).is_file(), f"Missing required repo file: {rel}")
+            self.assertTrue(
+                (REPO_ROOT / rel).is_file(),
+                f"Missing required repo file: {rel}",
+            )
 
     def test_02_generic_security_scan_files_and_git_history(self) -> None:
-        # 1. Unit self-test: synthetic in-memory probes MUST be caught by the scanner
+        """Run self-tested security leak scans over disk, bytecode, and git."""
+        # 1. Unit self-test: synthetic probes MUST be caught by the scanner.
         synthetic_probes = [
-            ("unix_macos_home_path", "".join(["/", "home", "/", "exampleuser", "/work"])),
-            ("unix_macos_home_path", "".join(["/", "home", "/", "exampleuser"])),
-            ("unix_macos_home_path", "".join(["/", "Users", "/", "exampleuser", "/work"])),
-            ("unix_macos_home_path", "".join(["/", "Users", "/", "exampleuser"])),
-            ("windows_user_path", "".join(["C", ":", "\\", "Users", "\\", "exampleuser"])),
-            ("mount_host_path", "".join(["/", "mnt", "/", "volume0/data"])),
-            ("tmp_host_path", "".join(["/", "tmp", "/", "scratch.log"])),
+            (
+                "unix_macos_home_path",
+                "".join(["/", "home", "/", "exampleuser", "/work"]),
+            ),
+            (
+                "unix_macos_home_path",
+                "".join(["/", "home", "/", "exampleuser"]),
+            ),
+            (
+                "unix_macos_home_path",
+                "".join(["/", "Users", "/", "exampleuser", "/work"]),
+            ),
+            (
+                "unix_macos_home_path",
+                "".join(["/", "Users", "/", "exampleuser"]),
+            ),
+            (
+                "windows_user_path",
+                "".join(["C", ":", "\\", "Users", "\\", "exampleuser"]),
+            ),
+            (
+                "mount_host_path",
+                "".join(["/", "mnt", "/", "volume0/data"]),
+            ),
+            (
+                "tmp_host_path",
+                "".join(["/", "tmp", "/", "scratch.log"]),
+            ),
             ("private_or_loopback_ipv4", "".join(["10", ".0.0.42"])),
             ("private_or_loopback_ipv4", "".join(["192", ".168.1.5"])),
             ("private_or_loopback_ipv4", "".join(["172", ".16.5.9"])),
             ("private_or_loopback_ipv4", "".join(["127", ".0.0.1"])),
-            ("pem_private_key", "".join(["-----BEGIN ", "OPENSSH ", "PRIVATE KEY-----"])),
+            (
+                "pem_private_key",
+                "".join(["-----BEGIN ", "OPENSSH ", "PRIVATE KEY-----"]),
+            ),
             ("secret_token_prefix", "".join(["ghp_", "a" * 24])),
             ("secret_token_prefix", "".join(["sk-", "b" * 24])),
             ("secret_token_prefix", "".join(["sk-proj-", "A1_b2-C3" * 4])),
@@ -831,7 +1399,10 @@ class TestPublicRepositoryIntegrity(unittest.TestCase):
             ("gpu_uuid", "".join(["GPU-", "deadbeef"])),
             ("job_id", "".join(["job-", "123456", "-abcd"])),
             ("attestation_id", "".join(["att-", "deadbeef"])),
-            ("gpu_timestamp_job_id", "".join(["gpu-", "20260101", "T000000Z-deadbeef"])),
+            (
+                "gpu_timestamp_job_id",
+                "".join(["gpu-", "20260101", "T000000Z-deadbeef"]),
+            ),
             ("unauthorized_vault_token", "".join(["blind", "-vault01"])),
             ("unauthorized_vault_token", "".join(["blind", "_vault01"])),
             ("unauthorized_vault_token", "".join(["example", "_blind"])),
@@ -841,35 +1412,49 @@ class TestPublicRepositoryIntegrity(unittest.TestCase):
             hits = scan_text_for_security_leaks(sample, "synthetic_probe")
             self.assertTrue(
                 any(f"[{expected_rule}]" in h for h in hits),
-                f"Security scanner missed synthetic {expected_rule} probe (hits={hits})",
+                f"Security scanner missed synthetic {expected_rule} probe "
+                f"(hits={hits})",
             )
 
-        # Operator-supplied external denylist hook self-test (synthetic term only)
+        # Operator-supplied external denylist hook self-test (synthetic term)
         ext_hits = scan_text_for_security_leaks(
             "deployed on synth-workstation-99 by synth-agent",
             "synthetic_ext",
             extra_terms=["synth-workstation-99", "synth-agent"],
         )
-        self.assertEqual(len(ext_hits), 2, f"Expected 2 external-denylist hits, got {ext_hits}")
+        self.assertEqual(
+            len(ext_hits),
+            2,
+            f"Expected 2 external-denylist hits, got {ext_hits}",
+        )
 
         # Allowed public study/methodology tokens must pass cleanly
+        allowed_sample = (
+            "blind_qmd_rosetta_tokenizer_toy_20261215 sibling-blind "
+            "double-blind gemini-sibling-blind-audit-b"
+        )
         self.assertEqual(
-            scan_text_for_security_leaks(
-                "blind_qmd_rosetta_tokenizer_toy_20261215 sibling-blind double-blind gemini-sibling-blind-audit-b",
-                "synthetic_allow",
-            ),
+            scan_text_for_security_leaks(allowed_sample, "synthetic_allow"),
             [],
         )
 
         # Compiled-bytecode co_consts literal-folding negative control (MOD-6)
         folded_src = 'VAL = "synth-" + "workstation-" + "99"\n'
-        folded_hits = scan_python_bytecode_consts(folded_src, "synthetic_folded.py", extra_terms=["synth-workstation-99"])
-        self.assertGreaterEqual(len(folded_hits), 1, f"Bytecode co_consts scanner missed literal-folded term: {folded_hits}")
+        folded_hits = scan_python_bytecode_consts(
+            folded_src,
+            "synthetic_folded.py",
+            extra_terms=["synth-workstation-99"],
+        )
+        self.assertGreaterEqual(
+            len(folded_hits),
+            1,
+            f"Bytecode co_consts scanner missed literal-folded term: "
+            f"{folded_hits}",
+        )
 
         extra_terms = load_external_denylist_terms()
 
-        # 2. Scan ALL non-binary text files on disk (including dotfiles, LICENSE, and this test file)
-        #    AND scan compiled bytecode co_consts of every Python source file (catches literal folding)
+        # 2. Scan ALL non-binary text files on disk and Python co_consts.
         checked = 0
         py_checked = 0
         all_hits: list[str] = []
@@ -884,15 +1469,29 @@ class TestPublicRepositoryIntegrity(unittest.TestCase):
             txt = raw.decode("utf-8")
             checked += 1
             rel = str(p.relative_to(REPO_ROOT))
-            all_hits.extend(scan_text_for_security_leaks(txt, rel, extra_terms=extra_terms))
+            all_hits.extend(
+                scan_text_for_security_leaks(
+                    txt, rel, extra_terms=extra_terms
+                )
+            )
             if p.suffix == ".py":
                 py_checked += 1
-                all_hits.extend(scan_python_bytecode_consts(txt, rel, extra_terms=extra_terms))
-        self.assertGreaterEqual(checked, 22, f"Expected >= 22 text files scanned, got {checked}")
-        self.assertGreaterEqual(py_checked, 1, "Expected >= 1 Python file compiled-const scanned")
-        self.assertEqual(all_hits, [], f"Security leak hits on disk/bytecode: {all_hits}")
+                all_hits.extend(
+                    scan_python_bytecode_consts(
+                        txt, rel, extra_terms=extra_terms
+                    )
+                )
+        self.assertGreaterEqual(
+            checked, 22, f"Expected >= 22 text files scanned, got {checked}"
+        )
+        self.assertGreaterEqual(
+            py_checked, 1, "Expected >= 1 Python file compiled-const scanned"
+        )
+        self.assertEqual(
+            all_hits, [], f"Security leak hits on disk/bytecode: {all_hits}"
+        )
 
-        # 3. Scan complete Git history (all refs, commit metadata + full patches) when .git exists
+        # 3. Scan complete Git history when .git exists.
         if (REPO_ROOT / ".git").exists():
             proc = subprocess.run(
                 ["git", "log", "--all", "-p", "--format=fuller"],
@@ -902,19 +1501,26 @@ class TestPublicRepositoryIntegrity(unittest.TestCase):
                 check=True,
             )
             self.assertGreater(len(proc.stdout), 0, "Empty git log output")
-            git_hits = scan_text_for_security_leaks(proc.stdout, "git-history", extra_terms=extra_terms)
-            self.assertEqual(git_hits, [], f"Security leak hits in Git history: {git_hits}")
+            git_hits = scan_text_for_security_leaks(
+                proc.stdout, "git-history", extra_terms=extra_terms
+            )
+            self.assertEqual(
+                git_hits, [], f"Security leak hits in Git history: {git_hits}"
+            )
 
     def test_03_reconcile_r1_csvs_and_public_tables(self) -> None:
+        """Reconcile all sealed CSV metrics across Markdown and HTML docs."""
         self.assertEqual(len(self.lex_rows), 800)
         self.assertEqual(len(self.arm_rows), 6)
         self.assertEqual(len(self.fam_rows), 10)
         self.assertEqual(len(self.depth_rows), 5)
         self.assertEqual(len(self.proj_rows), 5)
-        self.assertEqual(self.r1_results["overall_verdict"], "FALSIFIED_OR_KILLED")
+        self.assertEqual(
+            self.r1_results["overall_verdict"], "FALSIFIED_OR_KILLED"
+        )
         self.assertIs(self.r1_results["certifies_zero_unknowns"], False)
 
-        # 1. Recompute arm0..arm3 metrics directly from 800 per-lexeme OOD rows
+        # 1. Recompute arm0..arm3 metrics from 800 per-lexeme OOD rows.
         for arm_id, prefix in (
             ("ARM_0_RANDOM8_LEN", "arm0"),
             ("ARM_1_FLAT_BPE", "arm1"),
@@ -922,21 +1528,33 @@ class TestPublicRepositoryIntegrity(unittest.TestCase):
             ("ARM_3_QMD_ROSETTA_TOPO", "arm3"),
         ):
             r = self.arm_rows[arm_id]
-            codes = [int(x[f"{prefix}_code"]) for x in self.lex_rows.values()]
+            codes = [
+                int(x[f"{prefix}_code"]) for x in self.lex_rows.values()
+            ]
             self.assertEqual(len(set(codes)), int(r["used_cells_test"]))
             cnt = Counter(codes)
-            ent = -sum((c / 800.0) * math.log2(c / 800.0) for c in cnt.values())
-            self.assertAlmostEqual(ent, float(r["entropy_bits_test"]), places=5)
+            ent = -sum(
+                (c / 800.0) * math.log2(c / 800.0) for c in cnt.values()
+            )
+            self.assertAlmostEqual(
+                ent, float(r["entropy_bits_test"]), places=5
+            )
             for tcol, sc in (
                 ("t1", "task1_sem_acc"),
                 ("t2", "task2_phon_acc"),
                 ("t3", "task3_morph_acc"),
                 ("t4", "task4_joint_acc"),
             ):
-                mean_acc = sum(int(x[f"{prefix}_{tcol}"]) for x in self.lex_rows.values()) / 800.0
+                mean_acc = (
+                    sum(
+                        int(x[f"{prefix}_{tcol}"])
+                        for x in self.lex_rows.values()
+                    )
+                    / 800.0
+                )
                 self.assertAlmostEqual(mean_acc, float(r[sc]), places=6)
 
-        # 2. Recompute all 10 unseen families directly from per_lexeme_ood_predictions.csv
+        # 2. Recompute all 10 unseen families from per_lexeme_ood_predictions.
         by_fam: dict[str, list[dict]] = {}
         for x in self.lex_rows.values():
             by_fam.setdefault(x["family_id"], []).append(x)
@@ -950,50 +1568,106 @@ class TestPublicRepositoryIntegrity(unittest.TestCase):
                 ("ARM_2_CT08_LORENTZ", "arm2"),
                 ("ARM_3_QMD_ROSETTA_TOPO", "arm3"),
             ):
-                for tcol, sfx in (("t1", "t1_sem"), ("t2", "t2_phon"), ("t4", "t4_joint")):
+                for tcol, sfx in (
+                    ("t1", "t1_sem"),
+                    ("t2", "t2_phon"),
+                    ("t4", "t4_joint"),
+                ):
                     acc = sum(int(x[f"{pref}_{tcol}"]) for x in rows) / 80.0
-                    self.assertAlmostEqual(acc, float(fr[f"{arm_id}_{sfx}"]), places=6)
+                    self.assertAlmostEqual(
+                        acc, float(fr[f"{arm_id}_{sfx}"]), places=6
+                    )
 
-        # 3. True row-aligned cell-by-cell 6-arm + README method-comparison table reconciliation
-        reconcile_six_arm_markdown_table(self.readme_text, self.arm_rows, "README.md")
-        reconcile_six_arm_markdown_table(self.paper_text, self.arm_rows, "PAPER_UNIFIED_LINGUISTICS_MVP.md")
-        reconcile_readme_method_comparison_table(self.readme_text, self.arm_rows)
+        # 3. Row-aligned 6-arm and README comparison table reconciliation.
+        reconcile_six_arm_markdown_table(
+            self.readme_text, self.arm_rows, "README.md"
+        )
+        reconcile_six_arm_markdown_table(
+            self.paper_text, self.arm_rows, "PAPER_UNIFIED_LINGUISTICS_MVP.md"
+        )
+        reconcile_readme_method_comparison_table(
+            self.readme_text, self.arm_rows
+        )
 
-        # Negative controls: swapping ARM_1/ARM_2 in 6-arm tables AND swapping ARM_2/ARM_3 in README comparison table MUST fail
+        # Negative controls: swapped cells MUST fail reconciliation.
         swapped_readme = self.readme_text
-        a1_line = next(ln for ln in swapped_readme.splitlines() if "| `ARM_1_FLAT_BPE`" in ln)
-        a2_line = next(ln for ln in swapped_readme.splitlines() if "| `ARM_2_CT08_LORENTZ`" in ln)
-        swapped_readme = swapped_readme.replace(a1_line, a1_line.replace("`0.4475`", "`0.7588`"), 1)
-        swapped_readme = swapped_readme.replace(a2_line, a2_line.replace("`0.7588`", "`0.4475`"), 1)
+        a1_line = next(
+            ln
+            for ln in swapped_readme.splitlines()
+            if "| `ARM_1_FLAT_BPE`" in ln
+        )
+        a2_line = next(
+            ln
+            for ln in swapped_readme.splitlines()
+            if "| `ARM_2_CT08_LORENTZ`" in ln
+        )
+        swapped_readme = swapped_readme.replace(
+            a1_line, a1_line.replace("`0.4475`", "`0.7588`"), 1
+        )
+        swapped_readme = swapped_readme.replace(
+            a2_line, a2_line.replace("`0.7588`", "`0.4475`"), 1
+        )
         with self.assertRaises(AssertionError):
-            reconcile_six_arm_markdown_table(swapped_readme, self.arm_rows, "README.md(swapped)")
+            reconcile_six_arm_markdown_table(
+                swapped_readme, self.arm_rows, "README.md(swapped)"
+            )
 
         swapped_comp = self.readme_text
-        c2_line = next(ln for ln in swapped_comp.splitlines() if "| **Ours: `ARM_2`" in ln)
-        c3_line = next(ln for ln in swapped_comp.splitlines() if "| **Ours: `ARM_3`" in ln)
-        swapped_comp = swapped_comp.replace(c2_line, c2_line.replace("`0.7588`", "`0.5775`"), 1)
-        swapped_comp = swapped_comp.replace(c3_line, c3_line.replace("`0.5775`", "`0.7588`"), 1)
+        c2_line = next(
+            ln
+            for ln in swapped_comp.splitlines()
+            if "| **Ours: `ARM_2`" in ln
+        )
+        c3_line = next(
+            ln
+            for ln in swapped_comp.splitlines()
+            if "| **Ours: `ARM_3`" in ln
+        )
+        swapped_comp = swapped_comp.replace(
+            c2_line, c2_line.replace("`0.7588`", "`0.5775`"), 1
+        )
+        swapped_comp = swapped_comp.replace(
+            c3_line, c3_line.replace("`0.5775`", "`0.7588`"), 1
+        )
         with self.assertRaises(AssertionError):
-            reconcile_readme_method_comparison_table(swapped_comp, self.arm_rows)
+            reconcile_readme_method_comparison_table(
+                swapped_comp, self.arm_rows
+            )
 
         swapped_paper = self.paper_text
-        p1_line = next(ln for ln in swapped_paper.splitlines() if "| `ARM_1_FLAT_BPE`" in ln)
-        p2_line = next(ln for ln in swapped_paper.splitlines() if "| `ARM_2_CT08_LORENTZ`" in ln)
-        swapped_paper = swapped_paper.replace(p1_line, p1_line.replace("`0.4475`", "`0.7588`"), 1)
-        swapped_paper = swapped_paper.replace(p2_line, p2_line.replace("`0.7588`", "`0.4475`"), 1)
+        p1_line = next(
+            ln
+            for ln in swapped_paper.splitlines()
+            if "| `ARM_1_FLAT_BPE`" in ln
+        )
+        p2_line = next(
+            ln
+            for ln in swapped_paper.splitlines()
+            if "| `ARM_2_CT08_LORENTZ`" in ln
+        )
+        swapped_paper = swapped_paper.replace(
+            p1_line, p1_line.replace("`0.4475`", "`0.7588`"), 1
+        )
+        swapped_paper = swapped_paper.replace(
+            p2_line, p2_line.replace("`0.7588`", "`0.4475`"), 1
+        )
         with self.assertRaises(AssertionError):
-            reconcile_six_arm_markdown_table(swapped_paper, self.arm_rows, "PAPER(swapped)")
+            reconcile_six_arm_markdown_table(
+                swapped_paper, self.arm_rows, "PAPER(swapped)"
+            )
 
-        # 4. Row-aligned reconciliation of PAPER Tables 3, 5, and 7
+        # 4. Row-aligned reconciliation of PAPER Tables 3, 5, and 7.
         paper_tables = parse_markdown_tables(self.paper_text)
 
         # Table 3: 10 Glottolog families
-        fam_tbl = next(t for t in paper_tables if _clean_cell(t[0][0]) == "Family (ID)")
+        fam_tbl = next(
+            t for t in paper_tables if _clean_cell(t[0][0]) == "Family (ID)"
+        )
         self.assertEqual(len(fam_tbl), 11)
         seen_fams: set[str] = set()
         for row in fam_tbl[1:]:
             m = re.search(r"\(`([a-z0-9]+)`\)", row[0])
-            self.assertIsNotNone(m, f"Missing family ID in Table 3 row {row[0]!r}")
+            self.assertIsNotNone(m, f"Missing family ID in Table 3 {row[0]!r}")
             assert m is not None
             fid = m.group(1)
             seen_fams.add(fid)
@@ -1011,11 +1685,17 @@ class TestPublicRepositoryIntegrity(unittest.TestCase):
                 "ARM_3C_QMD_PULLBACK_TOPO_t4_joint",
             ]
             for c_i, col in enumerate(expected_cols, start=2):
-                self.assertEqual(_clean_cell(row[c_i]), fmt_dec(fr[col], 4), f"Table 3 {fid} {col}")
+                self.assertEqual(
+                    _clean_cell(row[c_i]),
+                    fmt_dec(fr[col], 4),
+                    f"Table 3 {fid} {col}",
+                )
         self.assertEqual(seen_fams, set(self.fam_rows.keys()))
 
         # Table 5: 5 frozen-LLM depths
-        depth_tbl = next(t for t in paper_tables if _clean_cell(t[0][0]) == "Depth")
+        depth_tbl = next(
+            t for t in paper_tables if _clean_cell(t[0][0]) == "Depth"
+        )
         self.assertEqual(len(depth_tbl), 6)
         seen_depths: set[str] = set()
         for row in depth_tbl[1:]:
@@ -1023,17 +1703,34 @@ class TestPublicRepositoryIntegrity(unittest.TestCase):
             seen_depths.add(dkey)
             dr = self.depth_rows[dkey]
             self.assertEqual(_clean_cell(row[1]), dr["dim"])
-            self.assertEqual(_clean_cell(row[2]), fmt_dec(dr["sem_k1_macro_auroc"], 4))
-            self.assertEqual(_clean_cell(row[3]), fmt_dec(dr["sem_k8_macro_auroc"], 4))
-            self.assertEqual(_clean_cell(row[4]), fmt_dec(dr["sem_k32_macro_auroc"], 4))
-            exp_rand = f"{fmt_dec(dr['random8_median_auroc'], 4)} ({fmt_dec(dr['random8_max_auroc'], 4)})"
+            self.assertEqual(
+                _clean_cell(row[2]), fmt_dec(dr["sem_k1_macro_auroc"], 4)
+            )
+            self.assertEqual(
+                _clean_cell(row[3]), fmt_dec(dr["sem_k8_macro_auroc"], 4)
+            )
+            self.assertEqual(
+                _clean_cell(row[4]), fmt_dec(dr["sem_k32_macro_auroc"], 4)
+            )
+            exp_rand = (
+                f"{fmt_dec(dr['random8_median_auroc'], 4)} "
+                f"({fmt_dec(dr['random8_max_auroc'], 4)})"
+            )
             self.assertEqual(_clean_cell(row[5]), exp_rand)
-            self.assertEqual(_clean_cell(row[6]), f"+{fmt_dec(dr['k8_minus_random8'], 4)}")
-            self.assertTrue(_clean_cell(row[7]).startswith(fmt_dec(dr["phon_k8_macro_auroc"], 4)))
+            self.assertEqual(
+                _clean_cell(row[6]), f"+{fmt_dec(dr['k8_minus_random8'], 4)}"
+            )
+            self.assertTrue(
+                _clean_cell(row[7]).startswith(
+                    fmt_dec(dr["phon_k8_macro_auroc"], 4)
+                )
+            )
         self.assertEqual(seen_depths, set(self.depth_rows.keys()))
 
         # Table 7: 5 projection geometries
-        proj_tbl = next(t for t in paper_tables if _clean_cell(t[0][0]) == "Geometry")
+        proj_tbl = next(
+            t for t in paper_tables if _clean_cell(t[0][0]) == "Geometry"
+        )
         self.assertEqual(len(proj_tbl), 6)
         seen_geoms: set[str] = set()
         for row in proj_tbl[1:]:
@@ -1041,16 +1738,29 @@ class TestPublicRepositoryIntegrity(unittest.TestCase):
             seen_geoms.add(geom)
             pr = self.proj_rows[geom]
             self.assertEqual(_clean_cell(row[1]), pr["dim"])
-            self.assertEqual(_clean_cell(row[2]), fmt_dec(pr["recall_at_10"], 4))
-            self.assertEqual(_clean_cell(row[3]), fmt_dec(pr["recall10_loss"], 4))
-            self.assertEqual(_clean_cell(row[4]), fmt_dec(pr["recall_at_20"], 4))
-            self.assertEqual(_clean_cell(row[5]), fmt_dec(pr["geodesic_spearman_r"], 4))
-            self.assertEqual(_clean_cell(row[6]), fmt_dec(pr["gromov_2delta_over_diam"], 4))
+            self.assertEqual(
+                _clean_cell(row[2]), fmt_dec(pr["recall_at_10"], 4)
+            )
+            self.assertEqual(
+                _clean_cell(row[3]), fmt_dec(pr["recall10_loss"], 4)
+            )
+            self.assertEqual(
+                _clean_cell(row[4]), fmt_dec(pr["recall_at_20"], 4)
+            )
+            self.assertEqual(
+                _clean_cell(row[5]), fmt_dec(pr["geodesic_spearman_r"], 4)
+            )
+            self.assertEqual(
+                _clean_cell(row[6]),
+                fmt_dec(pr["gromov_2delta_over_diam"], 4),
+            )
             self.assertEqual(_clean_cell(row[8]), pr["betti0_l1_distortion"])
-            self.assertEqual(_clean_cell(row[9]), pr["used_for_tokenizer_math"].lower())
+            self.assertEqual(
+                _clean_cell(row[9]), pr["used_for_tokenizer_math"].lower()
+            )
         self.assertEqual(seen_geoms, set(self.proj_rows.keys()))
 
-        # 5. Headline numbers & mandatory disclosures across README, PAPER, TOP_PAGE, and BOTH HTML pages
+        # 5. Headline numbers & disclosures across Markdown and HTML pages.
         for expected in (
             "FALSIFIED_OR_KILLED",
             "NARROW_NOVEL_INTERSECTION_ONLY",
@@ -1067,12 +1777,20 @@ class TestPublicRepositoryIntegrity(unittest.TestCase):
             "11.6013",
             "certifies_zero_unknowns: false",
         ):
-            self.assertIn(expected, self.readme_text, f"README missing {expected}")
-            self.assertIn(expected, self.paper_text, f"Paper missing {expected}")
-            self.assertIn(expected, self.top_text, f"Top-Page Summary missing {expected}")
+            self.assertIn(
+                expected, self.readme_text, f"README missing {expected}"
+            )
+            self.assertIn(
+                expected, self.paper_text, f"Paper missing {expected}"
+            )
+            self.assertIn(
+                expected, self.top_text, f"Top-Page Summary missing {expected}"
+            )
 
-        demos_by_id = {d["demo_id"]: d for d in self.manifest["demos"]}
-        for html_name, html_txt in (("index.html", self.root_html), ("audio_demos/index.html", self.audio_html)):
+        for html_name, html_txt in (
+            ("index.html", self.root_html),
+            ("audio_demos/index.html", self.audio_html),
+        ):
             plain = html.unescape(html_txt)
             for expected in (
                 "FALSIFIED_OR_KILLED",
@@ -1090,44 +1808,116 @@ class TestPublicRepositoryIntegrity(unittest.TestCase):
                 "11.6013",
                 "certifies_zero_unknowns: false",
             ):
-                self.assertIn(expected, plain, f"{html_name} missing {expected}")
+                self.assertIn(
+                    expected, plain, f"{html_name} missing {expected}"
+                )
 
             # KPI card label -> value pairing in HTML
             kpi_pairs = re.findall(
-                r'<div class="label">(.*?)</div>\s*<div class="val">(.*?)</div>',
+                r'<div class="label">(.*?)</div>'
+                r'\s*<div class="val">(.*?)</div>',
                 html_txt,
                 re.S,
             )
-            kpi_map = {html.unescape(k).strip(): html.unescape(v).strip() for k, v in kpi_pairs}
-            self.assertEqual(kpi_map.get("ARM_2 31D Lorentz (T2)"), fmt_dec(self.arm_rows["ARM_2_CT08_LORENTZ"]["task2_phon_acc"], 4))
+            kpi_map = {
+                html.unescape(k).strip(): html.unescape(v).strip()
+                for k, v in kpi_pairs
+            }
+            self.assertEqual(
+                kpi_map.get("ARM_2 31D Lorentz (T2)"),
+                fmt_dec(
+                    self.arm_rows["ARM_2_CT08_LORENTZ"]["task2_phon_acc"], 4
+                ),
+            )
             self.assertEqual(kpi_map.get("50/50 Dilution Delta"), "-18.13 pp")
             self.assertEqual(kpi_map.get("2D Min Recall@10 Loss"), "68.98%")
-            self.assertEqual(kpi_map.get("L19 PanPhon AUROC"), fmt_dec(self.depth_rows["L19_ZONE2B"]["phon_k8_macro_auroc"], 4))
-            self.assertEqual(kpi_map.get("Classical Pullback L07→L15"), "r = +0.7049")
+            self.assertEqual(
+                kpi_map.get("L19 PanPhon AUROC"),
+                fmt_dec(
+                    self.depth_rows["L19_ZONE2B"]["phon_k8_macro_auroc"], 4
+                ),
+            )
+            self.assertEqual(
+                kpi_map.get("Classical Pullback L07→L15"), "r = +0.7049"
+            )
 
-            # Row-aligned HTML Demo 1, Demo 2 (incl. PASS/FAIL badges), and Demo 3 (native vs PCA means & chains)
-            reconcile_html_demo_tables(html_txt, html_name, self.lex_rows, self.manifest)
+            # Row-aligned HTML Demo 1, Demo 2, and Demo 3 checks.
+            reconcile_html_demo_tables(
+                html_txt, html_name, self.lex_rows, self.manifest
+            )
 
-            # Negative controls on HTML tables: PASS->FAIL, Demo 1 member count, formants swap, Demo 3 means & neighbor order MUST fail
-            flipped_pass = html_txt.replace('<span class="badge pass">PASS</span>', '<span class="badge fail">FAIL</span>', 1)
+            # Negative controls on HTML tables MUST fail reconciliation.
+            flipped_pass = html_txt.replace(
+                '<span class="badge pass">PASS</span>',
+                '<span class="badge fail">FAIL</span>',
+                1,
+            )
             with self.assertRaises(AssertionError):
-                reconcile_html_demo_tables(flipped_pass, f"{html_name}(flipped_pass)", self.lex_rows, self.manifest)
-            bad_count = html_txt.replace("FIT Cell <code>15</code> (n=10)", "FIT Cell <code>15</code> (n=55)", 1)
+                reconcile_html_demo_tables(
+                    flipped_pass,
+                    f"{html_name}(flipped_pass)",
+                    self.lex_rows,
+                    self.manifest,
+                )
+            bad_count = html_txt.replace(
+                "FIT Cell <code>15</code> (n=10)",
+                "FIT Cell <code>15</code> (n=55)",
+                1,
+            )
             with self.assertRaises(AssertionError):
-                reconcile_html_demo_tables(bad_count, f"{html_name}(bad_count)", self.lex_rows, self.manifest)
-            swapped_fmt = html_txt.replace("491/1079 vs 557/1545 Hz", "557/1545 vs 491/1079 Hz", 1)
+                reconcile_html_demo_tables(
+                    bad_count,
+                    f"{html_name}(bad_count)",
+                    self.lex_rows,
+                    self.manifest,
+                )
+            swapped_fmt = html_txt.replace(
+                "491/1079 vs 557/1545 Hz", "557/1545 vs 491/1079 Hz", 1
+            )
             with self.assertRaises(AssertionError):
-                reconcile_html_demo_tables(swapped_fmt, f"{html_name}(swapped_fmt)", self.lex_rows, self.manifest)
-            swapped_d3 = html_txt.replace("<td><code>0.9335</code></td>", "<td><code>__TMP__</code></td>", 1)
-            swapped_d3 = swapped_d3.replace("<td><code>0.6368</code></td>", "<td><code>0.9335</code></td>", 1)
-            swapped_d3 = swapped_d3.replace("<td><code>__TMP__</code></td>", "<td><code>0.6368</code></td>", 1)
+                reconcile_html_demo_tables(
+                    swapped_fmt,
+                    f"{html_name}(swapped_fmt)",
+                    self.lex_rows,
+                    self.manifest,
+                )
+            swapped_d3 = html_txt.replace(
+                "<td><code>0.9335</code></td>",
+                "<td><code>__TMP__</code></td>",
+                1,
+            )
+            swapped_d3 = swapped_d3.replace(
+                "<td><code>0.6368</code></td>",
+                "<td><code>0.9335</code></td>",
+                1,
+            )
+            swapped_d3 = swapped_d3.replace(
+                "<td><code>__TMP__</code></td>",
+                "<td><code>0.6368</code></td>",
+                1,
+            )
             with self.assertRaises(AssertionError):
-                reconcile_html_demo_tables(swapped_d3, f"{html_name}(swapped_d3)", self.lex_rows, self.manifest)
-            reordered_d3 = html_txt.replace("397396", "__TMP_ID__", 1).replace("391753", "397396", 1).replace("__TMP_ID__", "391753", 1)
+                reconcile_html_demo_tables(
+                    swapped_d3,
+                    f"{html_name}(swapped_d3)",
+                    self.lex_rows,
+                    self.manifest,
+                )
+            reordered_d3 = (
+                html_txt.replace("397396", "__TMP_ID__", 1)
+                .replace("391753", "397396", 1)
+                .replace("__TMP_ID__", "391753", 1)
+            )
             with self.assertRaises(AssertionError):
-                reconcile_html_demo_tables(reordered_d3, f"{html_name}(reordered_d3)", self.lex_rows, self.manifest)
+                reconcile_html_demo_tables(
+                    reordered_d3,
+                    f"{html_name}(reordered_d3)",
+                    self.lex_rows,
+                    self.manifest,
+                )
 
     def test_04_wav_integrity_durations_and_manifest_hashes(self) -> None:
+        """Verify all 9 WAV tracks, durations, RMS levels, and SHA-256."""
         wavs = sorted(AUDIO_DIR.glob("*.wav"))
         self.assertEqual(len(wavs), 9, f"Expected 9 WAVs, got {len(wavs)}")
 
@@ -1156,18 +1946,34 @@ class TestPublicRepositoryIntegrity(unittest.TestCase):
             self.assertGreater(rms_db, -45.0)
             self.assertLess(float(np.mean(np.abs(samples) >= 0.999)), 0.001)
 
-            demo_id, track_key, tmeta = track_meta[wav_path.name]
-            self.assertEqual(sha256_file(wav_path), tmeta["sha256"], f"SHA mismatch {wav_path.name}")
+            _, track_key, tmeta = track_meta[wav_path.name]
+            self.assertEqual(
+                sha256_file(wav_path),
+                tmeta["sha256"],
+                f"SHA mismatch {wav_path.name}",
+            )
             self.assertEqual(int(tmeta["num_frames"]), nframes)
             self.assertEqual(tmeta["duration_s"], round(dur, 3))
-            dur_2dp = str((Decimal(nframes) / Decimal(sr)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
+            dur_2dp = str(
+                (Decimal(nframes) / Decimal(sr)).quantize(
+                    Decimal("0.01"), rounding=ROUND_HALF_UP
+                )
+            )
             rms_2dp = f"{rms_db:.2f}"
             if track_key == "full_track":
-                self.assertIn(f"[{wav_path.name}](audio_demos/{wav_path.name}) (`{dur_2dp} s`, `{rms_2dp} dBFS`)", self.readme_text)
-                self.assertIn(f"[{wav_path.name}](audio_demos/{wav_path.name}) (`{dur_2dp} s`, `{rms_2dp} dBFS`)", self.paper_text)
+                expected_link = (
+                    f"[{wav_path.name}](audio_demos/{wav_path.name}) "
+                    f"(`{dur_2dp} s`, `{rms_2dp} dBFS`)"
+                )
+                self.assertIn(expected_link, self.readme_text)
+                self.assertIn(expected_link, self.paper_text)
             else:
-                self.assertIn(f"[{wav_path.name}](audio_demos/{wav_path.name}) (`{dur_2dp} s`)", self.readme_text)
-                self.assertIn(f"[{wav_path.name}](audio_demos/{wav_path.name}) (`{dur_2dp} s`)", self.paper_text)
+                expected_link = (
+                    f"[{wav_path.name}](audio_demos/{wav_path.name}) "
+                    f"(`{dur_2dp} s`)"
+                )
+                self.assertIn(expected_link, self.readme_text)
+                self.assertIn(expected_link, self.paper_text)
 
         for name, txt in (
             ("README", self.readme_text),
@@ -1176,45 +1982,80 @@ class TestPublicRepositoryIntegrity(unittest.TestCase):
             ("ROOT_HTML", self.root_html),
             ("AUDIO_HTML", self.audio_html),
         ):
-            self.assertNotIn("125.25 s", txt, f"Stale double-rounded Demo 1 duration in {name}")
-            self.assertNotIn("97.1%", txt, f"Stale double-rounded Demo 4B autocorr % in {name}")
+            self.assertNotIn(
+                "125.25 s",
+                txt,
+                f"Stale double-rounded Demo 1 duration in {name}",
+            )
+            self.assertNotIn(
+                "97.1%",
+                txt,
+                f"Stale double-rounded Demo 4B autocorr % in {name}",
+            )
 
     def test_05_png_crc_300dpi_and_zero_text_metadata(self) -> None:
-        figs_by_file = {f["file"]: f["sha256"] for f in self.manifest["figures"]}
+        """Verify all 5 PNGs for CRC32, zero text chunks, and 300-DPI pHYs."""
+        figs_by_file = {
+            f["file"]: f["sha256"] for f in self.manifest["figures"]
+        }
         self.assertEqual(len(figs_by_file), 4)
         for rel, exp_sha in figs_by_file.items():
             p = REPO_ROOT / rel
             self.assertTrue(p.exists(), f"Missing figure {rel}")
-            self.assertEqual(sha256_file(p), exp_sha, f"Figure SHA mismatch {rel}")
+            self.assertEqual(
+                sha256_file(p), exp_sha, f"Figure SHA mismatch {rel}"
+            )
             ok, errs, phys = verify_png_chunks(p)
             self.assertTrue(ok, f"PNG verification failed for {rel}: {errs}")
             if "fig3_" in rel or "fig4_" in rel:
                 self.assertIsNotNone(phys, f"Missing pHYs DPI chunk in {rel}")
                 assert phys is not None
-                self.assertTrue(11810 <= phys[0] <= 11812, f"{rel} x ppm not 300 DPI: {phys[0]}")
-                self.assertTrue(11810 <= phys[1] <= 11812, f"{rel} y ppm not 300 DPI: {phys[1]}")
+                self.assertTrue(
+                    11810 <= phys[0] <= 11812,
+                    f"{rel} x ppm not 300 DPI: {phys[0]}",
+                )
+                self.assertTrue(
+                    11810 <= phys[1] <= 11812,
+                    f"{rel} y ppm not 300 DPI: {phys[1]}",
+                )
 
         logo = AUDIO_DIR / "atlas-logo.png"
         ok, errs, _ = verify_png_chunks(logo)
         self.assertTrue(ok, f"Logo PNG check failed: {errs}")
 
     def test_06_all_html_and_markdown_links_resolve(self) -> None:
-        # Both root index.html and audio_demos/index.html: zero external links, every asset resolves
-        for html_path, txt in ((REPO_ROOT / "index.html", self.root_html), (AUDIO_DIR / "index.html", self.audio_html)):
+        """Verify all relative HTML/Markdown links resolve with zero CDNs."""
+        html_docs = (
+            (REPO_ROOT / "index.html", self.root_html),
+            (AUDIO_DIR / "index.html", self.audio_html),
+        )
+        for html_path, txt in html_docs:
             base = html_path.parent
             attrs = re.findall(r'(?:src|href)="([^"]+)"', txt)
             self.assertGreater(len(attrs), 15)
             for attr in attrs:
-                self.assertFalse(attr.startswith(("http://", "https://", "//")), f"External link {attr} in {html_path}")
+                self.assertFalse(
+                    attr.startswith(("http://", "https://", "//")),
+                    f"External link {attr} in {html_path}",
+                )
                 if attr.startswith("#"):
                     continue
                 resolved = (base / attr).resolve()
-                self.assertTrue(resolved.exists(), f"Broken HTML asset {attr!r} in {html_path.relative_to(REPO_ROOT)}")
-            for _, track_path in re.findall(r"switchTrack\('([^']+)',\s*'([^']+)'", txt):
+                self.assertTrue(
+                    resolved.exists(),
+                    f"Broken HTML asset {attr!r} in "
+                    f"{html_path.relative_to(REPO_ROOT)}",
+                )
+            for _, track_path in re.findall(
+                r"switchTrack\('([^']+)',\s*'([^']+)'", txt
+            ):
                 resolved = (base / track_path).resolve()
-                self.assertTrue(resolved.exists(), f"Broken JS track {track_path!r} in {html_path.relative_to(REPO_ROOT)}")
+                self.assertTrue(
+                    resolved.exists(),
+                    f"Broken JS track {track_path!r} in "
+                    f"{html_path.relative_to(REPO_ROOT)}",
+                )
 
-        # All relative markdown links resolve
         for md_name in (
             "README.md",
             "ACKNOWLEDGEMENTS.md",
@@ -1225,53 +2066,111 @@ class TestPublicRepositoryIntegrity(unittest.TestCase):
             p = REPO_ROOT / md_name
             txt = p.read_text(encoding="utf-8")
             for target in re.findall(r"\]\(([^)#]+)(?:#[^)]*)?\)", txt):
-                if target.startswith(("http://", "https://", "mailto:")) or not target:
+                if target.startswith(("http://", "https://", "mailto:")):
                     continue
-                if target == "SHA256SUMS.txt":
+                if not target or target == "SHA256SUMS.txt":
                     continue
                 resolved = (p.parent / target).resolve()
-                self.assertTrue(resolved.exists(), f"Broken markdown link {target!r} in {md_name}")
+                self.assertTrue(
+                    resolved.exists(),
+                    f"Broken markdown link {target!r} in {md_name}",
+                )
 
     def test_07_bibliography_95_refs_and_audit_coverage(self) -> None:
+        """Verify 95 alphabetical references and full Codex/Gemini coverage."""
         body, ref_part = self.paper_text.split("## 7. References")
         ref_sec = ref_part.split("\n---\n")[0].strip()
-        ref_entries = [x.strip() for x in ref_sec.split("\n\n") if not x.startswith("*(")]
-        self.assertEqual(len(ref_entries), 95, f"Expected 95 refs, got {len(ref_entries)}")
+        ref_entries = [
+            x.strip()
+            for x in ref_sec.split("\n\n")
+            if not x.startswith("*(")
+        ]
+        self.assertEqual(
+            len(ref_entries), 95, f"Expected 95 refs, got {len(ref_entries)}"
+        )
 
-        # Alphabetical order
         def _sort_key(entry: str) -> tuple[tuple[str, ...], str]:
+            """Extract alphabetical author-surname and year sort key.
+
+            Args:
+                entry: Formatted bibliography entry string.
+
+            Returns:
+                Tuple ``(surname_tokens, year_str)``.
+            """
             head = entry.split(".")[0]
-            sur = head.split("(mononymous)")[0].strip() if "(mononymous)" in head else head.split(",")[0].strip()
-            s = unicodedata.normalize("NFKD", sur).encode("ascii", "ignore").decode().lower()
-            yr = re.search(r"\b(19|20)\d{2}[a-z]?\b", entry).group(0)  # type: ignore[union-attr]
-            return (tuple(s.split()), yr)
+            if "(mononymous)" in head:
+                sur = head.split("(mononymous)")[0].strip()
+            else:
+                sur = head.split(",")[0].strip()
+            s = (
+                unicodedata.normalize("NFKD", sur)
+                .encode("ascii", "ignore")
+                .decode()
+                .lower()
+            )
+            yr_match = re.search(r"\b(19|20)\d{2}[a-z]?\b", entry)
+            assert yr_match is not None
+            return (tuple(s.split()), yr_match.group(0))
 
         keys = [_sort_key(e) for e in ref_entries]
         for i in range(len(keys) - 1):
-            self.assertLessEqual(keys[i], keys[i + 1], f"Out of order: {keys[i]} > {keys[i + 1]}")
+            self.assertLessEqual(
+                keys[i],
+                keys[i + 1],
+                f"Out of order: {keys[i]} > {keys[i + 1]}",
+            )
 
-        # 56/56 Codex + 53/53 Gemini mandatory refs present
-        self.assertEqual(len(self.audit_codex["mandatory_citations_for_paper"]), 56)
-        self.assertEqual(len(self.audit_gemini["mandatory_citations_for_paper"]), 53)
+        self.assertEqual(
+            len(self.audit_codex["mandatory_citations_for_paper"]), 56
+        )
+        self.assertEqual(
+            len(self.audit_gemini["mandatory_citations_for_paper"]), 53
+        )
         ref_clean = re.sub(r"[^a-z0-9]+", " ", ref_sec.lower())
-        for aname, audit in (("codex", self.audit_codex), ("gemini", self.audit_gemini)):
+        for aname, audit in (
+            ("codex", self.audit_codex),
+            ("gemini", self.audit_gemini),
+        ):
             for item in audit["mandatory_citations_for_paper"]:
-                url = (item.get("url_or_doi") or item.get("url") or "").strip().lower().rstrip("/")
-                title = re.sub(r"[^a-z0-9]+", " ", (item.get("title") or "").lower()).strip()
-                found = (bool(url) and url in ref_sec.lower()) or (len(title) >= 12 and title[:30] in ref_clean)
-                self.assertTrue(found, f"Missing {aname} mandatory ref: {item.get('title')}")
+                url = (
+                    (item.get("url_or_doi") or item.get("url") or "")
+                    .strip()
+                    .lower()
+                    .rstrip("/")
+                )
+                title = re.sub(
+                    r"[^a-z0-9]+", " ", (item.get("title") or "").lower()
+                ).strip()
+                found = (bool(url) and url in ref_sec.lower()) or (
+                    len(title) >= 12 and title[:30] in ref_clean
+                )
+                self.assertTrue(
+                    found,
+                    f"Missing {aname} mandatory ref: {item.get('title')}",
+                )
 
-        # All 95 entries cited in paper body and listed in RELATED_RESEARCHERS.md
         for entry in ref_entries:
             head = entry.split(".")[0]
-            sur = head.split("(mononymous)")[0].strip() if "(mononymous)" in head else head.split(",")[0].strip()
-            yr = re.search(r"\b(19|20)\d{2}[a-z]?\b", entry).group(0)  # type: ignore[union-attr]
+            if "(mononymous)" in head:
+                sur = head.split("(mononymous)")[0].strip()
+            else:
+                sur = head.split(",")[0].strip()
+            yr_match = re.search(r"\b(19|20)\d{2}[a-z]?\b", entry)
+            assert yr_match is not None
+            yr = yr_match.group(0)
             self.assertIn(sur, body, f"Uncited author {sur}")
             self.assertIn(yr, body, f"Uncited year {yr} for {sur}")
-            self.assertIn(entry, self.rel_text, f"Missing reference in RELATED_RESEARCHERS.md: {entry[:60]}")
+            self.assertIn(
+                entry,
+                self.rel_text,
+                f"Missing reference in RELATED_RESEARCHERS.md: {entry[:60]}",
+            )
 
-    def test_08_cpu_arm3_rosetta8_slice_and_fit_only_prototype_isolation(self) -> None:
-        # 1. Verify FIT/OOD disjointness & 192/192 FIT-only prototypes
+    def test_08_cpu_arm3_rosetta8_slice_and_fit_only_prototype_isolation(
+        self,
+    ) -> None:
+        """Verify FIT-only prototype isolation and OOD Rosetta-8 alignment."""
         fp = self.fit_protos
         w = self.arm3_witness
         self.assertEqual(
@@ -1297,79 +2196,156 @@ class TestPublicRepositoryIntegrity(unittest.TestCase):
         self.assertEqual(len(ood_lex_ids), 800)
         self.assertEqual(len(set(fit_lex_ids) & set(ood_lex_ids)), 0)
         self.assertEqual(set(ood_lex_ids), set(self.lex_rows.keys()))
-        self.assertEqual(len(set(w["fit_family_ids"]) & set(w["ood_family_ids"])), 0)
-        self.assertEqual(w["rosetta8_indices"], [1150, 7196, 6321, 1658, 1745, 136, 6044, 1177])
-        self.assertEqual(w["model_weight_digest_sha256"], self.r1_results["silicon_and_model"]["pre_weight_digest"]["sha256"])
+        self.assertEqual(
+            len(set(w["fit_family_ids"]) & set(w["ood_family_ids"])), 0
+        )
+        self.assertEqual(
+            w["rosetta8_indices"],
+            [1150, 7196, 6321, 1658, 1745, 136, 6044, 1177],
+        )
+        self.assertEqual(
+            w["model_weight_digest_sha256"],
+            self.r1_results["silicon_and_model"]["pre_weight_digest"][
+                "sha256"
+            ],
+        )
 
-        # 2. Pure-CPU FIT standardization & exact 64/64 centroid Rosetta-8 slice reconstruction (< 1e-12)
+        # Pure-CPU FIT standardization & 64/64 centroid Rosetta-8 slice check.
         ro8_fit = np.array(w["rosetta8_fit_800x8"], dtype=np.float64)
         ro8_ood = np.array(w["rosetta8_ood_800x8"], dtype=np.float64)
-        centroids = np.array(w["arm3_kmeans_centroids_64x39"], dtype=np.float64)
+        centroids = np.array(
+            w["arm3_kmeans_centroids_64x39"], dtype=np.float64
+        )
         self.assertEqual(ro8_fit.shape, (800, 8))
         self.assertEqual(ro8_ood.shape, (800, 8))
         self.assertEqual(centroids.shape, (64, 39))
-        self.assertTrue(np.all(np.isfinite(ro8_fit)) and np.all(np.isfinite(ro8_ood)) and np.all(np.isfinite(centroids)))
+        self.assertTrue(
+            np.all(np.isfinite(ro8_fit))
+            and np.all(np.isfinite(ro8_ood))
+            and np.all(np.isfinite(centroids))
+        )
 
         mu_b = ro8_fit.mean(axis=0)
         sd_b = np.maximum(ro8_fit.std(axis=0), 1e-6)
-        self.assertLess(float(np.max(np.abs(mu_b - np.array(w["block_fuse_stats"]["rosetta8_mu_8"])))), 1e-12)
-        self.assertLess(float(np.max(np.abs(sd_b - np.array(w["block_fuse_stats"]["rosetta8_sd_8"])))), 1e-12)
-        self.assertAlmostEqual(float(w["block_fuse_stats"]["rosetta8_scale_inv_sqrt_8"]), 1.0 / math.sqrt(8.0), places=12)
-        z_ro8_fit = ((ro8_fit - mu_b[None, :]) / sd_b[None, :]) / math.sqrt(8.0)
+        mu_ref = np.array(w["block_fuse_stats"]["rosetta8_mu_8"])
+        sd_ref = np.array(w["block_fuse_stats"]["rosetta8_sd_8"])
+        self.assertLess(float(np.max(np.abs(mu_b - mu_ref))), 1e-12)
+        self.assertLess(float(np.max(np.abs(sd_b - sd_ref))), 1e-12)
+        self.assertAlmostEqual(
+            float(w["block_fuse_stats"]["rosetta8_scale_inv_sqrt_8"]),
+            1.0 / math.sqrt(8.0),
+            places=12,
+        )
+        z_ro8_fit = (
+            (ro8_fit - mu_b[None, :]) / sd_b[None, :]
+        ) / math.sqrt(8.0)
 
         fit_idx = {lid: i for i, lid in enumerate(fit_lex_ids)}
         fit_set = set(fit_lex_ids)
         ood_set = set(ood_lex_ids)
 
         total_cells = 0
-        for arm_key in ("ARM_1_FLAT_BPE", "ARM_2_CT08_LORENTZ", "ARM_3_QMD_ROSETTA_TOPO"):
+        for arm_key in (
+            "ARM_1_FLAT_BPE",
+            "ARM_2_CT08_LORENTZ",
+            "ARM_3_QMD_ROSETTA_TOPO",
+        ):
             adata = fp["arms"][arm_key]
             seen_fit: list[int] = []
             for c in range(64):
-                members = [int(x) for x in adata["cell_fit_member_lex_ids"][str(c)]]
+                members = [
+                    int(x) for x in adata["cell_fit_member_lex_ids"][str(c)]
+                ]
                 self.assertTrue(set(members).issubset(fit_set))
                 self.assertEqual(len(set(members) & ood_set), 0)
                 seen_fit.extend(members)
-                proto = np.array(adata["cell_fit_panphon_proto"][str(c)], dtype=np.float64)
+                proto = np.array(
+                    adata["cell_fit_panphon_proto"][str(c)], dtype=np.float64
+                )
                 self.assertEqual(proto.shape, (24,))
                 self.assertTrue(np.all(np.isfinite(proto)))
                 if arm_key == "ARM_3_QMD_ROSETTA_TOPO":
-                    self.assertGreater(len(members), 0, f"Empty ARM_3 FIT cluster {c}")
-                    ro8_mean = z_ro8_fit[[fit_idx[m] for m in members]].mean(axis=0)
-                    diff = float(np.max(np.abs(ro8_mean - centroids[c, 31:39])))
-                    self.assertLess(diff, 1e-12, f"ARM_3 centroid Rosetta-8 slice mismatch on cell {c}: {diff}")
+                    self.assertGreater(
+                        len(members), 0, f"Empty ARM_3 FIT cluster {c}"
+                    )
+                    ro8_mean = z_ro8_fit[[fit_idx[m] for m in members]].mean(
+                        axis=0
+                    )
+                    diff = float(
+                        np.max(np.abs(ro8_mean - centroids[c, 31:39]))
+                    )
+                    self.assertLess(
+                        diff,
+                        1e-12,
+                        f"ARM_3 centroid Rosetta-8 slice mismatch on cell "
+                        f"{c}: {diff}",
+                    )
                 total_cells += 1
-            self.assertEqual(len(seen_fit), 800, f"{arm_key} FIT partition size != 800")
-            self.assertEqual(set(seen_fit), fit_set, f"{arm_key} FIT partition incomplete")
+            self.assertEqual(
+                len(seen_fit), 800, f"{arm_key} FIT partition size != 800"
+            )
+            self.assertEqual(
+                set(seen_fit), fit_set, f"{arm_key} FIT partition incomplete"
+            )
         self.assertEqual(total_cells, 192)
 
-        # 3. Independent ID-keyed 800/800 OOD Rosetta-8 slice binding + distance/rank/centroid alignment
-        #    (full 39D re-assignment requires the external 31D Lorentz WOLD vectors not bundled here).
-        arm3_ood_codes = np.array([int(self.lex_rows[lid]["arm3_code"]) for lid in ood_lex_ids], dtype=np.int64)
-        verify_arm3_ood_rosetta8_slice(ood_lex_ids, ro8_ood, mu_b, sd_b, centroids, arm3_ood_codes)
+        # Independent ID-keyed 800/800 OOD Rosetta-8 slice check + controls.
+        arm3_ood_codes = np.array(
+            [int(self.lex_rows[lid]["arm3_code"]) for lid in ood_lex_ids],
+            dtype=np.int64,
+        )
+        verify_arm3_ood_rosetta8_slice(
+            ood_lex_ids, ro8_ood, mu_b, sd_b, centroids, arm3_ood_codes
+        )
 
-        # Negative controls: within-cell row rotation, 1e-9 float perturbation, single-row zeroing, full zeroing, or reversal MUST fail
         within_cell_rot = ro8_ood.copy()
         for c in range(64):
             idxs = np.where(arm3_ood_codes == c)[0]
             if len(idxs) > 1:
-                within_cell_rot[idxs] = np.roll(within_cell_rot[idxs], 1, axis=0)
+                within_cell_rot[idxs] = np.roll(
+                    within_cell_rot[idxs], 1, axis=0
+                )
         with self.assertRaises(AssertionError):
-            verify_arm3_ood_rosetta8_slice(ood_lex_ids, within_cell_rot, mu_b, sd_b, centroids, arm3_ood_codes)
+            verify_arm3_ood_rosetta8_slice(
+                ood_lex_ids,
+                within_cell_rot,
+                mu_b,
+                sd_b,
+                centroids,
+                arm3_ood_codes,
+            )
         tiny_delta = ro8_ood.copy()
         tiny_delta[0, 0] += 1e-9
         with self.assertRaises(AssertionError):
-            verify_arm3_ood_rosetta8_slice(ood_lex_ids, tiny_delta, mu_b, sd_b, centroids, arm3_ood_codes)
+            verify_arm3_ood_rosetta8_slice(
+                ood_lex_ids, tiny_delta, mu_b, sd_b, centroids, arm3_ood_codes
+            )
         single_zero = ro8_ood.copy()
         single_zero[0] = 0.0
         with self.assertRaises(AssertionError):
-            verify_arm3_ood_rosetta8_slice(ood_lex_ids, single_zero, mu_b, sd_b, centroids, arm3_ood_codes)
+            verify_arm3_ood_rosetta8_slice(
+                ood_lex_ids, single_zero, mu_b, sd_b, centroids, arm3_ood_codes
+            )
         with self.assertRaises(AssertionError):
-            verify_arm3_ood_rosetta8_slice(ood_lex_ids, np.zeros_like(ro8_ood), mu_b, sd_b, centroids, arm3_ood_codes)
+            verify_arm3_ood_rosetta8_slice(
+                ood_lex_ids,
+                np.zeros_like(ro8_ood),
+                mu_b,
+                sd_b,
+                centroids,
+                arm3_ood_codes,
+            )
         with self.assertRaises(AssertionError):
-            verify_arm3_ood_rosetta8_slice(ood_lex_ids, ro8_ood[::-1], mu_b, sd_b, centroids, arm3_ood_codes)
+            verify_arm3_ood_rosetta8_slice(
+                ood_lex_ids,
+                ro8_ood[::-1],
+                mu_b,
+                sd_b,
+                centroids,
+                arm3_ood_codes,
+            )
 
-        # 4. Recorded Blackwell sm_120 full-39D witness summary & Demo 1/2 manifest lexeme reconciliation
+        # Blackwell sm_120 full-39D witness summary & Demo 1/2 reconciliation.
         vs = w["verification_summary"]
         self.assertEqual(vs["fit_code_match_800"], 800)
         self.assertEqual(vs["ood_code_match_800"], 800)
@@ -1394,47 +2370,87 @@ class TestPublicRepositoryIntegrity(unittest.TestCase):
             self.assertLess(item["cos_target_arm2_fit_cell"], 0.9999)
 
     def test_09_demo4b_on_disk_f0_staircase_accuracy(self) -> None:
+        """Verify Demo 4B staircase F0 quantization via autocorr and YIN."""
         d4 = {d["demo_id"]: d for d in self.manifest["demos"]}["demo4"]
         grid = np.array(d4["staircase_grid_hz"], dtype=np.float64)
         self.assertEqual(len(grid), 4)
-        wav_full, sr, ch, bits, _ = read_wav_pcm16_mono(AUDIO_DIR / d4["full_track"]["file"])
+        wav_full, sr, ch, bits, _ = read_wav_pcm16_mono(
+            AUDIO_DIR / d4["full_track"]["file"]
+        )
         self.assertEqual((sr, ch, bits), (22050, 1, 16))
 
         cues = {c["role"]: c for c in d4["transcript_cues"]}
         c_nat = cues["Pair B Natural Speech Stimulus"]
         c_stp = cues["Pair B 4-Level Quantized Speech Stimulus"]
-        seg_nat = wav_full[int(round(c_nat["start_s"] * sr)) : int(round(c_nat["end_s"] * sr))]
-        seg_stp = wav_full[int(round(c_stp["start_s"] * sr)) : int(round(c_stp["end_s"] * sr))]
+        seg_nat = wav_full[
+            int(round(c_nat["start_s"] * sr)) : int(round(c_nat["end_s"] * sr))
+        ]
+        seg_stp = wav_full[
+            int(round(c_stp["start_s"] * sr)) : int(round(c_stp["end_s"] * sr))
+        ]
 
         f0v = d4["f0_verification"]
-        for key, fn in (("autocorr_verification", estimate_f0_autocorr), ("yin_verification", estimate_f0_yin)):
+        for key, fn in (
+            ("autocorr_verification", estimate_f0_autocorr),
+            ("yin_verification", estimate_f0_yin),
+        ):
             f_nat = fn(seg_nat, sr=sr)
             f_stp = fn(seg_stp, sr=sr)
             v_nat = f_nat[np.isfinite(f_nat)]
             v_stp = f_stp[np.isfinite(f_stp)]
-            cents_nat = np.min(np.abs(1200.0 * np.log2(v_nat[:, None] / grid[None, :])), axis=1)
-            cents_stp = np.min(np.abs(1200.0 * np.log2(v_stp[:, None] / grid[None, :])), axis=1)
+            cents_nat = np.min(
+                np.abs(1200.0 * np.log2(v_nat[:, None] / grid[None, :])),
+                axis=1,
+            )
+            cents_stp = np.min(
+                np.abs(1200.0 * np.log2(v_stp[:, None] / grid[None, :])),
+                axis=1,
+            )
 
             exp_nat = f0v[key]["original"]
             exp_stp = f0v[key]["quantized"]
-            self.assertEqual(len(v_stp), int(exp_stp["voiced_frames"]), f"{key} quantized frame count drift")
-            self.assertEqual(int(np.sum(cents_stp <= 50.0)), int(exp_stp["within_50_cents"]))
-            self.assertAlmostEqual(float(np.median(cents_stp)), float(exp_stp["median_cents_err"]), delta=0.05)
+            self.assertEqual(
+                len(v_stp),
+                int(exp_stp["voiced_frames"]),
+                f"{key} quantized frame count drift",
+            )
+            self.assertEqual(
+                int(np.sum(cents_stp <= 50.0)),
+                int(exp_stp["within_50_cents"]),
+            )
+            self.assertAlmostEqual(
+                float(np.median(cents_stp)),
+                float(exp_stp["median_cents_err"]),
+                delta=0.05,
+            )
             self.assertGreater(len(v_nat), 200)
             self.assertLess(100.0 * float(np.mean(cents_nat <= 50.0)), 35.0)
-            self.assertGreaterEqual(100.0 * float(np.mean(cents_stp <= 50.0)), 95.0)
+            self.assertGreaterEqual(
+                100.0 * float(np.mean(cents_stp <= 50.0)), 95.0
+            )
             self.assertLessEqual(float(np.median(cents_stp)), 10.0)
-            self.assertLess(float(np.median(cents_stp)), float(np.median(cents_nat)) * 0.2)
-            # Exact Decimal 1-dp rounding from integer counts in manifest
+            self.assertLess(
+                float(np.median(cents_stp)), float(np.median(cents_nat)) * 0.2
+            )
             for st in (exp_nat, exp_stp):
-                w_cnt, n_cnt = int(st["within_50_cents"]), int(st["voiced_frames"])
-                p_dec = str((Decimal(100 * w_cnt) / Decimal(n_cnt)).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP))
-                self.assertEqual(f"{round(100.0 * w_cnt / float(n_cnt), 1):.1f}", p_dec)
+                w_cnt = int(st["within_50_cents"])
+                n_cnt = int(st["voiced_frames"])
+                p_dec = str(
+                    (Decimal(100 * w_cnt) / Decimal(n_cnt)).quantize(
+                        Decimal("0.1"), rounding=ROUND_HALF_UP
+                    )
+                )
+                self.assertEqual(
+                    f"{round(100.0 * w_cnt / float(n_cnt), 1):.1f}", p_dec
+                )
 
     def test_10_top_page_word_cap_and_house_style(self) -> None:
+        """Verify TOP_PAGE_SUMMARY <= 400 words and banned-style absence."""
         self.assertLessEqual(len(self.top_text.split()), 400)
         self.assertLessEqual(len(re.findall(r"\S+", self.top_text)), 400)
-        self.assertLessEqual(len(re.findall(r"[A-Za-z0-9]+", self.top_text)), 400)
+        self.assertLessEqual(
+            len(re.findall(r"[A-Za-z0-9]+", self.top_text)), 400
+        )
 
         for name, txt in (
             ("README", self.readme_text),
@@ -1445,20 +2461,34 @@ class TestPublicRepositoryIntegrity(unittest.TestCase):
         ):
             low = txt.lower()
             for pat in BANNED_STYLE_PATTERNS:
-                self.assertIsNone(re.search(pat, low), f"Banned style pattern {pat!r} found in {name}")
+                self.assertIsNone(
+                    re.search(pat, low),
+                    f"Banned style pattern {pat!r} found in {name}",
+                )
 
     def test_11_sha256sums_file_when_present(self) -> None:
+        """Verify every entry in SHA256SUMS.txt matches disk byte-for-byte."""
         sums_path = REPO_ROOT / "SHA256SUMS.txt"
         if not sums_path.exists():
             return
-        lines = [ln.strip() for ln in sums_path.read_text(encoding="utf-8").splitlines() if ln.strip()]
+        lines = [
+            ln.strip()
+            for ln in sums_path.read_text(encoding="utf-8").splitlines()
+            if ln.strip()
+        ]
         self.assertGreaterEqual(len(lines), 30)
         for ln in lines:
             digest, rel = re.split(r"\s+", ln, maxsplit=1)
             rel = rel.removeprefix("./")
             target = REPO_ROOT / rel
-            self.assertTrue(target.is_file(), f"SHA256SUMS entry missing on disk: {rel}")
-            self.assertEqual(sha256_file(target), digest, f"SHA256SUMS mismatch for {rel}")
+            self.assertTrue(
+                target.is_file(), f"SHA256SUMS entry missing on disk: {rel}"
+            )
+            self.assertEqual(
+                sha256_file(target),
+                digest,
+                f"SHA256SUMS mismatch for {rel}",
+            )
 
 
 if __name__ == "__main__":

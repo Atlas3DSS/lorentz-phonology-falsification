@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68.0,<81.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lorentz-phonology-falsification"
+version = "1.0.0"
+description = "Pre-registered Popperian falsification of fixed-bit articulatory-semantic codebooks (PVFT-QMD-ROSETTA-TOKENIZER-01, R1) with offline verification suite and audio evidence archive."
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Atlas Research Engineering"},
+]
+keywords = [
+    "computational-phonology",
+    "panphon",
+    "lorentz-hyperboloid",
+    "vector-quantization",
+    "capacity-dilution",
+    "falsification",
+    "reproducibility",
+]
+dependencies = [
+    "numpy>=1.24.0,<3.0.0",
+]
+
+[project.urls]
+Homepage = "https://atlas3dss.github.io/lorentz-phonology-falsification/"
+Repository = "https://github.com/Atlas3DSS/lorentz-phonology-falsification"
+
+[tool.setuptools]
+packages = []
+py-modules = []

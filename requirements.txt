@@ -1,0 +1,2 @@
+# Offline verification suite runtime dependency (Python >= 3.10)
+numpy>=1.24.0,<3.0.0
